@@ -1,6 +1,6 @@
 # OpsBot features
 
-Everything OpsBot 0.47.0 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
+Everything OpsBot 0.48.0 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
 
 **Principles that hold everywhere**
 - One EXE, nothing to install. Every integration is optional; a page appears when its tool is connected.
