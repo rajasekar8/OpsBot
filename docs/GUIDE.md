@@ -1,0 +1,184 @@
+# OpsBot guide
+
+A runbook for using OpsBot day to day: first start, connecting tools, where to look for what, the incident flow from start to finish, the AI Employee, AI and MCP, and running OpsBot for a whole team.
+
+Contents
+1. [First start in 5 minutes](#1-first-start-in-5-minutes)
+2. [Where do I look for ...?](#2-where-do-i-look-for-)
+3. [The incident flow, end to end](#3-the-incident-flow-end-to-end)
+4. [The AI Employee](#4-the-ai-employee)
+5. [Asking the assistant](#5-asking-the-assistant)
+6. [Network: path, map, twin](#6-network-path-map-twin)
+7. [Automation: runbooks, plans, workflows](#7-automation-runbooks-plans-workflows)
+8. [AI: providers, knowledge, trust](#8-ai-providers-knowledge-trust)
+9. [Connect your AI app (MCP)](#9-connect-your-ai-app-mcp)
+10. [One OpsBot for the team (IIS)](#10-one-opsbot-for-the-team-iis)
+11. [Safety and data](#11-safety-and-data)
+12. [When something goes wrong](#12-when-something-goes-wrong)
+
+---
+
+## 1. First start in 5 minutes
+
+1. **Download** `opsbot.exe` and `opsbot.exe.sha256` from the latest release. Check: `Get-FileHash .\opsbot.exe -Algorithm SHA256`.
+2. **Start** `opsbot.exe`. Windows SmartScreen may warn (the EXE is not code-signed): *More info → Run anyway*. A window opens; nothing is installed.
+3. **Try the demo first** (optional): *Help → Open the demo*, or `opsbot.exe --demo`. Press **Start the fault** in the yellow bar and follow the story: a firewall change blocks the web shop, the AI Employee opens a case and finds the cause.
+4. **Connect your first tool:** *Settings → Providers*. Pick SolarWinds (or ServiceNow, Splunk ...), enter the address and an account that may **read**. The tool's pages appear in the menu.
+5. **Connect an AI** (optional): *Investigate → Assistant → AI service*. Claude, OpenAI, Azure OpenAI, a compatible server, Ollama on your network, or the built-in local model launcher. Without AI, OpsBot still finds causes and shows the specialists' findings.
+6. **Start the AI Employee** (optional): *Watch → AI Employee → Job description*, then **Start work**.
+
+> New installations show a **Simple view** with the 14 most used pages. *Show all pages* at the end of the menu shows everything. Type into **Find a page** what you want to do ("configuration", "map", "logs").
+
+## 2. Where do I look for ...?
+
+| I want to ... | Go to | What you get |
+|---|---|---|
+| know if anything is wrong right now | **Overview** | One sentence, key numbers, open incidents, node health |
+| see every open alert of every tool | **Alerts** | Alerts grouped into incidents, with the reason and actions |
+| know **why** something is broken | **Root Cause** (or *Find root cause* on an incident) | Ten causes ranked by evidence, five whys, the change shortly before |
+| see what happened before an alert | **Timeline** | Alerts, changes, tickets and log errors of all tools on one time line |
+| ask in my own words | **Assistant** | An answer from the specialists' findings, with evidence and confidence |
+| follow what the AI is doing right now | **Mission Control** | Every agent live, each question as a swimlane, what the team knew |
+| see the cases the AI Employee is working | **AI Employee → Cases** | Case, findings, checks, path, proposals waiting for me |
+| approve or refuse what the AI proposes | **AI Employee → Decisions** (top of the page) | Proposals with a preview; nothing happens without your click |
+| check where a connection breaks | **Path Checker** | Router by router, TCP ports, where the fault starts, who runs each internet hop |
+| see how devices are connected | **Network Map** (links, neighbours, world map, relations) | Topology, what depends on a device, the way between two things |
+| model routing without touching devices | **Network Twin** | L2/L3 model, changes since yesterday, path A to B with no packet sent |
+| know what changed on a device | **NCM Configs** | Configuration changes and a line-by-line compare |
+| mute or unmanage nodes for maintenance | **Maintenance** | Preview, time zones, repeating windows, what you will not see |
+| check a slow web page | **Page Test** | Every request with its times, certificate, headers |
+| run my troubleshooting steps automatically | **Runbooks** | Ping, ports, SSH commands, approved scripts, rules |
+| query a tool in its own language | **Query Studio** | SQL, SWQL, SPL, ServiceNow (read-only), KQL and more for copying |
+| write a change plan, problem record or mail | **Drafts & Checks** | Drafts with impact and rollback, never sent by themselves |
+| put OpsBot on the NOC screen | **Wall Display** | Full screen, state word, tiles, incidents, map, terminal look |
+| know if the AI's answers are still good | **Evaluations** | Golden set, scores, release gate |
+| see who did what | **History** | Every event and action, searchable, sealed against tampering |
+| connect Claude Desktop, Cursor ... | **Connect AI** | One MCP connection, 38 read-only tools |
+| report a problem with OpsBot | **Help → Send a problem report** | The log as a small zip to the developer |
+
+Every page has an **Explain** button beside its title: it says what the page is for and what stands out right now. In OpsBot itself, **What do you want to do?** (under *Find a page*, and in *Help*) holds this table: type a few words and click the row.
+
+## 3. The incident flow, end to end
+
+What happens from the first alert to the closed case, and who does what.
+
+```mermaid
+flowchart TD
+    A[Alert in SolarWinds, SCOM, Splunk, ServiceNow ...] --> B[OpsBot groups alerts into one incident]
+    B --> C[AI Employee opens a case]
+    C --> D[Specialists collect evidence in parallel<br/>alerts · changes · logs · network · history]
+    D --> E[Runbook: Can the device be reached?<br/>and your own runbooks]
+    E --> F[Path check for connection faults]
+    F --> G[Root cause ranked + likely fix<br/>similar solved cases and knowledge]
+    G --> H[Mail and Teams: cause, evidence, next steps]
+    G --> I{Proposal needs a change?<br/>acknowledge, note, mute ...}
+    I -->|Approved in advance, or a person clicks yes<br/>in OpsBot, Teams or the mail| J[OpsBot makes the change and verifies it<br/>rollback if the check fails]
+    I -->|No| K[Nothing happens]
+    J --> L[Follow-up: solved? back again? nobody took it?]
+    H --> L
+    L --> M[Case closed · what helped is learned · post-mortem]
+```
+
+**Step by step, by hand or by the AI Employee**
+
+| Step | Where | Notes |
+|---|---|---|
+| 1. See it | Overview, Alerts, Wall Display | One incident per fault, not one line per alert |
+| 2. Acknowledge | Alerts → incident → Acknowledge | Preview first; written to History with your name |
+| 3. Find the cause | Find root cause | Works without AI; the evidence is listed |
+| 4. Check the device | Runbooks, Network tools, Path Checker | SSH commands with logins encrypted by Windows; a changed device key stops the login |
+| 5. Look deeper | Assistant, Timeline, Query Studio | Ask "what changed on fw-fra-01 in the last hour?" |
+| 6. Fix | Troubleshoot mode with fix runbooks, Maintenance, or your own tools | A fix runs by itself only where an admin approved the runbook in advance; otherwise a person decides in OpsBot, Teams or the mail |
+| 7. Verify | Run the check again (runbook, path, page test) | The AI Employee notices when the alert clears |
+| 8. Tell | Mail and Teams from the case, Drafts & Checks → Mail | Daily report and shift handover too |
+| 9. Learn | Case → What helped; Drafts → Knowledge from past tickets | Used for the next similar case |
+
+## 4. The AI Employee
+
+### Troubleshoot mode
+
+Switch it on under *AI Employee → Job description → Troubleshoot mode* (admins). Every case then goes through these stages, shown on the case, in its Teams card and in its mail:
+
+| Stage | What happens | Needs a person? |
+|---|---|---|
+| Acknowledge | Acknowledges the alerts in SolarWinds with the case note | Yes, unless an admin ticked *Acknowledge alerts without asking* |
+| Root cause | Ranked causes and the likely fix | No |
+| Sign in and check | Runs the runbooks for this alert (SSH commands with saved logins) | No |
+| Test | Path check or the first runbook | No |
+| Fix | Runs the runbook that *fixes these alerts* | Only if the runbook is not *approved in advance* |
+| Verify | Checks the device again; a failed check runs the *rollback* runbook | No |
+| Tell | Mail and Teams with the stages and buttons | No |
+| Close | When the alerts are gone | No |
+
+**Make a fix runbook:** *Runbooks → New runbook*, write the steps, then under *Troubleshoot mode*: the alert words it fixes, *Approved in advance* (it then fixes by itself, at most 3 times per case in 24 hours), and a rollback runbook.
+
+**Decide from Teams or a mail:** the case card in Teams and the mail carry buttons such as *Acknowledge*, *Run the fix* and *Decline*. A button opens OpsBot's team page (sign in with Windows), shows what it will do, and after *Confirm* acts in your name. Each button works once, for 24 hours; the result is posted back to the Teams channel. This needs OpsBot running as the team web server, and no Entra app.
+
+![Decide from Teams](screenshots/key/11-decide-from-teams.png)
+
+### The job description
+
+- **Job description:** name, role, working hours and time zone, what to look after (areas, words), what to ignore, team rules ("never suggest a restart of a production server during office hours"), mail and Teams, reminder and escalation times.
+- **Outside working hours:** take only critical alerts, rest, or work as usual.
+- **Tasks:** write them in words ("Check all disks every Monday at 9 Berlin time and mail me") or pick a ready one; the result can be mailed every time or only when it changed.
+- **Decisions:** what it wants to change waits at the top of the page with a preview. Yes, No, or change it first.
+- **Conclusions** are written by fixed rules unless you let an AI write them. With an online AI, alert texts and device names go to that service; with a local AI nothing leaves your network.
+- **Keeps working** when the window is closed (job description: *Work when OpsBot is closed*), and can start with Windows.
+
+## 5. Asking the assistant
+
+Good questions name a device, a time or a symptom: *"Why is erp-db-01 slow?"*, *"What changed before the shop went down?"*, *"Morning check please"*, *"Create a dashboard with SolarWinds and ServiceNow data"*.
+
+Under every answer:
+- **Confidence** (0 to 100) with the reason for every point lost.
+- **Evidence:** what was read, by whom and how old; what could not be checked; where each name in the answer stands.
+- **Not right? Make it a test case:** turns the question into an evaluation case.
+- **See how this was made:** opens Mission Control at this question.
+
+## 6. Network: path, map, twin
+
+- **Path Checker:** enter a host and ports. Each hop shows delay and loss; internet hops show their provider. The verdict names the place: own network, firewall, provider, application or target. *Watch* repeats it on a schedule.
+- **Network Map:** links between devices (zoom, drag, full screen), *Find by neighbours* (CDP/LLDP hop by hop through NCM or SSH), world map, relations with *what needs this* and *what loses its way if this fails*, and changes of the links over time.
+- **Network Twin:** built from saved data only, no device is asked by the timer. Each refresh is a snapshot compared with the one before. *Path model A to B* walks the routing tables. **Deep poll** asks one device with read-only commands; sign in through NCM or DNA Center (their own credentials), a saved SSH login, or a user and password typed for that one poll.
+
+## 7. Automation: runbooks, plans, workflows
+
+- **Runbooks:** steps (ping, trace, ports, DNS, certificate, SSH command, script, wait) with rules after each step: *if the result contains X go to step N, else end*. Run by hand, as a task, for new alerts, or by the AI Employee. Admins write them, operators run them; the AI model can do neither.
+- **Scripts:** PowerShell, Bash or Python; an admin approves a script once, then it runs until its text changes.
+- **Plans:** several checks with one result (morning check, before a change); your own or drafted by AI.
+- **Workflows:** rules for alerts by similarity: mail, Teams, report or an approved script; send events to a SIEM.
+
+## 8. AI: providers, knowledge, trust
+
+- **Providers:** Claude, OpenAI, Azure OpenAI, compatible servers, Ollama, llama.cpp (built-in launcher), or the shared Riyaan service with daily limits. A **backup AI** answers when the main one fails.
+- **Hide names from online AI:** device names, addresses, people and sites leave as stand-ins.
+- **Knowledge:** OpsBot's articles plus your folder (Word, text, Markdown, CSV, JSON, logs). *Knowledge → How it works* shows how a question is matched step by step. **Search by meaning** (embeddings) and **rerank by a local AI** are off until an admin switches them on.
+- **Trust:** a confidence on every answer, a floor that holds weak answers back, **Evaluations** with a golden set, an optional AI judge and a release gate, and groundedness over time in Mission Control.
+
+## 9. Connect your AI app (MCP)
+
+*Connect AI* shows the configuration for Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps, over stdio or HTTP with a key. The app then reads every connected tool through OpsBot with **38 read-only tools**. Every call appears live with the app, time and result.
+
+## 10. One OpsBot for the team (IIS)
+
+1. On a Windows server: *Settings → Web Server → Set up*. Windows asks once for administrator rights; OpsBot turns on IIS, makes or uses a certificate, sets up Windows sign-in, the firewall rule and a task that keeps OpsBot running.
+2. Everyone opens the https address and signs in **with Windows** or with an **OpsBot account** (made by an admin; the person chooses a password at first sign-in).
+3. **Roles:** *Viewer* sees and asks; *Operator* also acknowledges, mutes, runs runbooks and plans; *Admin* also connects tools and the AI and changes settings. Every action is written with the person's name.
+4. To update the server, start the new `opsbot.exe` on it and answer *Yes*.
+
+## 11. Safety and data
+
+- The AI and MCP only read. Changes need a person, a preview and a click, and are verified.
+- Logins are encrypted by Windows for one user on one PC; connect again on a new PC.
+- Only the tools and the AI you choose are contacted. Private addresses are never looked up on the internet.
+- Every action, error and tool call is in `Documents\Ops_Bot\Output\opsbot.log` with secrets masked; History is sealed against tampering.
+
+## 12. When something goes wrong
+
+| Symptom | Try |
+|---|---|
+| A page says "could not check" | *Settings → Health*: which tool fails and why (sign-in, timeout, circuit breaker) |
+| The AI does not answer | Assistant → AI service → Test; set a backup AI; OpsBot still shows the findings |
+| The window stays white | Install Microsoft Edge WebView2, or OpsBot opens in your browser |
+| SmartScreen blocks the EXE | *More info → Run anyway* (the EXE is not code-signed yet) |
+| Anything else | **Help → Send a problem report**: the log as a small zip to the developer, passwords and keys masked |
