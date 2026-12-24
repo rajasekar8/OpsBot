@@ -7,7 +7,7 @@
 **An AI operations engineer in one Windows program.**
 It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of an incident, checks the network path, and works on alerts by itself as an AI Employee, with a human in the loop for every change.
 
-![version](https://img.shields.io/badge/version-0.49.1-22d3ee?style=flat-square)
+![version](https://img.shields.io/badge/version-0.50.0-22d3ee?style=flat-square)
 ![platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20%7C%20Server%202016%2B-0b5cad?style=flat-square)
 ![install](https://img.shields.io/badge/install-none%20(one%20EXE)-2dd4a7?style=flat-square)
 ![mcp](https://img.shields.io/badge/MCP-39%20read--only%20tools-7c72ff?style=flat-square)
@@ -342,7 +342,7 @@ All pictures are from the built-in demo (invented company, invented data). More 
 
 | Area | Highlights |
 |---|---|
-| **Find and explain** | Unified alerts grouped into incidents · root cause with 10 ranked hypotheses (no AI needed) · timeline of alerts, changes, tickets and logs · post-mortems · quiet list of values that do not fit their usual hour |
+| **Find and explain** | Unified alerts grouped into incidents · **one root alert instead of forty**: a down device and everything behind it or depending on it in one incident, a quiet device in front named as the likely root · root cause with 10 ranked hypotheses (no AI needed) · timeline of alerts, changes, tickets and logs · post-mortems · quiet list of values that do not fit their usual hour |
 | **AI Employee** | Job description, working hours, team rules · one case per incident · Troubleshoot mode · runbooks · path check · daily report, shift handover · learns from what helped · Teams and mail |
 | **Network** | Path Checker · topology by CDP/LLDP · network twin · world map · relations and impact · IP monitor and sweep |
 | **Security posture** | Crypto posture scan (TLS and SSH, quantum-safe or not, weak settings) · CycloneDX 1.6 CBOM · certificate checks in Page Test |
