@@ -1,0 +1,91 @@
+# OpsBot features
+
+Everything OpsBot 0.47.0 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
+
+**Principles that hold everywhere**
+- One EXE, nothing to install. Every integration is optional; a page appears when its tool is connected.
+- The AI and all MCP tools only **read**. Changes in a tool need a person, a preview and a click, and are verified afterwards.
+- What could not be read is reported as **unknown**, never as "everything is fine".
+- Logins are encrypted by Windows. Every action is in the log and in History.
+
+---
+
+## 1. Watch
+
+| Feature | What it does |
+|---|---|
+| **Overview** | One sentence for the state, key numbers (nodes up, incidents, interfaces down, events), open incidents, node health, full volumes, busiest nodes. Refreshes every minute. |
+| **Alerts** | Open alerts of every connected tool grouped into incidents with the reason; acknowledge or add notes (with preview); "Find root cause" and "Draft a mail" on every incident; alerts on a line of time; "In short" summary. |
+| **Dashboards** | Nine ready-made (operations wall, device health, one device ...), your own by hand or drafted by AI, or from a chat sentence; full screen with refresh; save as one web page. |
+| **AI Employee** | See section 3. |
+| **Mission Control** | Every agent live: Safety check, Commander, Orchestrator, Knowledge, Planner, AI Employee and 18 specialists; a swimlane of each question; what the team knew; where the time went; groundedness of answers over time with drift after a model or prompt change. |
+| **Evaluations** | Golden set of questions with what a right answer holds; scored for grounded, recall and relevance; optional AI judge; release gate; "Not right? Make it a test case" under every answer. |
+| **Wall display** | For the NOC screen: one word for the state, clock, six big tiles, incidents, the live map and the AI team in turn, a ticker of today's events; *CANNOT CHECK* in red; glass or terminal look; open with `#wall`. |
+| **Timeline** | Alerts, events, changes, tickets and log errors of all tools in one picture, with what happened shortly before an alert on the same device. |
+| **History** | Everything that happened, searchable, curves, Excel and CSV; optional SQL Server or PostgreSQL; every line sealed with the one before, so tampering shows. |
+
+## 2. Investigate
+
+| Feature | What it does |
+|---|---|
+| **Assistant** | Ask in your own words. The Commander picks specialists, the Orchestrator runs them in parallel, the AI writes the answer. Works without AI (you get the findings). Native tool calling for OpenAI, Azure OpenAI, Claude and Ollama. |
+| **Evidence receipt** | Under every answer: what was read, by whom, how old; what could not be checked; where each name in the answer stands; likely cause from fixed rules. Counted by OpsBot, not written by the AI. |
+| **Confidence and holding back** | A score per answer with the reason for every point lost; below a floor an admin chooses, the answer is held back and the draft stays one click away. |
+| **Backup AI** | A second AI service answers when the main one fails, and it is said. |
+| **Names hidden from online AI** | Device names, addresses, people and sites leave as stand-ins (device-0001, ip-0002) and come back real in the answer. |
+| **Root Cause** | Ten hypotheses ranked by evidence (Bayesian, source-independent), five whys, no AI needed. |
+| **Path Checker** | The way to a host router by router with loss, delay and TCP ports; where a fault starts (own network, firewall, provider, application, target); compare with a baseline; watch every 5 minutes to daily; HTML/SVG for the ticket. |
+| **Who runs each hop** | Provider, AS, prefix, country, registry record and contacts of internet hops (Team Cymru, RIPEstat, RDAP, PeeringDB); private addresses are never looked up outside. |
+| **Network Map** | Links between devices with zoom and full screen; find by CDP/LLDP neighbours (live, hop by hop, through NCM or SSH); world map of sites; relations, impact and the way between two things; stored graph with new and gone links. |
+| **Network Twin** | L2/L3 model from saved data only (NCM configurations, SolarWinds routing tables, NetBox, DNA Center); snapshots and diff; A-to-B path model with no packet sent; deep poll of one device through NCM, DNA Center Command Runner, a saved SSH login or a login typed for one poll. |
+| **Performance** | Anomalies against a device's own normal, interface traffic, CPU and memory history. |
+| **Network tools** | Ping, trace route, DNS, ports, certificates, IP sweep; IP monitor; "Where am I?" live map of the PC, gateway, DNS, the way out and your tools. |
+| **Page Test and monitor** | A page opened like a visitor: every request with DNS, connect, TLS, server and download time; failures in clear words; certificate and five security headers; PDF, PNG, Excel; repeat every minute to daily with pictures and mail or Teams. |
+| **Knowledge (RAG)** | OpsBot's articles and your documents (Word, text and Markdown files); words (BM25) and meaning (embeddings) fused by RRF; rerank by an AI in your own network; "How it works" shows every step. |
+
+## 3. The AI Employee
+
+- **Job description:** name, role, working hours, time zone, what it looks after, team rules, escalation contacts.
+- **Cases:** one per incident; investigates with the specialists, runs "Can the device be reached?" and your runbooks, checks the path, writes the likely cause and next steps.
+- **Follows up:** solved, back again, nobody took it, reminders and escalations.
+- **Tasks:** in plain words ("Check all disks every Monday at 9 Berlin time and mail me") or from eleven ready ones.
+- **Reports:** daily report, shift handover, post-mortem per case.
+- **Learns:** what helped is used for similar cases.
+- **Tells:** mail and Microsoft Teams channels, with "Open in OpsBot".
+- **Troubleshoot mode:** every case from acknowledge to close in stages: root cause, checks, test, fix, verify, mail and Teams. A fix runbook runs by itself only where an admin approved it in advance (at most 3 times per case a day), with a check afterwards and a rollback.
+- **Asks first:** everything else (acknowledging, notes, fixes not approved in advance) waits for a person's click: in OpsBot, or with one-time buttons in the Teams card and the mail that open OpsBot and act in that person's name.
+- Works when the window is closed and can start with Windows.
+
+## 4. Act
+
+| Feature | What it does |
+|---|---|
+| **Drafts & Checks** | Change plan with impact, conflicts, risk and rollback; problem records from repeated alerts; knowledge articles from transcripts or solved tickets; mail drafts for managers or engineers; risky commands flagged. Drafts only. |
+| **Runbooks** | Ping, trace, ports, DNS, certificate, SSH commands, approved scripts (PowerShell, Bash, Python), wait; rules after each step; by hand, as a task or for new alerts. |
+| **Plans** | Several checks in one click: morning check, device, site, security, before a change; your own or drafted by AI. |
+| **Workflows** | Rules for alerts by similarity: mail, Teams, report or an approved script; events out by syslog (UDP/TCP/TLS), HTTP POST or Splunk HEC. |
+| **Maintenance** | Mute or unmanage SolarWinds nodes now, later or repeating, in any time zone, with what you will not see; add and remove nodes (Excel/CSV lists); change log. |
+| **NCM configurations** | Changes, configurations with secrets hidden, line-by-line compare, read-only commands on up to 10 devices. |
+| **Compare inventories** | SolarWinds, NetBox, DNA Center and ServiceNow side by side: missing, retired but live, written differently. |
+
+## 5. Tools
+
+**SolarWinds** (inventory, health, SWQL) · **ServiceNow** (summary, incidents, changes, CMDB, events and alerts, problems, knowledge, flows, custom fields, records from drafts after a typed confirmation) · **Splunk** (search, saved searches, data health) · **SCOM** (summary, alerts, health) · **AppDynamics** · **ThousandEyes** · **Dynatrace** · **Datadog** · **Azure** (Monitor, Resource Health, Sentinel) · **CloudWatch** · **NetBox** · **DNA Center** · **Infoblox** · **CrowdStrike** · **Inventory** search across every tool · **Query Studio** (SQL, SWQL, SPL, ServiceNow read-only; KQL, Logs Insights, DQL, Datadog built for copying; from lists or in words).
+
+## 6. Connect AI (MCP)
+
+One MCP connection gives Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps all **38 read-only tools** over every connected product, over stdio or HTTP with a key. Every call is visible live.
+
+## 7. Settings, team and safety
+
+- **Providers:** connect each tool; logins encrypted by Windows; connection health and circuit breakers.
+- **AI:** Claude, OpenAI, Azure OpenAI, compatible servers, Ollama, llama.cpp (built-in launcher), or the shared Riyaan service; embeddings from a service of their own; backup AI.
+- **Web server for everyone:** one click sets up IIS; Windows or OpsBot accounts (Argon2id); roles viewer, operator, admin; every change with the person's name.
+- **Local database:** SQLite with vector search inside the EXE for meaning vectors and the graph of relations.
+- **Easy to use:** "What do you want to do?" (tasks in words, one click to the page), grouped menu, Simple view, find a page, an Explain button on every page, live numbers.
+- **Log and problem report:** every action, error, refusal, event and tool call in the log with secrets masked; Help sends the log as a small zip to the developer.
+- **Demo:** an invented company with a fault you start; nothing real is touched.
+
+## Not built yet
+
+Pushing configurations to devices, packet capture, update from inside the app, a code-signed EXE, phone and SMS.
