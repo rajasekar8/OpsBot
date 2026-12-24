@@ -2,6 +2,11 @@
 
 All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
 
+## 0.50.0 · 2026-12-24 · One root alert instead of forty
+- A device that is down and the alerts of everything behind it or depending on it become one incident led by the root, marked on the Alerts page; the AI Employee works one case.
+- Several down devices behind a device that sent no alert: that device is named as the likely root.
+- Uses the links OpsBot already knows; without them alerts are grouped as before.
+
 ## 0.49.1 · 2026-12-24 · Small update
 - A software list that was not meant to be shared is no longer inside the program.
 

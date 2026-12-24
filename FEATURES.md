@@ -1,6 +1,6 @@
 # OpsBot features
 
-Everything OpsBot 0.49.1 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
+Everything OpsBot 0.50.0 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
 
 **Principles that hold everywhere**
 - One EXE, nothing to install. Every integration is optional; a page appears when its tool is connected.
@@ -15,7 +15,7 @@ Everything OpsBot 0.49.1 can do, grouped by what you want to get done. Version b
 | Feature | What it does |
 |---|---|
 | **Overview** | One sentence for the state, key numbers (nodes up, incidents, interfaces down, events), open incidents, node health, full volumes, busiest nodes. Refreshes every minute. |
-| **Alerts** | Open alerts of every connected tool grouped into incidents with the reason; acknowledge or add notes (with preview); "Find root cause" and "Draft a mail" on every incident; alerts on a line of time; "In short" summary. |
+| **Alerts** | Open alerts of every connected tool grouped into incidents with the reason; one root alert instead of forty (a down device and what is behind it or needs it in one incident, a quiet device in front named as the likely root); acknowledge or add notes (with preview); "Find root cause" and "Draft a mail" on every incident; alerts on a line of time; "In short" summary. |
 | **Dashboards** | Nine ready-made (operations wall, device health, one device ...), your own by hand or drafted by AI, or from a chat sentence; full screen with refresh; save as one web page. |
 | **AI Employee** | See section 3. |
 | **Mission Control** | Every agent live: Safety check, Commander, Orchestrator, Knowledge, Planner, AI Employee and 18 specialists; a swimlane of each question; what the team knew; where the time went; groundedness of answers over time with drift after a model or prompt change. |
