@@ -1,0 +1,138 @@
+# Changelog
+
+All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
+
+## 0.47.0 · 2026-12-24 · Troubleshoot mode, decisions from Teams and mail
+- **Troubleshoot mode** of the AI Employee: every case goes acknowledge → root cause → sign in and check → test → fix → verify → tell → close, shown as stages on the case, in Teams and in the mail.
+- Fix runbooks run by themselves only where an admin approved them in advance (at most 3 times per case in 24 hours), then the device is checked again and a failed check runs the rollback. Otherwise the fix waits for a person.
+- One-time buttons in the Teams card and the mail (Acknowledge, Run the fix, Decline) open the team page and act in the person's name; the result goes back to Teams. No Entra app needed.
+- "What do you want to do?": tasks in words and the page that does it.
+
+## 0.46.0 · 2026-12-24 · Every action in the log, problem report
+- **Help → Send a problem report:** the log of the last day, 5 days, 30 days or the whole log, with a note, as a small zip; passwords and keys always masked, IP addresses by choice; mailed to the developer or saved for your own mail.
+- **Every action in the log:** each action with person, outcome and time; every error with its text; refusals of rights; History events and audits; every tool call of the AI and the agents; secrets masked; roll-over at 20 MB.
+- Windows Defender Firewall no longer asks: the web server page checks a free port on this PC only.
+
+## 0.45.0 · 2026-12-24 · Rerank by the local AI, zoom of the maps
+- An AI in your own network rates the knowledge candidates 0 to 10; only helpful ones are given, best first. Shown as step 4c in the inspector.
+- Zoom, move, fit and full screen for the links map, relations and the network twin.
+
+## 0.44.0 · 2026-12-24 · AI judge, deep poll sign-in, ways back
+- Evaluations can be judged by the main or the backup AI (right, partly, wrong, with a reason); it advises or counts for the gate.
+- Network twin deep poll signs in through NCM, DNA Center Command Runner, a saved SSH login, or a login typed for one poll and never kept.
+- "Whole network" and "Clear" after a search on Network Map and Network Twin.
+
+## 0.43.0 · 2026-12-23 · Backup AI and confidence
+- A second AI service answers when the main one fails, and it is said.
+- A confidence on every answer with the reason for every point lost; answers below an admin's floor are held back with the draft one click away.
+
+## 0.42.0 · 2026-12-23 · Wall display
+- Full-screen view for the operations room: state word, clock, big tiles, incidents, live map, AI team, ticker; *CANNOT CHECK* in red; glass or terminal look; `#wall`.
+
+## 0.41.0 · 2026-12-23 · Local database and stored graph
+- SQLite with vector search inside the EXE. The graph of relations is kept after every reading with first and last seen; it answers at once after a restart; new and gone links are shown.
+
+## 0.40.0 · 2026-12-23 · Evaluations
+- Golden set, scores for grounded, recall and relevance, release gate, a bad answer becomes a test in one click. Embeddings from a service of their own.
+
+## 0.39.0 · 2026-12-23 · Search by meaning
+- Embeddings of your AI service fused with the word search by Reciprocal Rank Fusion; off until an admin builds the index.
+
+## 0.38.0 · 2026-12-23 · Glass-box AI
+- Knowledge "How it works": passages, words and their worth, every candidate with its score and why. Mission Control keeps what the team knew per question; groundedness over time with drift marks.
+
+## 0.37.0 · 2026-12-23 · Query Studio and script steps
+- One page for SQL, SWQL, SPL and ServiceNow (run read-only) and KQL, Logs Insights, DQL, Datadog (for copying); from lists, ready-made or in words.
+- Runbook script steps (PowerShell, Bash, Python) after an admin approved the script once.
+
+## 0.36.0 · 2026-12-23 · Feels live
+- Freshness beside every title, numbers that count and flash, trend lines, alerts on a line of time, a friendlier assistant.
+
+## 0.35.0 · 2026-12-23 · AI writes for you
+- Knowledge articles from solved tickets and cases; mail drafts for managers or engineers; SQL "ask in words" and "explain the result".
+
+## 0.34.0 · 2026-12-22 · Easy to use
+- Grouped menu, Simple view for new installations, find a page, an Explain helper on every page, "In short" summaries.
+
+## 0.33.0 · 2026-12-22 · Native tool calling
+- OpenAI, Azure OpenAI, Claude and Ollama models call OpsBot's tools directly; arguments checked; older models keep working.
+
+## 0.32.0 · 2026-12-22 · Who is behind a hop
+- Provider, AS, prefix, registry record and contacts of internet hops; private addresses never looked up outside; answers cached.
+
+## 0.31.0 · 2026-12-22 · Network twin
+- L2/L3 model from NCM configurations, SolarWinds routing tables, NetBox and DNA Center; snapshots and diff; path model A to B with no packet sent; careful deep poll of one device; AI tool `twin_query`.
+
+## 0.30.0 · 2026-12-22 · Topology by neighbours
+- From one device along CDP and LLDP neighbours through NCM or SSH, drawn live; compared with the known map.
+
+## 0.29.0 · 2026-12-22 · Summaries first, events out
+- Key numbers before details for SCOM, SolarWinds, NetBox and DNA Center. Events to a SIEM by syslog (UDP, TCP, TLS), HTTP POST or Splunk HEC.
+
+## 0.28.0 · 2026-12-22 · ServiceNow in depth
+- Summary of 16 key numbers, events and alerts, problems, knowledge, flows, custom fields; OAuth and identity servers (Keycloak, Okta, Entra ID, Ping); records from drafts after a typed confirmation.
+
+## 0.27.0 / 0.27.1 · 2026-12-21 · Drafts & Checks, live map
+- Change plans, problem records, knowledge from transcripts, risky-command checks. A live map in Mission Control and beside the AI Employee.
+
+## 0.26.0 · 2026-12-21 · NCM configurations
+- Changes, configurations with secrets hidden, compare, read-only commands on up to 10 devices.
+
+## 0.25.0 · 2026-12-20 · The demo
+- An invented company with a fault you start and solve; nothing real is touched.
+
+## 0.24.0 · 2026-12-20 · Where am I?
+- Live animated map of the PC, gateway, DNS, the way out and your tools; arrange the menu; Help and about.
+
+## 0.23.0 · 2026-12-20 · Path Checker
+- Router by router with TCP ports; where a fault starts; compare with a baseline; watch a path; the AI Employee checks paths of its cases.
+
+## 0.22.0 · 2026-12-20 · Send by mail
+- Every table that can be saved as Excel can be sent by mail.
+
+## 0.21.0 · 2026-12-20 · Lists from Excel
+- Node lists from Excel or CSV for maintenance; page test as picture; AppDynamics in "find a device".
+
+## 0.20.0 · 2026-12-20 · For audits and reviews
+- History sealed so tampering shows; post-mortems; what you will not see during maintenance; a good question becomes a plan.
+
+## 0.19.0 · 2026-12-20 · Answers you can check
+- Evidence under every answer; names hidden from online AI.
+
+## 0.18.0 · 2026-12-20 · Microsoft Teams
+- Cases, reminders, escalations, reports and results in your Teams channels with "Open in OpsBot".
+
+## 0.17.0 · 2026-12-20 · Runbooks
+- Your troubleshooting steps done by OpsBot: ping, trace, ports, DNS, certificate, SSH commands, rules after every step.
+
+## 0.16.x · 2026-12-18 · Accounts and SQL Studio
+- Sign-in page with Windows or OpsBot accounts (Argon2id, lockout); read-only SQL Studio for SQL Server and PostgreSQL.
+
+## 0.15.0 · 2026-12-18 · One OpsBot for everyone
+- One button sets up IIS with Windows sign-in, certificate and firewall; roles viewer, operator, admin.
+
+## 0.14.0 · 2026-12-18 · History
+- Everything that happened, kept for 13 months, optionally in your SQL Server or PostgreSQL.
+
+## 0.13.0 · 2026-12-17 · Maintenance windows and a real job for the AI Employee
+- Time zones, calendars and repeating windows; job description, tasks in plain words, shift handover; a new animated look.
+
+## 0.12.0 · 2026-12-17 · Dashboards, world map, relations
+- Nine dashboards, dashboards from a chat sentence, world map of sites, relations and impact, All Features page.
+
+## 0.11.0 · 2026-12-17 · Maintenance in SolarWinds
+- Mute, unmanage, add and remove nodes with preview, confirmation and verification.
+
+## 0.10.0 · 2026-12-17 · All specialists, timeline, plans
+- 17 specialists, Timeline of all tools, ready and own plans.
+
+## 0.9.x · 2026-12-17 · Azure and CloudWatch
+- Azure Monitor, Resource Health, Sentinel; CloudWatch alarms. SCOM sign-in fixed.
+
+## 0.8.0 · 2026-12-17 · AppDynamics and ThousandEyes
+## 0.7.0 · 2026-12-17 · Compare inventories, NetBox, DNA Center
+## 0.6.0 · 2026-12-17 · The AI Employee
+## 0.5.0 · 2026-12-17 · Splunk and Microsoft SCOM
+## 0.4.0 · 2026-12-17 · ServiceNow
+## 0.3.0 · 2026-12-17 · A team of specialists
+## 0.2.0 · 2026-12-17 · Knowledge, page monitor, workflows, MCP, local AI
