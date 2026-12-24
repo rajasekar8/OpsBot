@@ -2,6 +2,12 @@
 
 All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
 
+## 0.48.0 · 2026-12-24 · Safer and steadier
+- Troubleshoot mode: the check and the rollback follow only a fix that really ran; a fix that could not run can be tried again; a check that could not run is never shown as fine; a fix runbook can name its own check; at most 3 automatic fixes per runbook and device a day; alerts matched by whole words.
+- Certificates of SolarWinds, Splunk, SCOM, DNA Center and Infoblox are remembered at the first connection and checked before any password is sent.
+- Reading one tool no longer waits for other readers of the same tool. Settings are saved all or nothing.
+- On a shared OpsBot people see their own questions in Mission Control, and an admin sends the problem report.
+
 ## 0.47.0 · 2026-12-24 · Troubleshoot mode, decisions from Teams and mail
 - **Troubleshoot mode** of the AI Employee: every case goes acknowledge → root cause → sign in and check → test → fix → verify → tell → close, shown as stages on the case, in Teams and in the mail.
 - Fix runbooks run by themselves only where an admin approved them in advance (at most 3 times per case in 24 hours), then the device is checked again and a failed check runs the rollback. Otherwise the fix waits for a person.
