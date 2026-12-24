@@ -2,6 +2,10 @@
 
 All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
 
+## 0.50.1 · 2026-12-24 · The root alert in the demo
+- The demo company has a camera and an access point behind the switch that is down; the Alerts page shows the switch as the root cause of one incident.
+- Clearer reason under a root incident; a group of similar alerts names its first device.
+
 ## 0.50.0 · 2026-12-24 · One root alert instead of forty
 - A device that is down and the alerts of everything behind it or depending on it become one incident led by the root, marked on the Alerts page; the AI Employee works one case.
 - Several down devices behind a device that sent no alert: that device is named as the likely root.
