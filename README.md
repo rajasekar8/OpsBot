@@ -388,7 +388,7 @@ Every page: [`docs/screenshots/pages`](docs/screenshots/pages).
 
 ## Status
 
-OpsBot is a personal project under active development. SolarWinds was tested on an evaluation installation; the other tools mostly against simulated servers. **Try it on a test system first.** It is not a product of SolarWinds, Microsoft, ServiceNow, Cisco or any other company named here.
+OpsBot is a personal project under active development. It has been tested against working installations of SolarWinds, SCOM, Splunk, AppDynamics, ThousandEyes and ServiceNow; the other tools so far against simulated servers. **Try it on a test system first.** It is not a product of SolarWinds, Microsoft, ServiceNow, Cisco or any other company named here.
 
 ## Contact
 
