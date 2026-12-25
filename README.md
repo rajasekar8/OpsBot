@@ -17,7 +17,7 @@ It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of
 ![pq](https://img.shields.io/badge/post--quantum-ML--KEM%20%7C%20ML--DSA%20%7C%20CBOM-a3e635?style=flat-square)
 ![integrations](https://img.shields.io/badge/integrations-14-f0556b?style=flat-square)
 
-[Download](#download) · [At a glance](#at-a-glance) · [Architecture](#architecture) · [Security](#security) · [Guide](docs/GUIDE.md) · [All features](FEATURES.md) · [Changelog](CHANGELOG.md)
+[Download](#download) · [At a glance](#at-a-glance) · [Architecture](#architecture) · [Security](#security) · [Runbook](docs/RUNBOOK.md) · [Guide](docs/GUIDE.md) · [All features](FEATURES.md) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -459,6 +459,7 @@ Every page: [`docs/screenshots/pages`](docs/screenshots/pages).
 
 ## Documentation
 
+- **[Runbook](docs/RUNBOOK.md)**: every feature, how to set it up, how to use it and what you gain; what to ask your tool teams for.
 - **[Guide](docs/GUIDE.md)**: first start, connecting tools, where to look for what, the incident flow end to end, the AI Employee, MCP, the shared server.
 - **[Features](FEATURES.md)**: the complete list.
 - **[Changelog](CHANGELOG.md)**: every version.

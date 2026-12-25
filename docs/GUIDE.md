@@ -2,6 +2,8 @@
 
 A runbook for using OpsBot day to day: first start, connecting tools, where to look for what, the incident flow from start to finish, the AI Employee, AI and MCP, and running OpsBot for a whole team.
 
+Every feature step by step, with what to ask your tool teams for: **[RUNBOOK.md](RUNBOOK.md)**.
+
 Contents
 1. [First start in 5 minutes](#1-first-start-in-5-minutes)
 2. [Where do I look for ...?](#2-where-do-i-look-for-)
