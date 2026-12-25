@@ -1,6 +1,6 @@
 # OpsBot features
 
-Everything OpsBot 0.53.0 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
+Everything OpsBot 0.72.1 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
 
 **Principles that hold everywhere**
 - One EXE, nothing to install. Every integration is optional; a page appears when its tool is connected.
@@ -41,7 +41,7 @@ Everything OpsBot 0.53.0 can do, grouped by what you want to get done. Version b
 | **Performance** | Anomalies against a device's own normal, CPU and memory history; interface traffic from SolarWinds, DNA Center, Dynatrace or Datadog with a chart per interface. |
 | **Network tools** | Ping, trace route, DNS, ports, certificates, IP sweep; IP monitor; "Where am I?" live map of the PC, gateway, DNS, the way out and your tools. |
 | **Page Test and monitor** | A page opened like a visitor: every request with DNS, connect, TLS, server and download time; failures in clear words; certificate and five security headers; PDF, PNG, Excel; repeat every minute to daily with pictures and mail or Teams.; **how the page is built**: every server it talks to, grouped as own site, own APIs, CDN, sign-in, payment, live connections, other APIs, analytics and third parties, with requests, size, time and failures. |
-| **Crypto posture** | TLS and SSH endpoints (OpsBot's own links, known devices, typed hosts) checked for quantum-safe key exchange (X25519MLKEM768, mlkem768x25519-sha256), certificate and host keys, old TLS and weak ciphers; Excel and CycloneDX 1.6 CBOM export; the assistant answers "which servers are not quantum-safe?". Read-only, started by admins. |
+| **Crypto posture** | TLS and SSH endpoints (OpsBot's own links, known devices, typed hosts, or SolarWinds devices by site, vendor, custom property or group) checked for quantum-safe key exchange (X25519MLKEM768, mlkem768x25519-sha256), certificate and host keys, old TLS and weak ciphers; Excel and CycloneDX 1.6 CBOM export; the assistant answers "which servers are not quantum-safe?". The pace is a choice (at most 5,000 endpoints, 1 to 16 at a time, pause, wait) and a scan can repeat every 1 to 30 days. Read-only, started by admins. |
 | **Knowledge (RAG)** | OpsBot's articles and your documents (Word, text and Markdown files); words (BM25) and meaning (embeddings) fused by RRF; rerank by an AI in your own network; "How it works" shows every step. |
 
 ## 3. The AI Employee
@@ -51,7 +51,9 @@ Everything OpsBot 0.53.0 can do, grouped by what you want to get done. Version b
 - **Follows up:** solved, back again, nobody took it, reminders and escalations.
 - **Tasks:** in plain words ("Check all disks every Monday at 9 Berlin time and mail me") or from eleven ready ones.
 - **Reports:** daily report, shift handover, post-mortem per case.
-- **Learns:** what helped is used for similar cases.
+- **Learns:** what helped is used for similar cases. **Past-incident memory:** a new case starts with up to 2 similar cases (same device, alert or error) of the last 10 days, both a setting (0 to 90 days, 0 to 5 cases): what a person wrote helped first, OpsBot's own conclusion of a solved case marked as not confirmed.
+- **Asks other agents:** the A2A agents of the tools behind a case (at most 3, only those an admin allowed) are asked about the device; each answer is one finding. Its page shows every agent and MCP server it can ask with a status icon.
+- **ServiceNow incident on escalation** (option): when nobody takes a case in time, also an incident in ServiceNow.
 - **Tells:** mail and Microsoft Teams channels, with "Open in OpsBot".
 - **Troubleshoot mode:** every case from acknowledge to close in stages: root cause, checks, test, fix, verify, mail and Teams. A fix runbook runs by itself only where an admin approved it in advance (at most 3 times per case a day), with a check afterwards and a rollback.
 - **Asks first:** everything else (acknowledging, notes, fixes not approved in advance) waits for a person's click: in OpsBot, or with one-time buttons in the Teams card and the mail that open OpsBot and act in that person's name.
@@ -62,7 +64,7 @@ Everything OpsBot 0.53.0 can do, grouped by what you want to get done. Version b
 | Feature | What it does |
 |---|---|
 | **Drafts & Checks** | Change plan with impact, conflicts, risk and rollback; problem records from repeated alerts; knowledge articles from transcripts or solved tickets; mail drafts for managers or engineers; risky commands flagged. Drafts only. |
-| **Runbooks** | Ping, trace, ports, DNS, certificate, SSH commands, approved scripts (PowerShell, Bash, Python), wait; rules after each step; by hand, as a task or for new alerts. |
+| **Runbooks** | Ping, trace, ports, DNS, certificate, SSH commands, approved scripts (PowerShell, Bash, Python), ask an A2A agent, a plugin, wait; rules after each step; by hand, as a task or for new alerts; "When it fails": nothing, offer a ServiceNow incident, or open one by itself. |
 | **Plans** | Several checks in one click: morning check, device, site, security, before a change; your own or drafted by AI. |
 | **Workflows** | Rules for alerts by similarity: mail, Teams, report or an approved script; events out by syslog (UDP/TCP/TLS), HTTP POST or Splunk HEC. |
 | **Maintenance** | Mute or unmanage SolarWinds nodes now, later or repeating, in any time zone, with what you will not see; add and remove nodes (Excel/CSV lists); change log. |
@@ -73,19 +75,26 @@ Everything OpsBot 0.53.0 can do, grouped by what you want to get done. Version b
 
 **SolarWinds** (inventory, health, SWQL) · **ServiceNow** (summary, incidents, changes, CMDB, events and alerts, problems, knowledge, flows, custom fields, records from drafts after a typed confirmation) · **Splunk** (search, saved searches, data health) · **SCOM** (summary, alerts, health) · **AppDynamics** · **ThousandEyes** · **Dynatrace** · **Datadog** · **Azure** (Monitor, Resource Health, Sentinel) · **CloudWatch** · **NetBox** · **DNA Center** · **Infoblox** · **CrowdStrike** · **Inventory** search across every tool · **Query Studio** (SQL, SWQL, SPL, ServiceNow read-only; KQL, Logs Insights, DQL, Datadog built for copying; from lists or in words).
 
-## 6. Connect AI (MCP)
+## 6. Connect AI (MCP), other agents (A2A) and plugins
 
-One MCP connection gives Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps all **38 read-only tools** over every connected product, over stdio or HTTP with a key. Every call is visible live.
+- **MCP server:** one MCP connection gives Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps all **39 read-only tools** over every connected product, over stdio or HTTP with a key. Every call is visible live.
+- **MCP client:** OpsBot uses the MCP servers of other tools (HTTP or stdio, a token, the session kept): it lists their tools, an admin allows those marked read-only, and the assistant calls them; results are clipped, masked and written to History.
+- **A2A client:** OpsBot asks the AI agents of other tools (ServiceNow AI Agents and any A2A agent) by their agent card, in A2A 1.0 or 0.3 (whichever both know), with no sign-in, a token or OAuth client credentials; tasks that still work are followed for up to a minute. The assistant asks only agents an admin allowed; questions are marked as reading only. The page says what to ask the other team for.
+- **A2A server:** other agents read OpsBot's agent card and ask it questions with OpsBot's A2A key (made by an admin, shown once); OpsBot answers in their version through its read-only assistant.
+- **Plugins:** a WebAssembly program and its JSON in the plugins folder; a runbook step, or a tool of the assistant when it only reads. Sandbox: no files, 64 MB, a fixed amount of work, the network only to its listed hosts (https), changing methods only when it says it changes. An admin approves each plugin by fingerprint; settings with secrets encrypted by Windows. "How to write a plugin" on the page.
+- **ServiceNow tickets (option, the first plugin):** off until an admin switches it on; then OpsBot opens incidents (assignment group and category agreed with your ServiceNow team), adds work notes and lists the open tickets of a server; OAuth (Application Registry) or user and password; a Test that writes nothing; a list of what to ask the ServiceNow team for, with the reason for each.
+- **Page "MCP and A2A":** an icon at the top; every MCP server, A2A agent and plugin with its status icon.
 
 ## 7. Settings, team and safety
 
 - **Providers:** connect each tool; logins encrypted by Windows; connection health and circuit breakers.
 - **AI:** Claude, OpenAI, Azure OpenAI, compatible servers, Ollama, llama.cpp (built-in launcher), LM Studio, vLLM, Jan, Microsoft Foundry Local, or the shared Riyaan service; embeddings from a service of their own; backup AI.
 - **Web server for everyone:** one click sets up IIS; Windows or OpsBot accounts (Argon2id) with optional passkeys (Windows Hello, phone, security key) as a second step; roles viewer, operator, admin; every change with the person's name.
-- **Local database:** SQLite with vector search inside the EXE for meaning vectors and the graph of relations.
+- **Local database:** SQLite inside the EXE: meaning vectors, the graph of relations, devices of all tools and events with full-text (trigram) search, small facts; it answers when a tool is slow or away.
+- **Large estates:** SolarWinds read in pages up to 500,000 nodes and shared by every page; one reading of alerts, nodes and SCOM health shared; root alerts in linear time; scans and sweeps with async network work (all ports of a host at once); the page sent with ETag and compression; at most 64 calls at once with a clear "busy".
 - **Easy to use:** "What do you want to do?" (tasks in words, one click to the page), grouped menu, Simple view, find a page, an Explain button on every page, live numbers.
 - **Log and problem report:** every action, error, refusal, event and tool call in the log with secrets masked; Help sends the log as a small zip to the developer.
-- **SSH logins:** ML-KEM key exchange offered first; optional ssh-mldsa44-ed25519 hybrid keys (OpenSSH 10.6+); device keys remembered.
+- **SSH logins:** ML-KEM key exchange offered first; optional ssh-mldsa44-ed25519 hybrid keys (OpenSSH 10.6+) with an ed25519 key that older devices take by themselves; "Make a new key pair" makes both; device keys remembered.
 - **Unusual values:** History quietly lists values of the last day that do not fit their usual hour.
 - **Demo:** an invented company with a fault you start; nothing real is touched.
 
