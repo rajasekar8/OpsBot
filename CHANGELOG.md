@@ -2,6 +2,39 @@
 
 All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
 
+## 0.72.1 · 2026-12-25 · Clearer texts
+- The page MCP and A2A no longer names an order of use per tool, and asks for the PC's real address for the ServiceNow team.
+
+## 0.72.0 · 2026-12-25 · Faster network scans
+- The crypto posture scan and the IP sweep wait on the network with async work: many connections on one thread, all ports of a host at once (512 connections over a sweep, 64 hosts together).
+
+## 0.71.0 · 2026-12-25 · ServiceNow tickets (option)
+- Off until an admin switches on "Let OpsBot open and update incidents in ServiceNow". Then: an incident when a runbook fails (a click, or by itself where approved) or a case is escalated, work notes, the open tickets of a server. OAuth or user and password; a Test that writes nothing; what to ask the ServiceNow team for, with the reason for each.
+
+## 0.70.0 · 2026-12-25 · Plugins
+- WebAssembly plugins in a sandbox: no files, 64 MB, a fixed amount of work, the network only to listed hosts. An admin approves each one by fingerprint; a changed file needs the approval again. Plugins are runbook steps, and those that only read are tools of the assistant.
+
+## 0.69.0 · 2026-12-25 · Crypto scan by site or group
+- Choose SolarWinds devices by site, vendor, custom property or group; choose the pace (up to 5,000 endpoints, 1 to 16 at a time, pause, wait); let the scan repeat every 1 to 30 days.
+
+## 0.68.0 · 2026-12-25 · Post-quantum SSH with fallback
+- A login with an ssh-mldsa44-ed25519 key also holds an ed25519 key; a device older than OpenSSH 10.6 gets the ed25519 key in the same connection, by itself. A new post-quantum key pair comes with its ed25519 pair. The A2A form says what to ask the other team for.
+
+## 0.67.0 · 2026-12-25 · Past-incident memory
+- A new case of the AI Employee starts with up to 2 similar cases of the last 10 days (both a setting) and what helped then.
+
+## 0.66.0 · 2026-12-25 · The AI Employee asks other agents
+- A case asks the allowed A2A agents of the tools of its alerts about the device; runbooks get an "Ask an agent" step; the AI Employee page shows the agents and MCP servers it can ask, each with a status icon.
+
+## 0.65.0 · 2026-12-25 · A2A, agent to agent
+- OpsBot asks the AI agents of other tools by their agent card, in A2A 1.0 or 0.3, with a token or OAuth client credentials; other agents ask OpsBot with its A2A key. Page "MCP and A2A" with a status icon per agent.
+
+## 0.64.0 · 2026-12-25 · MCP client
+- OpsBot uses the MCP servers of other tools: lists their tools, an admin allows the read-only ones, the assistant calls them. Top icon "MCP and A2A".
+
+## 0.54.0 to 0.63.0 · 2026-12-25 · Built for large estates
+- SolarWinds nodes read in pages (up to 500,000) and shared; a device index for questions; bulk SolarWinds reads with a longer wait; row limits added to queries; SCOM alerts asked per device and its health shared; twin snapshots shared and compressed; history writes only what changed; ping rounds 128 at once; a local store of devices and events with full-text search, used when a tool is slow; the page cached and compressed, at most 64 calls at once.
+
 ## 0.53.0 · 2026-12-25 · Faster with many devices, and a fix
 - Fix: 0.51.0 could not draw its page because of a mistake in one script; every release now checks every script of the page.
 - Root alerts stay fast in large networks (tested with 20,000 devices and 400 down at once).

@@ -5,12 +5,14 @@
 # OpsBot
 
 **An AI operations engineer in one Windows program.**
-It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of an incident, checks the network path, and works on alerts by itself as an AI Employee, with a human in the loop for every change.
+It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of an incident, checks the network path, and works on alerts by itself as an AI Employee, with a human in the loop for every change. It talks to the AI agents of other tools (A2A), uses their MCP servers, and grows with sandboxed plugins.
 
-![version](https://img.shields.io/badge/version-0.53.0-22d3ee?style=flat-square)
+![version](https://img.shields.io/badge/version-0.72.1-22d3ee?style=flat-square)
 ![platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20%7C%20Server%202016%2B-0b5cad?style=flat-square)
 ![install](https://img.shields.io/badge/install-none%20(one%20EXE)-2dd4a7?style=flat-square)
-![mcp](https://img.shields.io/badge/MCP-39%20read--only%20tools-7c72ff?style=flat-square)
+![mcp](https://img.shields.io/badge/MCP-server%20%2B%20client-7c72ff?style=flat-square)
+![a2a](https://img.shields.io/badge/A2A-1.0%20%7C%200.3-e879f9?style=flat-square)
+![plugins](https://img.shields.io/badge/plugins-WebAssembly%20sandbox-38bdf8?style=flat-square)
 ![ai](https://img.shields.io/badge/AI-cloud%20%7C%20local%20%7C%20air--gapped%20%7C%20none-f5a623?style=flat-square)
 ![pq](https://img.shields.io/badge/post--quantum-ML--KEM%20%7C%20ML--DSA%20%7C%20CBOM-a3e635?style=flat-square)
 ![integrations](https://img.shields.io/badge/integrations-14-f0556b?style=flat-square)
@@ -31,16 +33,21 @@ It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of
 | **Any AI, or none** | Anthropic Claude, OpenAI, Azure OpenAI, or local models: Ollama, llama.cpp (OpsBot can start it), LM Studio, vLLM, Jan and **Microsoft Foundry Local** (GPU or NPU of the PC). Root cause, path analysis and the agents' findings also work **with no AI at all**. |
 | **Air-gapped** | With a local model nothing leaves your network: no cloud AI, no telemetry, no update calls. |
 | **Trustworthy answers** | Every answer has an evidence receipt counted by the program (what was read, what could not be read, how old it was), a confidence score with a floor that holds weak answers back, a backup AI, golden-set **evaluations** with an optional AI judge and a release gate. |
-| **AI Employee** | Watches alerts, opens one case per incident and works it: acknowledge → root cause → sign in and check → test → fix → verify → tell → close. It fixes by itself only where an admin approved that fix in advance, at most 3 times a day per device, with a check and a rollback. |
+| **AI Employee** | Watches alerts, opens one case per incident and works it: acknowledge → root cause → sign in and check → test → fix → verify → tell → close. It fixes by itself only where an admin approved that fix in advance, at most 3 times a day per device, with a check and a rollback. **Past-incident memory**: a new case starts with up to 2 similar cases of the last 10 days (both a setting) and what helped then. It asks the A2A agents of the tools behind a case. |
 | **MCP server** | 39 read-only tools over **stdio** or **streamable HTTP** (local, own key) for Claude Desktop, Claude Code, Cursor, VS Code and Codex. One click adds OpsBot to their settings. |
+| **MCP client** | OpsBot also **uses the MCP servers of other tools** (any MCP server, over HTTP or stdio): it lists their tools, an admin allows the read-only ones, and the assistant calls them; new vendor tools appear without new connector code. Each server has a status icon. |
+| **A2A, agent to agent** | OpsBot asks the **AI agents of other tools** (ServiceNow AI Agents and any other A2A agent) in plain language and puts their answers into its own story; it reads each agent card and speaks **A2A 1.0 or 0.3**, whichever both know, with a token or **OAuth client credentials**. Other agents can ask OpsBot too, with OpsBot's own A2A key. Questions only read and are written to History. |
+| **Plugins** | A team adds a runbook step or a tool **without a new OpsBot**: a **WebAssembly** program and its JSON in the plugins folder, run in a **sandbox** (no files, 64 MB, a fixed amount of work, the network only to its listed hosts). An admin approves each plugin by its **fingerprint**; a changed file needs the approval again. Write your plugin in any language that builds WebAssembly. |
+| **ServiceNow tickets (option)** | Off by default. Switched on, OpsBot opens an incident when a runbook fails or a case is escalated (a click, or approved in advance), in the agreed assignment group and category, adds work notes, and shows the open tickets of a server. The page says exactly what to ask your ServiceNow team for. |
 | **Decisions from Teams and mail** | Cards and mails with one-time buttons (expire, single use, signed-in person acts); Microsoft Entra is optional, not needed. |
 | **Push to other systems** | Every event (alerts, cases, changes, audits, path checks) to **syslog** (UDP, TCP, TLS), an **HTTP webhook** or **Splunk HEC**, with a bounded queue and retries. Mail by SMTP, Teams by channel. |
 | **External databases** | History optionally kept in **SQL Server or PostgreSQL** (tables made by OpsBot). **SQL Studio** reads SQL Server and PostgreSQL databases with one checked SELECT at a time, inside a transaction that is always undone. |
 | **Network intelligence** | Path Checker hop by hop with TCP ports and who runs each internet hop · topology by CDP/LLDP · **network twin** (L2/L3 model from saved configs and tables, snapshots, diff, A-to-B path with no packet sent) · relations graph and impact. |
 | **Web pages** | Page Test opens a page like a visitor (headless Edge): every request with DNS, connect, TLS, server and download time, **how the page is built** (own APIs, CDN, sign-in, payment, analytics, third parties), certificate and security headers; Page Monitor repeats it on a schedule. |
-| **Post-quantum readiness** | **Crypto posture** scan of TLS and SSH endpoints: key exchange (X25519MLKEM768, mlkem768x25519-sha256), certificate and host keys, old TLS and weak ciphers, exported as a **CycloneDX 1.6 CBOM**. SSH logins offer ML-KEM key exchange first and can use **ssh-mldsa44-ed25519** hybrid keys. |
+| **Post-quantum readiness** | **Crypto posture** scan of TLS and SSH endpoints: key exchange (X25519MLKEM768, mlkem768x25519-sha256), certificate and host keys, old TLS and weak ciphers, exported as a **CycloneDX 1.6 CBOM**; by **site, vendor, custom property or group**, with a pace you choose and a scan that **repeats** every few days. SSH logins offer ML-KEM key exchange first and use **ssh-mldsa44-ed25519** hybrid keys with an **automatic ed25519 fallback** for devices older than OpenSSH 10.6. |
 | **Team console** | Optional IIS mode: one https address for everybody, Windows sign-in or OpsBot accounts with **passkeys**, roles viewer / operator / admin checked on every action. |
-| **One file** | One EXE of about 20 MB. No runtime, no database server, no agent on the devices. |
+| **Built for large estates** | Root alerts in linear time (articulation points, Tarjan) for 20,000 devices; SolarWinds read in **keyset pages** up to 500,000 nodes and shared by every page; alerts, nodes and SCOM health read once and shared; **async I/O** for scans and sweeps (hundreds of connections on one thread); a **local store** in SQLite with **full-text trigram search** for devices and events; compressed twin snapshots; the page cached by ETag and compressed. |
+| **One file** | One EXE. No runtime, no database server, no agent on the devices. |
 
 ## Why OpsBot
 
@@ -67,15 +74,19 @@ Views of one program: the overview, what goes in and out, the guardrails, the AI
 
 ```mermaid
 flowchart LR
-    IN["Interfaces<br/>desktop window · team console (IIS)<br/>MCP server · Teams and mail buttons"]
+    IN["Interfaces<br/>desktop window · team console (IIS)<br/>MCP server · A2A server<br/>Teams and mail buttons"]
     G["Guardrails<br/>sign-in and roles · prompt-injection checks<br/>read-only validators · secret masking<br/>name stand-ins · change control"]
     B["Brain<br/>Commander · Orchestrator · 19 specialists<br/>root cause · AI Employee · runbooks<br/>network twin · page test · crypto posture"]
+    X["Reach<br/>MCP client · A2A client<br/>WebAssembly plugins (sandbox)"]
     K["Knowledge and AI<br/>BM25 + vectors · RRF · rerank<br/>cloud, local or no AI"]
     T["Your tools<br/>14 integrations · devices over SSH<br/>SQL Server · PostgreSQL"]
     O["Out<br/>SMTP mail · Microsoft Teams<br/>syslog · HTTP · Splunk HEC<br/>CBOM · Excel · PDF"]
-    D[("Data on the PC<br/>SQLite + vectors · sealed history<br/>secrets encrypted by Windows")]
+    D[("Data on the PC<br/>SQLite + vectors + full-text<br/>sealed history · secrets encrypted by Windows")]
+    A2[["Other tools' AI agents<br/>and MCP servers"]]
     IN --> G --> B
     B <--> K
+    B <--> X
+    X -->|read, checked| A2
     B -->|read, checked| T
     B --> O
     B --> D
@@ -94,6 +105,9 @@ flowchart LR
         S["Devices over SSH<br/>runbooks · CDP/LLDP discovery<br/>deep poll for the twin"]
         Q["Databases<br/>SQL Server · PostgreSQL<br/>read-only SQL Studio"]
         W["Web pages<br/>headless Edge page test<br/>page monitor"]
+        AG["AI agents (A2A 1.0 / 0.3)<br/>ServiceNow AI Agents<br/>any A2A agent"]
+        MS["MCP servers of other tools<br/>over HTTP or stdio"]
+        PL["Plugins<br/>WebAssembly · own hosts only"]
     end
 
     OB(("OpsBot"))
@@ -105,6 +119,8 @@ flowchart LR
         PUSH["Event push<br/>syslog UDP · TCP · TLS<br/>HTTP webhook · Splunk HEC"]
         HDB["History database<br/>SQL Server · PostgreSQL"]
         MCPC["MCP clients<br/>Claude Desktop · Claude Code<br/>Cursor · VS Code · Codex"]
+        A2S["Other AI agents<br/>ask OpsBot over A2A<br/>with OpsBot's key"]
+        SNT["ServiceNow incidents (option)<br/>runbook failed · case escalated<br/>work notes"]
         EXP["Files<br/>Excel · CSV · PDF · PNG<br/>CycloneDX 1.6 CBOM"]
         WR["Changes, only after a click<br/>or an admin's approval in advance<br/>mute · unmanage · acknowledge · runbook fixes"]
     end
@@ -122,6 +138,8 @@ flowchart TB
     CMD --> R["Resilience<br/>5 calls per tool · cache<br/>circuit breaker · call budget"]
     R --> V["Read-only validators<br/>SWQL · SQL · SPL · ServiceNow<br/>write verbs refused before sending"]
     V --> TLS["Connection checks<br/>certificate remembered and compared<br/>SSH host keys pinned"]
+    CMD --> EXT["Outside helpers<br/>MCP tools an admin allowed (read-only)<br/>A2A agents an admin allowed<br/>plugins approved by fingerprint, sandboxed"]
+    EXT --> TLS
     TLS --> TOOLS[("Your tools")]
     TOOLS --> DG["Data guard<br/>orders hidden in tool data removed"]
     DG --> AL["Name stand-ins<br/>device-0001, ip-0002 for online AI"]
@@ -181,12 +199,12 @@ flowchart LR
         direction TB
         PIN["TLS certificate pinning<br/>before any password"]
         KEX["SSH key exchange<br/>mlkem768x25519-sha256 first"]
-        MLDSA["SSH hybrid login keys<br/>ssh-mldsa44-ed25519 (opt-in)"]
+        MLDSA["SSH hybrid login keys<br/>ssh-mldsa44-ed25519 (opt-in)<br/>ed25519 fallback by itself"]
         HK["SSH host keys remembered"]
     end
     subgraph PQ["Post-quantum readiness"]
         direction TB
-        SCAN["Crypto posture scan<br/>TLS: X25519MLKEM768 offered<br/>SSH: method lists"]
+        SCAN["Crypto posture scan<br/>TLS: X25519MLKEM768 offered<br/>SSH: method lists<br/>by site or group · repeats"]
         VER["Verdict per endpoint<br/>quantum-safe · key exchange safe<br/>not quantum-safe · could not check"]
         CBOM["CycloneDX 1.6 CBOM<br/>Excel · assistant · MCP"]
     end
@@ -196,6 +214,8 @@ flowchart LR
         MASK["Masking in logs, AI data, reports"]
         SEAL["History sealed line by line"]
         LOC["Local server on 127.0.0.1<br/>key never in the page"]
+        SBX["Plugin sandbox<br/>no files · 64 MB · fixed work<br/>listed hosts only"]
+        A2K["A2A key for other agents<br/>made by an admin, shown once"]
     end
     SCAN --> VER --> CBOM
 ```
@@ -244,7 +264,8 @@ flowchart LR
 ```mermaid
 stateDiagram-v2
     [*] --> Acknowledge: alert opens a case
-    Acknowledge --> RootCause
+    Acknowledge --> Memory: similar cases of the last days
+    Memory --> RootCause: what helped then, A2A agents asked
     RootCause --> Check: sign in, read-only commands
     Check --> Test
     Test --> Fix: proposal with runbook
@@ -269,6 +290,60 @@ flowchart LR
     C --- D[Air-gapped<br/>local model, no internet]
 ```
 
+### 10. OpsBot in the middle: MCP, A2A and plugins
+
+```mermaid
+flowchart LR
+    subgraph ASK["Ask OpsBot"]
+        direction TB
+        AIA["AI apps and IDEs<br/>over MCP (stdio, HTTP)"]
+        AGO["Other AI agents<br/>over A2A, with OpsBot's key"]
+        PPL["People<br/>window · console · Teams · mail"]
+    end
+    OB(("OpsBot<br/>read-only assistant<br/>AI Employee"))
+    subgraph USE["OpsBot asks"]
+        direction TB
+        AGT["A2A agents<br/>card read · version 1.0 or 0.3 chosen<br/>token or OAuth client credentials"]
+        MCS["MCP servers<br/>tools listed · read-only ones allowed<br/>results clipped and masked"]
+        PLG["Plugins<br/>WebAssembly sandbox<br/>approved by fingerprint"]
+        RST["Built-in connectors<br/>REST, SWQL, SPL, SQL"]
+    end
+    ASK --> OB --> USE
+```
+
+The assistant chooses among the built-in connectors, the MCP tools and A2A agents an admin allowed, and the approved plugins that only read. A plugin that changes something runs only where a person clicks or an admin allowed it in the runbook.
+
+### 11. Built for scale: techniques inside
+
+```mermaid
+flowchart TB
+    subgraph READ["Reading large tools"]
+        direction TB
+        KP["Keyset paging<br/>WHERE key > last · 5,000 a page<br/>up to 500,000 nodes"]
+        SH["Shared readings<br/>alerts 45 s · nodes 5 min · SCOM 2 min<br/>Refresh reads again"]
+        LIM["Row limits added to queries<br/>SWQL TOP · SPL head · time window"]
+    end
+    subgraph THINK["Working it out"]
+        direction TB
+        TJ["Root alerts by articulation points<br/>Tarjan, linear time"]
+        IDX["Device index<br/>names and addresses, few lookups"]
+        MEM["Past-incident memory<br/>similarity + same device, last N days"]
+    end
+    subgraph NET["Network work"]
+        direction TB
+        AIO["Async I/O<br/>scans and sweeps: hundreds of<br/>connections on one thread"]
+        PNG["Ping rounds<br/>128 at once, retry only the silent"]
+    end
+    subgraph STORE["Keeping it"]
+        direction TB
+        SQ[("SQLite on the PC<br/>devices + events with full-text<br/>trigram search · facts · vectors")]
+        ZS["Twin snapshots compressed<br/>shared in memory, not copied"]
+        WEB["Page files with ETag<br/>304 when unchanged · compressed"]
+    end
+    READ --> THINK --> STORE
+    NET --> STORE
+```
+
 ## Security
 
 Security is built in layers. Everything below is part of the program, not a setting you have to find.
@@ -283,10 +358,11 @@ Security is built in layers. Everything below is part of the program, not a sett
 | **Sessions and roles** | Cookies only over https, unreadable for scripts, never sent by other sites; idle and absolute time-outs. Roles are checked on every action, and a test fails the build if any route has no role. |
 | **Local surface** | The local server listens on 127.0.0.1 only, checks the Host header, needs a key that is never written into the page, and sends nosniff, no-frame and no-store headers. |
 | **Connections to tools** | Certificates of SolarWinds, Splunk, SCOM, DNA Center and Infoblox are remembered at the first connection and checked before any password is sent. SSH host keys are remembered; a changed key stops the login. |
-| **Post-quantum** | SSH offers mlkem768x25519-sha256 first; logins can use ssh-mldsa44-ed25519 hybrid keys (OpenSSH 10.6+). The Crypto posture scan finds what in your estate is not quantum-safe (NIST IR 8547) and exports a CBOM. |
+| **Post-quantum** | SSH offers mlkem768x25519-sha256 first; logins can use ssh-mldsa44-ed25519 hybrid keys (OpenSSH 10.6+) and fall back to their ed25519 key by themselves on older devices. The Crypto posture scan finds what in your estate is not quantum-safe (NIST IR 8547), by site or group and on a schedule, and exports a CBOM. |
+| **Agents, MCP servers and plugins** | The assistant uses only the MCP tools an admin allowed, and only read-only ones; it asks only A2A agents an admin allowed, with questions marked as reading only; answers from outside are data, clipped and masked. Other agents reach OpsBot only with its A2A key, as a viewer. Plugins run in a WebAssembly sandbox: no files, no other programs, 64 MB, a fixed amount of work, the network only to their listed hosts, changing methods only when they say they change, and only after an admin approved their fingerprint. |
 | **Audit** | Every action is logged with person, request and result. History is sealed line by line, so a changed, removed or added line shows. Problem reports mask addresses, user names and mail addresses. |
 | **"Could not check" is never "OK"** | A tool that did not answer is shown in red, in answers, scans and the wall display. |
-| **Supply chain** | One EXE with a published SHA-256; no plug-ins, no agents on your devices. |
+| **Supply chain** | One EXE with a published SHA-256; no agents on your devices; plugins only from the plugins folder, approved by fingerprint and sandboxed. |
 
 ```mermaid
 flowchart LR
@@ -343,13 +419,14 @@ All pictures are from the built-in demo (invented company, invented data). More 
 | Area | Highlights |
 |---|---|
 | **Find and explain** | Unified alerts grouped into incidents · **one root alert instead of forty**: a down device and everything behind it or depending on it in one incident, a quiet device in front named as the likely root · root cause with 10 ranked hypotheses (no AI needed) · timeline of alerts, changes, tickets and logs · post-mortems · quiet list of values that do not fit their usual hour |
-| **AI Employee** | Job description, working hours, team rules · one case per incident · Troubleshoot mode · runbooks · path check · daily report, shift handover · learns from what helped · Teams and mail |
+| **AI Employee** | Job description, working hours, team rules · one case per incident · Troubleshoot mode · runbooks · path check · past-incident memory (last 10 days, 2 cases, a setting) · asks A2A agents · ServiceNow incident on escalation (option) · daily report, shift handover · Teams and mail |
+| **Reach other tools** | MCP client (servers of other tools, read-only tools an admin allowed) · A2A client and server (1.0 and 0.3) · WebAssembly plugins · page "MCP and A2A" with a status icon for each |
 | **Network** | Path Checker · topology by CDP/LLDP · network twin · world map · relations and impact · IP monitor and sweep |
-| **Security posture** | Crypto posture scan (TLS and SSH, quantum-safe or not, weak settings) · CycloneDX 1.6 CBOM · certificate checks in Page Test |
+| **Security posture** | Crypto posture scan (TLS and SSH, quantum-safe or not, weak settings) by site, vendor, custom property or group, with a pace and a repeat · CycloneDX 1.6 CBOM · certificate checks in Page Test |
 | **SolarWinds** | Inventory, performance and anomalies, NCM configurations and safe read-only commands, maintenance (mute, unmanage) with preview, time zones and repeating windows |
-| **ServiceNow** | Incidents, change calendar and conflicts, CMDB, events and alerts, problems, knowledge, flows, custom fields, OAuth and identity servers |
+| **ServiceNow** | Incidents, change calendar and conflicts, CMDB, events and alerts, problems, knowledge, flows, custom fields, OAuth and identity servers · ServiceNow tickets option (open incidents, work notes, open tickets of a server) · ServiceNow AI Agents over A2A |
 | **Query Studio** | SQL, SWQL, SPL, ServiceNow run read-only; KQL, Logs Insights, DQL, Datadog built for copying · build from lists or ask in words |
-| **Automation** | Runbooks with rules, SSH and approved scripts (PowerShell, Bash, Python) · plans · alert workflows · scheduled tasks · events to syslog, HTTP or Splunk HEC |
+| **Automation** | Runbooks with rules, SSH and approved scripts (PowerShell, Bash, Python), "Ask an agent" (A2A) and plugin steps, "When it fails: open a ServiceNow incident" · plans · alert workflows · scheduled tasks · events to syslog, HTTP or Splunk HEC |
 | **AI you can check** | Glass box of the knowledge search · confidence per answer with a floor · backup AI · golden-set evaluations with an optional AI judge and a release gate · groundedness drift over time |
 | **For the team** | Shared web console behind IIS · Windows or OpsBot accounts with passkeys · roles viewer, operator, admin · audit log of every action · problem report to the developer |
 | **On the wall** | Wall display for the NOC with glass or terminal look · dashboards · live Mission Control of every agent |
@@ -365,6 +442,7 @@ Everything, version by version: **[FEATURES.md](FEATURES.md)** and **[CHANGELOG.
 | AppDynamics | SQL Server, PostgreSQL | Infoblox | CrowdStrike | Ollama, llama.cpp, LM Studio, vLLM, Jan |
 | Dynatrace | syslog, HTTP webhooks | Devices over SSH | | Microsoft Foundry Local |
 | Datadog · ThousandEyes | SMTP mail, Microsoft Teams | | | MCP clients: Claude Desktop, Claude Code, Cursor, VS Code, Codex |
+| Any MCP server (as a client) | ServiceNow AI Agents (A2A) | | Any other A2A agent | Your own WebAssembly plugins |
 
 ## Screenshots
 
@@ -388,7 +466,7 @@ Every page: [`docs/screenshots/pages`](docs/screenshots/pages).
 
 ## Status
 
-OpsBot is a personal project under active development. It has been tested against working installations of SolarWinds, SCOM, Splunk, AppDynamics, ThousandEyes and ServiceNow; the other tools so far against simulated servers. **Try it on a test system first.** It is not a product of SolarWinds, Microsoft, ServiceNow, Cisco or any other company named here.
+OpsBot is a personal project under active development. It has been tested against working installations of SolarWinds, SCOM, Splunk, AppDynamics, ThousandEyes and ServiceNow; the other tools, the MCP client, A2A and the ServiceNow tickets option so far against simulated servers. **Try it on a test system first.** It is not a product of SolarWinds, Microsoft, ServiceNow, Cisco or any other company named here.
 
 ## Contact
 

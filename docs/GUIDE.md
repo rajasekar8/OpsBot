@@ -11,7 +11,7 @@ Contents
 6. [Network: path, map, twin](#6-network-path-map-twin)
 7. [Automation: runbooks, plans, workflows](#7-automation-runbooks-plans-workflows)
 8. [AI: providers, knowledge, trust](#8-ai-providers-knowledge-trust)
-9. [Connect your AI app (MCP)](#9-connect-your-ai-app-mcp)
+9. [Connect your AI app (MCP), other agents (A2A) and plugins](#9-connect-your-ai-app-mcp-other-agents-a2a-and-plugins)
 10. [One OpsBot for the team (IIS)](#10-one-opsbot-for-the-team-iis)
 11. [Safety and data](#11-safety-and-data)
 12. [When something goes wrong](#12-when-something-goes-wrong)
@@ -123,6 +123,8 @@ Switch it on under *AI Employee → Job description → Troubleshoot mode* (admi
 - **Tasks:** write them in words ("Check all disks every Monday at 9 Berlin time and mail me") or pick a ready one; the result can be mailed every time or only when it changed.
 - **Decisions:** what it wants to change waits at the top of the page with a preview. Yes, No, or change it first.
 - **Conclusions** are written by fixed rules unless you let an AI write them. With an online AI, alert texts and device names go to that service; with a local AI nothing leaves your network.
+- **Past cases:** a new case starts with similar cases of the last days (default 10 days, 2 cases; 0 days switches it off).
+- **ServiceNow on escalation:** tick *When it escalates, also open a ServiceNow incident* (needs ServiceNow tickets switched on, see section 9).
 - **Keeps working** when the window is closed (job description: *Work when OpsBot is closed*), and can start with Windows.
 
 ## 5. Asking the assistant
@@ -143,8 +145,9 @@ Under every answer:
 
 ## 7. Automation: runbooks, plans, workflows
 
-- **Runbooks:** steps (ping, trace, ports, DNS, certificate, SSH command, script, wait) with rules after each step: *if the result contains X go to step N, else end*. Run by hand, as a task, for new alerts, or by the AI Employee. Admins write them, operators run them; the AI model can do neither.
+- **Runbooks:** steps (ping, trace, ports, DNS, certificate, SSH command, script, ask an A2A agent, plugin, wait) with rules after each step: *if the result contains X go to step N, else end*. Run by hand, as a task, for new alerts, or by the AI Employee. Admins write them, operators run them; the AI model can do neither.
 - **Scripts:** PowerShell, Bash or Python; an admin approves a script once, then it runs until its text changes.
+- **When it fails:** each runbook can offer a ServiceNow incident (a button on the run) or open one by itself, when ServiceNow tickets are switched on.
 - **Plans:** several checks with one result (morning check, before a change); your own or drafted by AI.
 - **Workflows:** rules for alerts by similarity: mail, Teams, report or an approved script; send events to a SIEM.
 
@@ -155,9 +158,15 @@ Under every answer:
 - **Knowledge:** OpsBot's articles plus your folder (Word, text, Markdown, CSV, JSON, logs). *Knowledge → How it works* shows how a question is matched step by step. **Search by meaning** (embeddings) and **rerank by a local AI** are off until an admin switches them on.
 - **Trust:** a confidence on every answer, a floor that holds weak answers back, **Evaluations** with a golden set, an optional AI judge and a release gate, and groundedness over time in Mission Control.
 
-## 9. Connect your AI app (MCP)
+## 9. Connect your AI app (MCP), other agents (A2A) and plugins
 
-*Connect AI* shows the configuration for Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps, over stdio or HTTP with a key. The app then reads every connected tool through OpsBot with **38 read-only tools**. Every call appears live with the app, time and result.
+*Connect AI* shows the configuration for Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps, over stdio or HTTP with a key. The app then reads every connected tool through OpsBot with **39 read-only tools**. Every call appears live with the app, time and result.
+
+The **MCP and A2A** page (the hub icon at the top) is where OpsBot reaches other tools:
+- **MCP servers:** add the server of a tool (an https address or a program on this PC), press *Discover*, and allow the tools marked read-only. The assistant then uses them.
+- **A2A agents:** add an agent by its card address or domain, with its sign-in (none, a token, or OAuth client credentials) and the tool it belongs to; tick whether the assistant and the AI Employee may ask it. *What to ask the team of the other tool for* lists what you need. To let other agents ask OpsBot, press *Make OpsBot's A2A key* and give them the key and OpsBot's card address.
+- **ServiceNow tickets:** switch on *Let OpsBot open and update incidents in ServiceNow*, fill in the instance, sign-in, assignment group and category, and press *Test* (it writes nothing). *What to ask your ServiceNow team for* lists every item with the reason.
+- **Plugins:** put a plugin's `.wasm` and `.json` into the plugins folder shown on the page, read what it may reach, and approve it. *How to write a plugin* gives the contract.
 
 ## 10. One OpsBot for the team (IIS)
 
