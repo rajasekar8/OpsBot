@@ -2,6 +2,9 @@
 
 All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
 
+## 0.51.0 · 2026-12-25 · Interface traffic from every tool
+- Performance → Interface traffic reads Cisco DNA Center (Assurance), Dynatrace (network cards of hosts) and Datadog (SNMP with Network Device Monitoring) next to SolarWinds, in the same list and chart; "Interfaces from" chooses, the first tool that knows the device answers by default.
+
 ## 0.50.1 · 2026-12-24 · The root alert in the demo
 - The demo company has a camera and an access point behind the switch that is down; the Alerts page shows the switch as the root cause of one incident.
 - Clearer reason under a root incident; a group of similar alerts names its first device.

@@ -1,6 +1,6 @@
 # OpsBot features
 
-Everything OpsBot 0.50.1 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
+Everything OpsBot 0.51.0 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
 
 **Principles that hold everywhere**
 - One EXE, nothing to install. Every integration is optional; a page appears when its tool is connected.
@@ -38,7 +38,7 @@ Everything OpsBot 0.50.1 can do, grouped by what you want to get done. Version b
 | **Who runs each hop** | Provider, AS, prefix, country, registry record and contacts of internet hops (Team Cymru, RIPEstat, RDAP, PeeringDB); private addresses are never looked up outside. |
 | **Network Map** | Links between devices with zoom and full screen; find by CDP/LLDP neighbours (live, hop by hop, through NCM or SSH); world map of sites; relations, impact and the way between two things; stored graph with new and gone links. |
 | **Network Twin** | L2/L3 model from saved data only (NCM configurations, SolarWinds routing tables, NetBox, DNA Center); snapshots and diff; A-to-B path model with no packet sent; deep poll of one device through NCM, DNA Center Command Runner, a saved SSH login or a login typed for one poll. |
-| **Performance** | Anomalies against a device's own normal, interface traffic, CPU and memory history. |
+| **Performance** | Anomalies against a device's own normal, CPU and memory history; interface traffic from SolarWinds, DNA Center, Dynatrace or Datadog with a chart per interface. |
 | **Network tools** | Ping, trace route, DNS, ports, certificates, IP sweep; IP monitor; "Where am I?" live map of the PC, gateway, DNS, the way out and your tools. |
 | **Page Test and monitor** | A page opened like a visitor: every request with DNS, connect, TLS, server and download time; failures in clear words; certificate and five security headers; PDF, PNG, Excel; repeat every minute to daily with pictures and mail or Teams.; **how the page is built**: every server it talks to, grouped as own site, own APIs, CDN, sign-in, payment, live connections, other APIs, analytics and third parties, with requests, size, time and failures. |
 | **Crypto posture** | TLS and SSH endpoints (OpsBot's own links, known devices, typed hosts) checked for quantum-safe key exchange (X25519MLKEM768, mlkem768x25519-sha256), certificate and host keys, old TLS and weak ciphers; Excel and CycloneDX 1.6 CBOM export; the assistant answers "which servers are not quantum-safe?". Read-only, started by admins. |
