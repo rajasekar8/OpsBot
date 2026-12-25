@@ -7,7 +7,7 @@
 **An AI operations engineer in one Windows program.**
 It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of an incident, checks the network path, and works on alerts by itself as an AI Employee, with a human in the loop for every change.
 
-![version](https://img.shields.io/badge/version-0.51.0-22d3ee?style=flat-square)
+![version](https://img.shields.io/badge/version-0.53.0-22d3ee?style=flat-square)
 ![platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20%7C%20Server%202016%2B-0b5cad?style=flat-square)
 ![install](https://img.shields.io/badge/install-none%20(one%20EXE)-2dd4a7?style=flat-square)
 ![mcp](https://img.shields.io/badge/MCP-39%20read--only%20tools-7c72ff?style=flat-square)
