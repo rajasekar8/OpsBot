@@ -2,6 +2,11 @@
 
 All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
 
+## 0.53.0 · 2026-12-25 · Faster with many devices, and a fix
+- Fix: 0.51.0 could not draw its page because of a mistake in one script; every release now checks every script of the page.
+- Root alerts stay fast in large networks (tested with 20,000 devices and 400 down at once).
+- One shared list of alerts for the AI Employee, workflows, history, the timeline, dashboards and every open page; read again after 45 s, after a change, when newer links are known, and by Refresh.
+
 ## 0.51.0 · 2026-12-25 · Interface traffic from every tool
 - Performance → Interface traffic reads Cisco DNA Center (Assurance), Dynatrace (network cards of hosts) and Datadog (SNMP with Network Device Monitoring) next to SolarWinds, in the same list and chart; "Interfaces from" chooses, the first tool that knows the device answers by default.
 
