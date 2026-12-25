@@ -297,6 +297,8 @@ For **ServiceNow AI Agents** the card is usually at `https://<instance>/api/sn_a
 
 You never enter a version: the card says which versions the agent speaks, and OpsBot uses the highest one both know (1.0, 0.3 or 0.2).
 
+**No card?** If the team gives only the agent's address and its A2A version, tick **The team gave no agent card, only the agent's address and A2A version**, enter the address (https; the JSON-RPC address of the agent) and choose the version (1.0, 0.3 or 0.2). OpsBot then speaks exactly that version. A card is still better: it also tells OpsBot the agent's skills.
+
 **Use**
 - Type a question into the agent's **Ask** box (operators) to test it.
 - The assistant uses the tool *ask_agent* for allowed agents.
@@ -345,7 +347,7 @@ Every incident is written to History with who opened it.
 
 **Use:** a **Plugin** step in a runbook (input as JSON, `{device}` filled in); approved plugins that only read are tools of the assistant; the **Run** box on the page. A plugin that changes something runs only where a person clicks or where an admin allowed changes in that runbook.
 
-**Write a plugin** (any language that builds WebAssembly: Rust, C, Go, Zig, AssemblyScript and others)
+**Write a plugin:** press **Download plugin template** in the Plugins section. The zip has a README with the whole contract and the sandbox limits, a table of languages (Rust, C, Zig, AssemblyScript and TinyGo tested; Python, standard Go and others not supported because they need WASI), a hello-world starter with a filled-in JSON file and a build script for each tested language, and a sample that reads one value from a REST API. In short:
 - Export `memory`, `opsbot_alloc(len) -> ptr` and `opsbot_run(ptr, len) -> i64`.
 - OpsBot writes `{"input": {...}, "settings": {...}}` as JSON and reads back `(ptr << 32) | len` of `{"ok": true, "text": "...", "data": {...}}`.
 - Import from module `opsbot`: `log(ptr, len)` and `http(ptr, len) -> i64` (request `{"method", "url", "headers", "body"}`, answer `{"status", "body"}` the same way).

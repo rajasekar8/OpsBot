@@ -1,6 +1,6 @@
 # OpsBot features
 
-Everything OpsBot 0.72.1 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
+Everything OpsBot 0.75.0 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
 
 **Principles that hold everywhere**
 - One EXE, nothing to install. Every integration is optional; a page appears when its tool is connected.
@@ -77,11 +77,11 @@ Everything OpsBot 0.72.1 can do, grouped by what you want to get done. Version b
 
 ## 6. Connect AI (MCP), other agents (A2A) and plugins
 
-- **MCP server:** one MCP connection gives Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps all **39 read-only tools** over every connected product, over stdio or HTTP with a key. Every call is visible live.
-- **MCP client:** OpsBot uses the MCP servers of other tools (HTTP or stdio, a token, the session kept): it lists their tools, an admin allows those marked read-only, and the assistant calls them; results are clipped, masked and written to History.
-- **A2A client:** OpsBot asks the AI agents of other tools (ServiceNow AI Agents and any A2A agent) by their agent card, in A2A 1.0 or 0.3 (whichever both know), with no sign-in, a token or OAuth client credentials; tasks that still work are followed for up to a minute. The assistant asks only agents an admin allowed; questions are marked as reading only. The page says what to ask the other team for.
+- **MCP server:** one MCP connection gives Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps all **39 read-only tools** over every connected product, over stdio or HTTP with a key. Every call is visible live. MCP 2026-07-28 (server/discover; no initialize or session; version and client in each request) and 2025-06-18 with its handshake for older apps.
+- **MCP client:** OpsBot uses the MCP servers of other tools (HTTP or stdio, a token); it asks server/discover first and speaks 2026-07-28 where the server can, else 2025-06-18 with its session; the page shows the version per server; it lists their tools, an admin allows those marked read-only, and the assistant calls them; results are clipped, masked and written to History.
+- **A2A client:** OpsBot asks the AI agents of other tools (ServiceNow AI Agents and any A2A agent) by their agent card, in A2A 1.0 or 0.3 (whichever both know), or by an address and version when a team gives no card, with no sign-in, a token or OAuth client credentials; tasks that still work are followed for up to a minute. The assistant asks only agents an admin allowed; questions are marked as reading only. The page says what to ask the other team for.
 - **A2A server:** other agents read OpsBot's agent card and ask it questions with OpsBot's A2A key (made by an admin, shown once); OpsBot answers in their version through its read-only assistant.
-- **Plugins:** a WebAssembly program and its JSON in the plugins folder; a runbook step, or a tool of the assistant when it only reads. Sandbox: no files, 64 MB, a fixed amount of work, the network only to its listed hosts (https), changing methods only when it says it changes. An admin approves each plugin by fingerprint; settings with secrets encrypted by Windows. "How to write a plugin" on the page.
+- **Plugins:** a WebAssembly program and its JSON in the plugins folder; a runbook step, or a tool of the assistant when it only reads. Sandbox: no files, 64 MB, a fixed amount of work, the network only to its listed hosts (https), changing methods only when it says it changes. An admin approves each plugin by fingerprint; settings with secrets encrypted by Windows. "How to write a plugin" on the page, and **Download plugin template**: a README with the contract and limits, a languages table (Rust, C, Zig, AssemblyScript and TinyGo tested), starters with a commented JSON file and a build script, and a sample that reads a REST API.
 - **ServiceNow tickets (option, the first plugin):** off until an admin switches it on; then OpsBot opens incidents (assignment group and category agreed with your ServiceNow team), adds work notes and lists the open tickets of a server; OAuth (Application Registry) or user and password; a Test that writes nothing; a list of what to ask the ServiceNow team for, with the reason for each.
 - **Page "MCP and A2A":** an icon at the top; every MCP server, A2A agent and plugin with its status icon.
 

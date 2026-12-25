@@ -2,6 +2,16 @@
 
 All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
 
+## 0.75.0 · 2026-12-25 · Plugin template
+- **Download plugin template** on the page MCP and A2A: a zip with a README (what a plugin is, the contract, the sandbox limits, how OpsBot picks it up), a table of languages, and a starter with a commented JSON file and a build script for Rust, C, Zig, AssemblyScript and TinyGo, plus a sample that reads one value from a REST API. Each starter was built and run in OpsBot before it was marked tested.
+- Plugins that need their runtime set up first (TinyGo) now work.
+
+## 0.74.0 · 2026-12-25 · MCP 2026-07-28
+- OpsBot's MCP server and client speak MCP 2026-07-28 (server/discover, no handshake or session, version and client in each request, resultType on every result) and keep 2025-06-18 for older apps and servers. The page shows the version agreed with each server.
+
+## 0.73.0 · 2026-12-25 · A2A agents without a card
+- When a team gives only an agent's address and A2A version, OpsBot connects with them. The broken 0.51.0 download was removed.
+
 ## 0.72.1 · 2026-12-25 · Clearer texts
 - The page MCP and A2A no longer names an order of use per tool, and asks for the PC's real address for the ServiceNow team.
 
