@@ -7,7 +7,7 @@
 **An AI operations engineer in one Windows program.**
 It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of an incident, checks the network path, and works on alerts by itself as an AI Employee, with a human in the loop for every change. It talks to the AI agents of other tools (A2A), uses their MCP servers, and grows with sandboxed plugins.
 
-![version](https://img.shields.io/badge/version-0.78.0-22d3ee?style=flat-square)
+![version](https://img.shields.io/badge/version-0.79.0-22d3ee?style=flat-square)
 ![platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20%7C%20Server%202016%2B-0b5cad?style=flat-square)
 ![install](https://img.shields.io/badge/install-none%20(one%20EXE)-2dd4a7?style=flat-square)
 ![mcp](https://img.shields.io/badge/MCP-2026--07--28%20%7C%202025--06--18%20%C2%B7%20server%20%2B%20client-7c72ff?style=flat-square)
@@ -98,11 +98,11 @@ curl -s https://opsbot.example.com/a2a -H "X-OpsBot-A2A-Key: KEY" -H "A2A-Versio
 
 **Let OpsBot use other tools.** On the page *MCP and A2A*: add any MCP server (HTTP or stdio; OpsBot asks `server/discover` first and speaks 2026-07-28 where it can), add A2A agents by their card (or address and version), and drop sandboxed WebAssembly plugins into the plugins folder. Hosted MCP servers that want OAuth work too: OpsBot finds the vendor's authorization server from the MCP server itself (MCP authorization spec), with **client credentials** or a **one-time sign-in by a person** (PKCE S256, the token kept for that server only and renewed by itself).
 
-**See it working.** The servers in these pictures are built with the official MCP and A2A SDKs:
+**See it working.** The MCP server and A2A agent in these pictures are built with the official MCP and A2A SDKs; the 2026-07-28 server is a second OpsBot. OAuth sign-in was also tested for real against Cloudflare's hosted MCP server:
 
 | | |
 |---|---|
-| ![MCP server and A2A agent connected](docs/screenshots/key/16-mcp-a2a-connected.png) **Connected**: an MCP server and an A2A agent, the protocol version each agreed, the read-only tools ticked; a tool that changes things can never be ticked | ![An A2A agent answers](docs/screenshots/key/17-a2a-agent-answers.png) **Ask an agent**: OpsBot sends a read-only question over A2A 1.0 and shows the answer |
+| ![MCP server and A2A agent connected](docs/screenshots/key/16-mcp-a2a-connected.png) **MCP, newest and older side by side**: one server on MCP 2026-07-28 (no handshake, no session) and one on 2025-06-18, each with the version agreed; only read-only tools can be ticked | ![An A2A agent answers](docs/screenshots/key/17-a2a-agent-answers.png) **A2A 1.0 and 0.3**: one agent found by its card (1.0), one given only by address and version (0.3); both answer a read-only question |
 | ![OAuth sign-in for an MCP server](docs/screenshots/key/18-mcp-oauth-sign-in.png) **Sign-in per server**: none, a token, OAuth client credentials, or OAuth with a person's one-time sign-in; secrets kept encrypted, never shown again | ![Connect AI apps](docs/screenshots/key/19-connect-ai-apps.png) **OpsBot as an MCP server**: one click for Claude Desktop, Cursor and VS Code; the command for Claude Code and Codex; 39 tools, all read-only |
 
 **Checked against the official SDKs**, in both directions:

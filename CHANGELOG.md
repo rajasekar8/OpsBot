@@ -2,6 +2,10 @@
 
 All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
 
+## 0.79.0 · 2026-12-26 · OAuth sign-in for MCP servers
+- Hosted MCP servers that want OAuth: OpsBot finds the vendor's authorization server from the MCP server, then uses client credentials or a person's one-time sign-in (PKCE S256, issuer checked, token only for that server, renewed by itself; secrets encrypted by Windows, never shown). Tested with Cloudflare's hosted MCP server.
+- The answer of an A2A agent asked from the page stays on its card.
+
 ## 0.78.0 · 2026-12-26 · MCP and A2A, checked with the official SDKs
 - Every MCP tool has a title, the full set of annotations and a description of every field; OpsBot's A2A card has skills with examples, security, provider and both versions. Checked in both directions against the official MCP TypeScript SDK and A2A JavaScript SDK.
 
