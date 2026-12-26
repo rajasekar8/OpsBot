@@ -2,6 +2,15 @@
 
 All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
 
+## 0.78.0 · 2026-12-26 · MCP and A2A, checked with the official SDKs
+- Every MCP tool has a title, the full set of annotations and a description of every field; OpsBot's A2A card has skills with examples, security, provider and both versions. Checked in both directions against the official MCP TypeScript SDK and A2A JavaScript SDK.
+
+## 0.77.0 · 2026-12-26 · Deep discover (Paris traceroute)
+- Beside the normal path check: every path to a service through load-balancing routers, drawn with where it splits and joins. Asks for administrator rights; touches the firewall only when the routers' answers are blocked, and removes the rule afterwards.
+
+## 0.76.0 · 2026-12-26 · Live reachability checks switch
+- On the new Settings page: off, OpsBot sends no ping, TCP or SSH check of its own and device status comes from the monitoring tools ("No data from monitoring tools", never "down"). Every change in History with who and when.
+
 ## 0.75.0 · 2026-12-25 · Plugin template
 - **Download plugin template** on the page MCP and A2A: a zip with a README (what a plugin is, the contract, the sandbox limits, how OpsBot picks it up), a table of languages, and a starter with a commented JSON file and a build script for Rust, C, Zig, AssemblyScript and TinyGo, plus a sample that reads one value from a REST API. Each starter was built and run in OpsBot before it was marked tested.
 - Plugins that need their runtime set up first (TinyGo) now work.
