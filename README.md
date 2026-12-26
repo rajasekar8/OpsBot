@@ -7,7 +7,7 @@
 **An AI operations engineer in one Windows program.**
 It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of an incident, checks the network path, and works on alerts by itself as an AI Employee, with a human in the loop for every change. It talks to the AI agents of other tools (A2A), uses their MCP servers, and grows with sandboxed plugins.
 
-![version](https://img.shields.io/badge/version-0.75.0-22d3ee?style=flat-square)
+![version](https://img.shields.io/badge/version-0.78.0-22d3ee?style=flat-square)
 ![platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20%7C%20Server%202016%2B-0b5cad?style=flat-square)
 ![install](https://img.shields.io/badge/install-none%20(one%20EXE)-2dd4a7?style=flat-square)
 ![mcp](https://img.shields.io/badge/MCP-2026--07--28%20%7C%202025--06--18%20%C2%B7%20server%20%2B%20client-7c72ff?style=flat-square)
@@ -17,7 +17,7 @@ It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of
 ![pq](https://img.shields.io/badge/post--quantum-ML--KEM%20%7C%20ML--DSA%20%7C%20CBOM-a3e635?style=flat-square)
 ![integrations](https://img.shields.io/badge/integrations-14-f0556b?style=flat-square)
 
-[Download](#download) · [At a glance](#at-a-glance) · [Architecture](#architecture) · [Security](#security) · [Runbook](docs/RUNBOOK.md) · [Guide](docs/GUIDE.md) · [All features](FEATURES.md) · [Changelog](CHANGELOG.md)
+[Download](#download) · [MCP and A2A](#mcp-and-a2a-in-one-minute) · [At a glance](#at-a-glance) · [Architecture](#architecture) · [Security](#security) · [Runbook](docs/RUNBOOK.md) · [Guide](docs/GUIDE.md) · [All features](FEATURES.md) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -65,6 +65,45 @@ Get-FileHash .\opsbot.exe -Algorithm SHA256
 - Windows 10, 11 or Server 2016 and later, 64-bit, with Microsoft Edge WebView2 (part of Windows 11 and current Windows 10).
 - The EXE is not code-signed yet: Windows SmartScreen may warn. Choose **More info → Run anyway**, after checking the hash.
 - **Try it safely first:** `opsbot.exe --demo` opens an invented company with 41 devices in three cities and a fault you start yourself. Nothing real is touched.
+
+## MCP and A2A in one minute
+
+**Use OpsBot from Claude Desktop, Cursor and other MCP apps (stdio).** Add this to the app's MCP settings (Claude Desktop: `claude_desktop_config.json`; Cursor: `~/.cursor/mcp.json`), or press the app's button on OpsBot's *Connect AI* page:
+
+```json
+{ "mcpServers": { "opsbot": { "command": "C:\\Tools\\opsbot.exe", "args": ["--mcp-stdio"] } } }
+```
+
+Claude Code: `claude mcp add opsbot -- "C:\Tools\opsbot.exe" --mcp-stdio` · VS Code (`.vscode/mcp.json`): `{ "servers": { "opsbot": { "type": "stdio", "command": "C:\\Tools\\opsbot.exe", "args": ["--mcp-stdio"] } } }`
+
+**MCP 2026-07-28 over streamable HTTP: no handshake, no session.** Port and key are on the *Connect AI* page:
+
+```bash
+curl -s http://127.0.0.1:PORT/mcp -H "Authorization: Bearer KEY" \
+  -H "MCP-Protocol-Version: 2026-07-28" -H "Mcp-Method: tools/list" -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{"_meta":{
+        "io.modelcontextprotocol/protocolVersion":"2026-07-28",
+        "io.modelcontextprotocol/clientCapabilities":{}}}}'
+```
+
+Clients on 2025-06-18 get the usual `initialize` handshake and session. Every tool comes with a title, an input schema with every field described, and `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: true`.
+
+**Ask OpsBot from another AI agent (A2A 1.0 or 0.3).** An admin makes OpsBot's A2A key on the page *MCP and A2A*:
+
+```bash
+curl -s https://opsbot.example.com/.well-known/agent-card.json      # skills, security, interfaces 1.0 and 0.3
+curl -s https://opsbot.example.com/a2a -H "X-OpsBot-A2A-Key: KEY" -H "A2A-Version: 1.0" -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"m1","role":"ROLE_USER","parts":[{"text":"Which alerts are open on the core switches?"}]}}}'
+```
+
+**Let OpsBot use other tools.** On the page *MCP and A2A*: add any MCP server (HTTP or stdio; OpsBot asks `server/discover` first and speaks 2026-07-28 where it can), add A2A agents by their card (or address and version), and drop sandboxed WebAssembly plugins into the plugins folder.
+
+**Checked against the official SDKs**, in both directions:
+
+| | OpsBot as client | OpsBot as server |
+|---|---|---|
+| MCP: TypeScript SDK 1.32.3 | uses an SDK server's tools (version agreed: 2025-06-18, which that SDK speaks) | the SDK client lists all 39 tools and calls them |
+| A2A: JavaScript SDK 1.3.0 | asks an SDK agent in A2A 1.0 and 0.3 | the SDK client reads OpsBot's card and sends it a message |
 
 ## Architecture
 

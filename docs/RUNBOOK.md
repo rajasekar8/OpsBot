@@ -159,6 +159,8 @@ Under every answer: **confidence** with the reason for each point lost, the **ev
 **Use:** enter a host and ports. Each hop shows delay and loss; internet hops show their provider, country and contacts. The verdict names the place: own network, firewall, provider, application or target. **Watch** repeats it every 5 minutes to daily and reports changes.
 **Benefit:** "is it the network?" answered with evidence for the ticket (HTML/SVG export).
 
+**Deep discover (Paris traceroute):** beside **Check**, for networks with several paths (load balancing, ECMP). It sends 8 flows; each keeps its own packet fields at every hop, so routers that balance load send it the same way each time, while different flows can take different branches. The result is a graph: every router per hop, where the way splits and joins, which flows took which branch, and the delay at each router. It needs administrator rights: if OpsBot does not have them, the page asks and Windows shows its administrator prompt for a short helper that runs only the trace; without administrator rights it says so, and the normal check still works. If Windows Firewall blocks the routers' answers, OpsBot adds a temporary rule for ICMPv4 "time exceeded" and "unreachable" for that trace only and removes it afterwards; where a company policy does not allow that, the result asks you to allow those answers (or ask IT).
+
 ### Network Map
 **Use:** links between devices (zoom, drag, full screen); **Find by neighbours** walks CDP/LLDP hop by hop through NCM or an SSH login; world map of sites; relations with *what needs this* and *what loses its way if this fails*; the links over time.
 
@@ -169,6 +171,12 @@ Under every answer: **confidence** with the reason for each point lost, the **ev
 
 ### Performance
 **Use:** anomalies against a device's own normal, CPU and memory history, interface traffic from SolarWinds, DNA Center, Dynatrace or Datadog (choose under *Interfaces from*).
+
+### Live reachability checks (page Settings)
+**What:** whether OpsBot pings and tests devices itself. **On** (the default): it does, as described below. **Off**: OpsBot sends no ping, TCP or SSH check of its own; up, down and reachability come only from the connected monitoring tools (SolarWinds, Catalyst Center / DNA Center and others), and a device no tool knows shows "No data from monitoring tools", never "down".
+**Set up:** page **Settings** → **Live reachability checks** (operators and admins). Every change is written to History with who changed it and when. The chip beside LIVE in the top bar always says where device status comes from: "Live checks" or "Status from monitoring tools".
+**With Off:** Network tools, IP sweep and Path Checker refuse with a clear note; the IP monitor shows each host's status from the tools; Where am I does not probe; runbook ping, route, port and certificate steps end the run with the tools' status ("not finished" when no tool knows the device); the assistant and MCP apps get the tools' status; the AI Employee adds "Status from monitoring tools" to each case; Discover and deep polls over SSH are refused (through NCM or DNA Center they still work). Runbook SSH and script steps, the crypto posture scan and Page Test are not reachability checks and still run.
+**Benefit:** a team that may not send probes from this PC (security policy, firewalls, alarms on ping sweeps) can still use OpsBot, with every status clearly marked as coming from the monitoring tools.
 
 ### Network Tools, IP Monitor, Where am I
 - **Network Tools:** ping, trace route, DNS, ports, certificate, connection quality, **IP sweep** of a range (all ports of a host are tested at once; public addresses need a tick that you may scan them).
