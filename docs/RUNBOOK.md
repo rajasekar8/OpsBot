@@ -279,7 +279,7 @@ Page **Runbooks**. Admins write them, operators run them; the AI can do neither.
 ### 8.2 MCP client: OpsBot uses other tools' MCP servers
 **What:** many tools offer their own MCP server. OpsBot connects to it, lists its tools, and the assistant can use the ones an admin allowed.
 **Set up (admins), page MCP and A2A** (hub icon at the top):
-1. **Add an MCP server:** a name; transport **HTTP** (the server's https address; plain http only on this PC) with an optional token, or **stdio** (a program on this PC and its arguments).
+1. **Add an MCP server:** a name; transport **HTTP** (the server's https address; plain http only on this PC) or **stdio** (a program on this PC and its arguments). For HTTP choose the **sign-in**: none, a token or API key, **OAuth client credentials** (client id and secret of the vendor's OAuth app; no person needed), or **OAuth sign-in by a person** (press **Sign in**, sign in on the vendor's page once; OpsBot keeps the refresh token encrypted and renews the access token by itself). OpsBot finds the vendor's authorization server from the server itself, as the MCP authorization spec describes; leave the client id empty where the vendor lets OpsBot register itself.
 2. Save: OpsBot connects (status icon) and lists its tools.
 3. Tick the tools the assistant may use and press **Save the allowed tools**. Only tools the server marks as read-only can be allowed.
 **Use:** ask the assistant as usual; it calls an allowed tool when it helps. Results are cut, masked and written to History. Tool lists refresh every 10 minutes.
