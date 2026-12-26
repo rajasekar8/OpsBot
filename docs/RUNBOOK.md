@@ -1,6 +1,6 @@
 # OpsBot runbook: set up, use and benefit from every feature
 
-This is the complete hands-on guide for OpsBot 0.72.1. For each feature it says **what it is**, **how to set it up**, **how to use it** and **what you gain**. The shorter [Guide](GUIDE.md) gives the day-to-day flow; [FEATURES.md](../FEATURES.md) lists everything in one table.
+This is the complete hands-on guide for OpsBot 0.86.0. For each feature it says **what it is**, **how to set it up**, **how to use it** and **what you gain**. The shorter [Guide](GUIDE.md) gives the day-to-day flow; [FEATURES.md](../FEATURES.md) lists everything in one table.
 
 **How to find a page.** Every page named here is in the menu on the left. If you do not see it, type its name into **Find a page** at the top of the menu, or switch on **Show all pages** at the bottom of the menu (the Simple view hides pages you have not used).
 
@@ -140,6 +140,11 @@ Page **Assistant**, card **AI service** (also offered by the first-start helper)
 - **Timeline:** alerts, events, changes, tickets and log errors of all tools on one line of time, with what happened shortly before an alert on the same device.
 - **History:** everything that happened, searchable, with curves, Excel and CSV. Each line is sealed with the one before, so a changed line shows. Optionally kept in **SQL Server or PostgreSQL** too (History settings). **Unusual values** quietly lists values of the last day that do not fit their usual hour.
 
+### Monitoring hygiene
+**Use:** page **Monitoring hygiene** (eye icon). A report on the monitoring itself, in six parts: AppDynamics agents down or old; AppDynamics health rules that are off or have no policy acting on them; hosts with no Splunk events in 24 hours that were seen in the 7 days before; alerts that never fired (needs Splunk's MCP server with its tool allowed, otherwise "not checked"); the ten noisiest alert rules from OpsBot's history; ThousandEyes tests without an alert rule. Each part says **checked**, **checked in part**, **could not check** or **not connected**. Viewers read and run it; Excel export.
+**Set up (admins):** the weekly day and hour, and a mail address if the report should be mailed.
+**Benefit:** you learn that a host went quiet or a rule was switched off before an incident shows it.
+
 ### Health
 **Use:** each connection with calls, errors, cache and circuit breaker; why a tool is slow.
 
@@ -153,7 +158,7 @@ Under every answer: **confidence** with the reason for each point lost, the **ev
 **Benefit:** one question instead of ten consoles, and an answer you can check.
 
 ### Root Cause
-**Use:** on an incident press **Find root cause**, or open the page and choose a device or alert. Ten hypotheses ranked by evidence, five whys, the timeline; no AI needed.
+**Use:** on an incident press **Find root cause**, or open the page and choose a device or alert. Ten hypotheses ranked by evidence, five whys, the timeline; no AI needed. With Dynatrace connected, the root cause entity of an open problem counts as evidence (section *Dynatrace root cause* in the report).
 
 ### Path Checker
 **Use:** enter a host and ports. Each hop shows delay and loss; internet hops show their provider, country and contacts. The verdict names the place: own network, firewall, provider, application or target. **Watch** repeats it every 5 minutes to daily and reports changes.
@@ -170,7 +175,7 @@ Under every answer: **confidence** with the reason for each point lost, the **ev
 **Benefit:** what-if and "what changed?" without touching production.
 
 ### Performance
-**Use:** anomalies against a device's own normal, CPU and memory history, interface traffic from SolarWinds, DNA Center, Dynatrace or Datadog (choose under *Interfaces from*).
+**Use:** anomalies, CPU and memory history, and interface traffic from SolarWinds, DNA Center, Dynatrace or Datadog (choose under *Interfaces from*). Whether a value is unusual is judged first by an allowed Dynatrace baseline tool (page MCP and A2A), otherwise against the same hour of the 14 days before; with less history than 7 days it says so. Every answer starts with *Method: ...*.
 
 ### Live reachability checks (page Settings)
 **What:** whether OpsBot pings and tests devices itself. **On** (the default): it does, as described below. **Off**: OpsBot sends no ping, TCP or SSH check of its own; up, down and reachability come only from the connected monitoring tools (SolarWinds, Catalyst Center / DNA Center and others), and a device no tool knows shows "No data from monitoring tools", never "down".
@@ -199,6 +204,7 @@ Under every answer: **confidence** with the reason for each point lost, the **ev
 
 ### Tool pages
 ServiceNow, Splunk, SCOM, AppDynamics, ThousandEyes, Azure, CloudWatch, NetBox and DNA Center each have their own page with the views that tool is good at (for example the ServiceNow change calendar with conflicts).
+**AppDynamics:** open an application for its business transactions with slow, very slow and stalled calls and the 95th percentile ("no data" when the controller has none), errors by name, snapshots of failed and slow calls (masked, the query part of addresses hidden), and health rules with the policies acting on them; **Nodes** per tier shows CPU, memory and JVM/CLR numbers, **Details** per database its numbers. A part that cannot be read says "could not check".
 
 ---
 
@@ -211,7 +217,8 @@ Page **AI Employee**. It watches alerts, opens one case per incident and works i
 2. **Working hours:** shift start, end and days; what to do outside the shift (only critical, rest, or as usual); shift handover.
 3. **What it looks after:** watch interval, which severity opens a case, only devices or alerts with certain words, what to ignore, first checks ("Can the device be reached?"), path checks and the TCP ports to test.
 4. **How your team works:** team rules it follows in every conclusion (no passwords here), and whether an AI writes the conclusions.
-5. **Past cases:** look back (days, default 10, 0 = off, at most 90) and how many similar cases to use (default 2, at most 5).
+5. **Past cases:** look back (days, default 10, 0 = off, at most 90) and how many similar cases to use (default 2, at most 5); for *familiar or new*: the days looked at (default 30), from which share an alert is frequent (20%) or rare (5%), and the minutes before an alert searched for its probable origin (15).
+   **Business impact (admins):** one line per name, `critical: name`, `high: name` or `normal: name` (# for comments); a name is matched as a whole word in the case's device, title, alerts and objects.
 6. **Reports, mail and Teams:** daily report time, mail address, Teams channel, whether every case is mailed or posted.
 7. **Troubleshoot mode** and *acknowledge without asking* (admins).
 8. **When nobody reacts:** remind after N hours, escalate after N hours to a mail address and/or Teams channel, and optionally **also open a ServiceNow incident** (needs ServiceNow tickets, section 8.4).
@@ -219,7 +226,7 @@ Page **AI Employee**. It watches alerts, opens one case per incident and works i
 
 **Use**
 - **Today:** what it is doing now; the row *It can ask:* shows every A2A agent and MCP server it can use, each with a status icon.
-- **Cases:** one per incident with the findings of the specialists, the path check, your runbooks' results, **similar past cases** (what a person wrote helped first, its own earlier conclusions marked "not confirmed"), and the answers of the **A2A agents** of the tools behind the case (only agents an admin allowed). Write **what helped** into a case: next time it starts from it.
+- **Cases:** one per incident with the findings of the specialists, the path check, your runbooks' results, **similar past cases** (what a person wrote helped first, its own earlier conclusions marked "not confirmed"), and the answers of the **A2A agents** of the tools behind the case (only agents an admin allowed). Each case also says whether its alert is **new, rare, occasional or frequent** on that device and names its **probable origin** (the alert most often seen shortly before it); with AppDynamics or Dynatrace it adds their detail and **about how many users are affected**. Open cases are ordered by **business impact**, then users affected. Write **what helped** into a case: next time it starts from it.
 - **Tasks:** in words ("Check all disks every Monday at 9 Berlin time and mail me") or from ready ones.
 - **Decisions:** what it wants to change waits at the top with a preview: Yes, No, or change it first. The same decision comes as one-time buttons in the Teams card and the mail.
 - **Journal:** everything it did.
@@ -283,6 +290,7 @@ Page **Runbooks**. Admins write them, operators run them; the AI can do neither.
 2. Save: OpsBot connects (status icon) and lists its tools.
 3. Tick the tools the assistant may use and press **Save the allowed tools**. Only tools the server marks as read-only can be allowed.
 **Use:** ask the assistant as usual; it calls an allowed tool when it helps. Results are cut, masked and written to History. Tool lists refresh every 10 minutes.
+**Vendor AI as specialists:** known read-only tools of the Dynatrace, Datadog, Splunk and ThousandEyes MCP servers are used by OpsBot's own specialists (Log, Application, Cause, Path) once allowed. Beside each tool the page says which specialist uses it, "would use it once allowed", or that it may change something and no specialist uses it. If the vendor's server cannot be reached, that specialist reports "could not check".
 **Benefit:** a new tool or a new vendor capability without waiting for a new OpsBot version.
 
 ### 8.3 A2A: OpsBot and other AI agents

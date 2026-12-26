@@ -2,6 +2,27 @@
 
 All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
 
+## 0.86.0 · 2026-12-26 · Business impact on cases
+- Admins tag names (applications, services, devices) as critical, high or normal, one per line. Open cases are ordered by that tag first and then by users affected; each case shows its tag. A place for SLO burn is reserved.
+
+## 0.85.0 · 2026-12-26 · Monitoring hygiene report
+- A new page **Monitoring hygiene** lists AppDynamics agents down or old, health rules off or with no policy, hosts with no Splunk events for 24 hours, alerts that never fired (through Splunk's MCP server), the ten noisiest alert rules and ThousandEyes tests without an alert rule. Each part says whether it was checked, checked in part, could not be checked or is not connected. Viewers read and run it; admins set a weekly schedule with optional mail; Excel export.
+
+## 0.84.0 · 2026-12-26 · Baselines from the tool first
+- Whether a value is unusual is judged first by an allowed Dynatrace baseline tool, otherwise against the same hour of the 14 days before. Every answer names its method.
+
+## 0.83.0 · 2026-12-26 · Dynatrace problem depth
+- The detail of each open Dynatrace problem is read once and again only when the problem changes. The root cause entity Dynatrace names counts as evidence in Root Cause; cases show about how many users are affected.
+
+## 0.82.0 · 2026-12-26 · Familiar or new
+- Each case says whether its alert is new, rare, occasional or frequent on that device in the last 30 days, and names the alert that most often came in the 15 minutes before it. Limits are settings of the AI Employee.
+
+## 0.81.0 · 2026-12-26 · Vendor AI as specialists
+- Known read-only tools on the Dynatrace, Datadog, Splunk and ThousandEyes MCP servers join the Log, Application, Cause and Path specialists once an admin allows them. The page MCP and A2A shows which specialist uses each tool; a vendor server that cannot be reached is "could not check".
+
+## 0.80.0 · 2026-12-26 · AppDynamics depth
+- Business transactions with slow, very slow and stalled calls and the 95th percentile ("no data", never 0); errors by name; snapshots of failed and slow calls (masked, query parts hidden); health rules and the policies acting on them; nodes per tier with JVM/CLR numbers; database numbers. Cases with AppDynamics alerts get the same detail. Each part that cannot be read says "could not check".
+
 ## 0.79.0 · 2026-12-26 · OAuth sign-in for MCP servers
 - Hosted MCP servers that want OAuth: OpsBot finds the vendor's authorization server from the MCP server, then uses client credentials or a person's one-time sign-in (PKCE S256, issuer checked, token only for that server, renewed by itself; secrets encrypted by Windows, never shown). Tested with Cloudflare's hosted MCP server.
 - The answer of an A2A agent asked from the page stays on its card.
