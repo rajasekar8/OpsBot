@@ -1,6 +1,6 @@
 # OpsBot features
 
-Everything OpsBot 0.86.0 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
+Everything OpsBot 1.0.5 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
 
 **Principles that hold everywhere**
 - One EXE, nothing to install. Every integration is optional; a page appears when its tool is connected.
@@ -29,7 +29,7 @@ Everything OpsBot 0.86.0 can do, grouped by what you want to get done. Version b
 
 | Feature | What it does |
 |---|---|
-| **Assistant** | Ask in your own words. The Commander picks specialists, the Orchestrator runs them in parallel, the AI writes the answer. Works without AI (you get the findings). Native tool calling for OpenAI, Azure OpenAI, Claude and Ollama. |
+| **Assistant** | Ask in your own words. The Commander picks specialists, the Orchestrator runs them in parallel, the AI writes the answer. Works without AI (you get the findings). Metric and anomaly answers come with a chart to keep as PNG, SVG or CSV; *Try asking* shows questions that work. Searches and counts SolarWinds nodes by any custom property ("How many nodes per Site?"), also without AI. Native tool calling for OpenAI, Azure OpenAI, Claude and Ollama. |
 | **Evidence receipt** | Under every answer: what was read, by whom, how old; what could not be checked; where each name in the answer stands; likely cause from fixed rules. Counted by OpsBot, not written by the AI. |
 | **Confidence and holding back** | A score per answer with the reason for every point lost; below a floor an admin chooses, the answer is held back and the draft stays one click away. |
 | **Backup AI** | A second AI service answers when the main one fails, and it is said. |
@@ -56,6 +56,13 @@ Everything OpsBot 0.86.0 can do, grouped by what you want to get done. Version b
 - **Familiar or new:** each case says whether its alert is new, rare, occasional or frequent on that device (30 days) and names the alert that most often came in the 15 minutes before it.
 - **Deeper detail:** cases with AppDynamics alerts get slow calls, errors by name, snapshots and violated health rules; cases with Dynatrace problems get the root cause entity, its evidence and about how many users are affected.
 - **Business impact:** admins tag names as critical, high or normal; open cases are ordered by that tag, then by users affected (a place for SLO burn is reserved).
+- **Evidence first:** the AI writer reads the likely cause, the Dynatrace root cause, the path check and past cases before the rest; "Root cause" is done only with a likely cause, else "No cause found". A case with a root is investigated on the root device with the checks that fit the alert.
+- **Scores and honesty:** every conclusion gets a score (receipt, confidence, groundedness); one that names what no tool said becomes "AI draft, please check".
+- **Looks again** when a case grows (severity rose, a device or alert joined); the slower sources are read side by side, with a time limit.
+- **Right or Wrong** on solved cases: Right becomes a confirmed lesson, Wrong is never used again and offered to Evaluations; cases can be replayed in Evaluations.
+- **Deep investigation** (one switch, off at first): tests its likely causes in rounds with read-only checks it picks from a fixed menu, stops when sure enough; can split two problems in one incident (a person decides); learns only from outcomes a person confirmed; safe fixes with a pre-flight check, dry run, check after 10 minutes and rollback, never without a click.
+- **In pictures:** post-mortems, daily reports and handovers have time charts and pies, also in the mail.
+- Every new behaviour has its own switch in the folded *Advanced* part of the job description.
 - **Asks other agents:** the A2A agents of the tools behind a case (at most 3, only those an admin allowed) are asked about the device; each answer is one finding. Its page shows every agent and MCP server it can ask with a status icon.
 - **ServiceNow incident on escalation** (option): when nobody takes a case in time, also an incident in ServiceNow.
 - **Tells:** mail and Microsoft Teams channels, with "Open in OpsBot".
@@ -71,7 +78,7 @@ Everything OpsBot 0.86.0 can do, grouped by what you want to get done. Version b
 | **Runbooks** | Ping, trace, ports, DNS, certificate, SSH commands, approved scripts (PowerShell, Bash, Python), ask an A2A agent, a plugin, wait; rules after each step; by hand, as a task or for new alerts; "When it fails": nothing, offer a ServiceNow incident, or open one by itself. |
 | **Plans** | Several checks in one click: morning check, device, site, security, before a change; your own or drafted by AI. |
 | **Workflows** | Rules for alerts by similarity: mail, Teams, report or an approved script; events out by syslog (UDP/TCP/TLS), HTTP POST or Splunk HEC. |
-| **Maintenance** | Mute or unmanage SolarWinds nodes now, later or repeating, in any time zone, with what you will not see; add and remove nodes (Excel/CSV lists); change log. |
+| **Maintenance** | Mute or unmanage SolarWinds nodes now, later or repeating, in any time zone, with what you will not see; add and remove nodes (Excel/CSV lists), with **Test SNMP first** (SolarWinds tries the credentials and adds nothing) and custom properties set on each new node and read back; change log. |
 | **NCM configurations** | Changes, configurations with secrets hidden, line-by-line compare, read-only commands on up to 10 devices. |
 | **Compare inventories** | SolarWinds, NetBox, DNA Center and ServiceNow side by side: missing, retired but live, written differently. |
 

@@ -1,6 +1,6 @@
 # OpsBot runbook: set up, use and benefit from every feature
 
-This is the complete hands-on guide for OpsBot 0.86.0. For each feature it says **what it is**, **how to set it up**, **how to use it** and **what you gain**. The shorter [Guide](GUIDE.md) gives the day-to-day flow; [FEATURES.md](../FEATURES.md) lists everything in one table.
+This is the complete hands-on guide for OpsBot 1.0.5. For each feature it says **what it is**, **how to set it up**, **how to use it** and **what you gain**. The shorter [Guide](GUIDE.md) gives the day-to-day flow; [FEATURES.md](../FEATURES.md) lists everything in one table.
 
 **How to find a page.** Every page named here is in the menu on the left. If you do not see it, type its name into **Find a page** at the top of the menu, or switch on **Show all pages** at the bottom of the menu (the Simple view hides pages you have not used).
 
@@ -155,6 +155,7 @@ Page **Assistant**, card **AI service** (also offered by the first-start helper)
 ### Assistant
 **Use:** ask in your own words: *"Why is erp-db-01 slow?"*, *"What changed before the shop went down?"*, *"Morning check please"*. The Commander picks specialists, they read the tools in parallel, the AI writes the answer.
 Under every answer: **confidence** with the reason for each point lost, the **evidence receipt** (what was read, how old, what could not be checked), *See how this was made* (Mission Control) and *Not right? Make it a test case*.
+Metric and anomaly questions (*"Show the CPU of erp-db-01 for 7 days"*) come with a chart: **PNG**, **SVG** or **CSV** to keep. With SolarWinds custom properties, ask *"How many nodes per Site?"* or *"servers in Berlin"*: the answer counts or finds nodes by any custom property, also without an AI. The card **Try asking** beside the chat shows questions that work.
 **Benefit:** one question instead of ten consoles, and an answer you can check.
 
 ### Root Cause
@@ -222,6 +223,7 @@ Page **AI Employee**. It watches alerts, opens one case per incident and works i
 6. **Reports, mail and Teams:** daily report time, mail address, Teams channel, whether every case is mailed or posted.
 7. **Troubleshoot mode** and *acknowledge without asking* (admins).
 8. **When nobody reacts:** remind after N hours, escalate after N hours to a mail address and/or Teams channel, and optionally **also open a ServiceNow incident** (needs ServiceNow tickets, section 8.4).
+   **Advanced** (folded): each newer behaviour has its own switch, on at first: evidence first for the writer, order by severity, the report writer, case focus on the root device, look again when a case grows (minutes, 0 = never), scores, side by side reading. **Deep investigation** is off at first: when on, the employee tests its likely causes in rounds (at most 4 rounds, 12 reads, 180 seconds) with read-only checks it picks from a fixed menu.
 9. Press **Save job description**, then **Start work**. *Go on working when the window is closed* and *Start with Windows* keep it running.
 
 **Use**
@@ -230,6 +232,8 @@ Page **AI Employee**. It watches alerts, opens one case per incident and works i
 - **Tasks:** in words ("Check all disks every Monday at 9 Berlin time and mail me") or from ready ones.
 - **Decisions:** what it wants to change waits at the top with a preview: Yes, No, or change it first. The same decision comes as one-time buttons in the Teams card and the mail.
 - **Journal:** everything it did.
+- **Right or Wrong:** on a solved case (also as a one-time link in the mail). Right makes its conclusion a confirmed lesson; Wrong keeps it out of past cases and offers it to Evaluations.
+- **Reports in pictures:** post-mortem, daily report and handover show time charts and pies beside the words, also in the mail.
 
 **Troubleshoot mode:** every case goes through acknowledge → root cause → sign in and check (runbooks) → test → fix → verify → tell → close. A fix runbook runs by itself only where an admin approved it in advance for that kind of alert (at most 3 times a day per device), is checked afterwards and rolled back if the check finds a problem.
 
@@ -267,6 +271,7 @@ Page **Runbooks**. Admins write them, operators run them; the AI can do neither.
 
 ### Maintenance (SolarWinds)
 **Use:** mute or unmanage nodes now, later or repeating, in any time zone, with a preview of what you will not see; add and remove nodes from Excel/CSV lists; change log.
+**Add nodes:** enter up to 20 addresses and press **Check** (already in SolarWinds? answers ping?). **Test SNMP first** lets SolarWinds try the chosen credentials without adding anything: you see which addresses answer, with name and model, and the test is removed again. Fill in **Custom properties for the new nodes** (one field per custom property of your SolarWinds; empty ones are left out): they are set on each node once it is added and read back; the result says *set* or *not set* with the reason.
 
 ### NCM Configs
 **Use:** configuration changes, configurations with secrets hidden, line-by-line compare, read-only commands on up to 10 devices.

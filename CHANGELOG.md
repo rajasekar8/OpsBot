@@ -2,6 +2,63 @@
 
 All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
 
+## 1.0.5 · 2026-12-27 · Custom properties on new nodes
+- Adding nodes: one field per custom property of your SolarWinds; set on each new node once it is added and read back ("set" only when SolarWinds shows it, else "not set" with the reason).
+
+## 1.0.4 · 2026-12-27 · Test SNMP first
+- Adding nodes: SolarWinds tries the chosen SNMP credentials and adds nothing; you see which addresses answer, with name, vendor and model; the test is removed afterwards. In the change log as "test SNMP (nothing added)".
+
+## 1.0.3 · 2026-12-27 · Custom properties for the assistant
+- The assistant sees SolarWinds custom properties: it finds nodes by any value and counts nodes per vendor, type, status, version, location or custom property ("How many nodes per Site?"), also without an AI.
+
+## 1.0.2 · 2026-12-27 · Full test pass
+- Fixed: the network twin's deep poll, the root on the Overview right after start, causes in plain words, chart questions without an AI, maintenance with an end that had passed. Faster Overview and AI Employee page. Friendlier pages: not-connected pages say what the tool gives with a button to connect it; Performance and Root Cause offer devices worth a look; alert rings on the Overview; *Try asking* in the assistant; the hygiene page says what it can check.
+
+## 1.0.1 · 2026-12-27 · Safe fixes
+- With Deep investigation on, a fix is proposed only with a pre-flight check, a dry run where the tool has one, a check of the result after 10 minutes and a rollback; a fix that did not help is remembered. Nothing runs without a person's click.
+
+## 1.0.0 · 2026-12-27 · Learning from confirmed outcomes
+- Deep investigation orders its checks by what helped in cases a person confirmed (Right, or a written lesson); never from its own guesses.
+
+## 0.99.0 · 2026-12-27 · Several causes and self-checks
+- Two problems in one incident can be split (a person decides). A cause is called confirmed only when it is sure enough and passes its self-checks (time order, a check that could have proved it wrong).
+
+## 0.98.0 · 2026-12-27 · Case graph
+- Deep investigation knows what depends on what (devices, applications, back ends); a cause that is not upstream of the alerts is never "sure enough".
+
+## 0.97.0 · 2026-12-27 · Deep investigation
+- One switch in the job description, off at first: the AI Employee tests its likely causes in rounds, reading what best separates them from a fixed menu of read-only checks (the AI picks by number, never writes a command), and stops when sure enough or out of budget (4 rounds, 12 reads, 180 seconds).
+
+## 0.96.0 · 2026-12-27 · Charts everywhere
+- Metric and anomaly answers in the assistant come with a chart to keep as PNG, SVG or CSV; post-mortems, daily reports and handovers have time charts and pies, also in the mail; the hygiene report shows a ring and bars.
+
+## 0.95.0 · 2026-12-27 · Chat follows the question
+- The assistant reads the metric the question is about (memory, disk, interface); you choose which Splunk indexes are read; cases can be replayed in Evaluations.
+
+## 0.94.0 · 2026-12-27 · Right or Wrong
+- On solved cases, also as a one-time link in the mail: Right makes the conclusion a confirmed lesson; Wrong keeps it out of past cases and offers it to Evaluations.
+
+## 0.93.0 · 2026-12-27 · Faster cases
+- The slower sources (SCOM, ServiceNow history, A2A agents, AppDynamics, Dynatrace) are read side by side; after 120 seconds a part says "could not check in time".
+
+## 0.92.0 · 2026-12-27 · A score for every conclusion
+- Receipt, confidence and groundedness; a conclusion that names what no tool said becomes "AI draft, please check".
+
+## 0.91.0 · 2026-12-27 · Look again when a case grows
+- A case is looked at again when its severity rose or a device or alert joined; Teams and mail only when the severity rose.
+
+## 0.90.0 · 2026-12-27 · The root device first
+- A case with a root is investigated on the root device, with the checks that fit the alert (CPU, memory, disk, interface, path, relations).
+
+## 0.89.0 · 2026-12-27 · Honest stages, work by impact
+- "Root cause" is done only with a likely cause, else "No cause found"; new work is ordered by business impact, severity and users affected; daily reports and handovers have their own writer. Each newer behaviour has a switch in the folded Advanced part of the job description.
+
+## 0.88.0 · 2026-12-27 · Evidence first
+- The AI writer reads the strongest evidence first: likely cause, Dynatrace root cause, Path Checker, past cases, then alerts; "could not check" always last.
+
+## 0.87.0 · 2026-12-27 · Area words, whole words only
+- Area and ignore words match whole words in the incident's values, never in field names; after a change the page says which open incidents the new rule takes or leaves.
+
 ## 0.86.0 · 2026-12-26 · Business impact on cases
 - Admins tag names (applications, services, devices) as critical, high or normal, one per line. Open cases are ordered by that tag first and then by users affected; each case shows its tag. A place for SLO burn is reserved.
 
