@@ -1,6 +1,6 @@
 # OpsBot features
 
-Everything OpsBot 1.0.5 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
+Everything OpsBot 1.1.3 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
 
 **Principles that hold everywhere**
 - One EXE, nothing to install. Every integration is optional; a page appears when its tool is connected.
@@ -30,7 +30,13 @@ Everything OpsBot 1.0.5 can do, grouped by what you want to get done. Version by
 | Feature | What it does |
 |---|---|
 | **Assistant** | Ask in your own words. The Commander picks specialists, the Orchestrator runs them in parallel, the AI writes the answer. Works without AI (you get the findings). Metric and anomaly answers come with a chart to keep as PNG, SVG or CSV; *Try asking* shows questions that work. Searches and counts SolarWinds nodes by any custom property ("How many nodes per Site?"), also without AI. Native tool calling for OpenAI, Azure OpenAI, Claude and Ollama. |
+| **Steps** | One request, many steps: *"Which nodes are down, then check them in Splunk"* or a numbered list is split into steps; the devices one step finds go into the next (at most 3), each step gets its own answer, and a plan box shows them. |
+| **Action cards** | Requests that change something (acknowledge, mute or unmanage, add nodes, mail, ServiceNow ticket, runbook) get a card that says exactly what would happen; its button opens the page's own confirmation, filled in. Nothing changes before the click. |
+| **Every page from the chat** | *"Open the twin"*, *"where do I mute nodes?"*, *"I want to share OpsBot"*: the right page of 48 with an Open button. The assistant also reads what is in maintenance, the runbooks, the hygiene report and what the AI Incident Manager did. |
+| **Follow-ups** | *"And web-02?"*, *"what about yesterday?"*, *"is it healthy?"* are read from the question before; the answer starts with *Understood as: ...*. |
+| **Honest answers** | When the assistant cannot answer, it says so and offers the page that can. |
 | **Evidence receipt** | Under every answer: what was read, by whom, how old; what could not be checked; where each name in the answer stands; likely cause from fixed rules. Counted by OpsBot, not written by the AI. |
+| **Skills check** | Page Evaluations: 117 everyday requests in 20 skills, each with the outcome it must have (the tool, page, card, steps or follow-up); runs in a second without an AI, and in every build. |
 | **Confidence and holding back** | A score per answer with the reason for every point lost; below a floor an admin chooses, the answer is held back and the draft stays one click away. |
 | **Backup AI** | A second AI service answers when the main one fails, and it is said. |
 | **Names hidden from online AI** | Device names, addresses, people and sites leave as stand-ins (device-0001, ip-0002) and come back real in the answer. |
@@ -38,14 +44,24 @@ Everything OpsBot 1.0.5 can do, grouped by what you want to get done. Version by
 | **Path Checker** | **Deep discover (Paris traceroute)**: every path through load-balancing routers, drawn with where it splits and joins and which flows took which branch; asks for administrator rights and says so when there are none; touches the firewall only if the routers' answers are blocked, and removes the rule afterwards. The normal check: the way to a host router by router with loss, delay and TCP ports; where a fault starts (own network, firewall, provider, application, target); compare with a baseline; watch every 5 minutes to daily; HTML/SVG for the ticket. |
 | **Who runs each hop** | Provider, AS, prefix, country, registry record and contacts of internet hops (Team Cymru, RIPEstat, RDAP, PeeringDB); private addresses are never looked up outside. |
 | **Network Map** | Links between devices with zoom and full screen; find by CDP/LLDP neighbours (live, hop by hop, through NCM or SSH); world map of sites; relations, impact and the way between two things; stored graph with new and gone links. |
-| **Network Twin** | L2/L3 model from saved data only (NCM configurations, SolarWinds routing tables, NetBox, DNA Center); snapshots and diff; A-to-B path model with no packet sent; deep poll of one device through NCM, DNA Center Command Runner, a saved SSH login or a login typed for one poll. |
+| **Network Twin** | L2/L3 model from saved data only (NCM configurations, SolarWinds routing tables, NetBox, DNA Center); snapshots and diff; A-to-B path model with no packet sent; **one connection hop by hop**: a click lights only its way, a double-click (or Enter) gives both ends with their ports and live use, speed and errors, every hop with VRF, route, protocol, next hop and way out, whether the link is a single point of failure and what would be cut off, and plain advice; Ctrl+click two devices for the way between them; Esc or *Show all again* to go back; deep poll of one device through NCM, DNA Center Command Runner, a saved SSH login or a login typed for one poll. |
 | **Performance** | Anomalies judged first by an allowed Dynatrace baseline tool, else against the same hour of the 14 days before, and each answer names its method; CPU and memory history; interface traffic from SolarWinds, DNA Center, Dynatrace or Datadog with a chart per interface. |
 | **Network tools** | Ping, trace route, DNS, ports, certificates, IP sweep; IP monitor; "Where am I?" live map of the PC, gateway, DNS, the way out and your tools. |
 | **Page Test and monitor** | A page opened like a visitor: every request with DNS, connect, TLS, server and download time; failures in clear words; certificate and five security headers; PDF, PNG, Excel; repeat every minute to daily with pictures and mail or Teams.; **how the page is built**: every server it talks to, grouped as own site, own APIs, CDN, sign-in, payment, live connections, other APIs, analytics and third parties, with requests, size, time and failures. |
 | **Crypto posture** | TLS and SSH endpoints (OpsBot's own links, known devices, typed hosts, or SolarWinds devices by site, vendor, custom property or group) checked for quantum-safe key exchange (X25519MLKEM768, mlkem768x25519-sha256), certificate and host keys, old TLS and weak ciphers; Excel and CycloneDX 1.6 CBOM export; the assistant answers "which servers are not quantum-safe?". The pace is a choice (at most 5,000 endpoints, 1 to 16 at a time, pause, wait) and a scan can repeat every 1 to 30 days. Read-only, started by admins. |
 | **Knowledge (RAG)** | OpsBot's articles and your documents (Word, text and Markdown files); words (BM25) and meaning (embeddings) fused by RRF; rerank by an AI in your own network; "How it works" shows every step. |
 
-## 3. The AI Employee
+## 3. The AI Employee and the AI Incident Manager
+
+**AI Incident Manager** (page *AI Incident Manager*, group Watch; off until an admin switches it on, every step with its own switch):
+- **Opens the incident** in ServiceNow when a case of the AI Employee is not fixed in the minutes you set (0 to 1440, 15 at first), or its fix or check failed; with the findings, likely cause and devices, in the assignment group you choose.
+- **No duplicates:** a new alert of the case becomes a work note on its incident.
+- **Parent and child:** a case behind another case's root device is linked as its child.
+- **Major outage** when at least N devices are behind one root or at least N users are affected: a **problem ticket** with its incidents linked, and the **MIM bridge**, a Teams meeting through a flow of the Teams page with the MIM list invited, also by mail.
+- **What it did:** every incident it manages with its links, notes and the last step; the assistant can tell it too.
+- Every ticket says "OpsBot AI"; it never takes its own tickets for new alerts.
+
+**AI Employee**
 
 - **Job description:** name, role, working hours, time zone, what it looks after, team rules, escalation contacts.
 - **Cases:** one per incident; investigates with the specialists, runs "Can the device be reached?" and your runbooks, checks the path, writes the likely cause and next steps.
@@ -68,7 +84,7 @@ Everything OpsBot 1.0.5 can do, grouped by what you want to get done. Version by
 - **Tells:** mail and Microsoft Teams channels, with "Open in OpsBot".
 - **Troubleshoot mode:** every case from acknowledge to close in stages: root cause, checks, test, fix, verify, mail and Teams. A fix runbook runs by itself only where an admin approved it in advance (at most 3 times per case a day), with a check afterwards and a rollback.
 - **Asks first:** everything else (acknowledging, notes, fixes not approved in advance) waits for a person's click: in OpsBot, or with one-time buttons in the Teams card and the mail that open OpsBot and act in that person's name.
-- Works when the window is closed and can start with Windows.
+- Works when the window is closed and can start with Windows: the box *On this PC* on the right of its page, above the live map.
 
 ## 4. Act
 
@@ -88,7 +104,7 @@ Everything OpsBot 1.0.5 can do, grouped by what you want to get done. Version by
 
 ## 6. Connect AI (MCP), other agents (A2A) and plugins
 
-- **MCP server:** every tool has a title, the full annotation set (read-only, not destructive, idempotent, open world) and a description of every field; checked with the official MCP TypeScript SDK client. One MCP connection gives Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps all **39 read-only tools** over every connected product, over stdio or HTTP with a key. Every call is visible live. MCP 2026-07-28 (server/discover; no initialize or session; version and client in each request) and 2025-06-18 with its handshake for older apps.
+- **MCP server:** every tool has a title, the full annotation set (read-only, not destructive, idempotent, open world) and a description of every field; checked with the official MCP TypeScript SDK client. One MCP connection gives Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps all **43 read-only tools** over every connected product, over stdio or HTTP with a key. Every call is visible live. MCP 2026-07-28 (server/discover; no initialize or session; version and client in each request) and 2025-06-18 with its handshake for older apps.
 - **MCP client:** OpsBot uses the MCP servers of other tools (HTTP or stdio; no sign-in, a token, OAuth client credentials, or OAuth with a person's one-time sign-in, PKCE S256, the authorization server found from the MCP server itself as the MCP authorization spec says; tested with Cloudflare's hosted MCP server); it asks server/discover first and speaks 2026-07-28 where the server can, else 2025-06-18 with its session; the page shows the version per server; it lists their tools, an admin allows those marked read-only, and the assistant calls them; results are clipped, masked and written to History. **Vendor AI as specialists:** known read-only tools of the Dynatrace, Datadog, Splunk and ThousandEyes MCP servers join the Log, Application, Cause and Path specialists once allowed; the page shows which specialist uses each tool, and a server out of reach is "could not check".
 - **A2A client:** OpsBot asks the AI agents of other tools (ServiceNow AI Agents and any A2A agent) by their agent card, in A2A 1.0 or 0.3 (whichever both know), or by an address and version when a team gives no card, with no sign-in, a token or OAuth client credentials; tasks that still work are followed for up to a minute. The assistant asks only agents an admin allowed; questions are marked as reading only. The page says what to ask the other team for.
 - **A2A server:** checked with the official A2A JavaScript SDK client; the card has four skills with examples, security for 1.0 and 0.3, provider and documentation. Other agents read OpsBot's agent card and ask it questions with OpsBot's A2A key (made by an admin, shown once); OpsBot answers in their version through its read-only assistant.
@@ -104,12 +120,11 @@ Everything OpsBot 1.0.5 can do, grouped by what you want to get done. Version by
 - **Live reachability checks** (page Settings, operators and admins): off, OpsBot sends no ping, TCP or SSH check of its own anywhere; device status comes from the monitoring tools, and a device no tool knows is "No data from monitoring tools", never "down". A chip beside LIVE shows the mode; every change is in History with who and when.
 - **Local database:** SQLite inside the EXE: meaning vectors, the graph of relations, devices of all tools and events with full-text (trigram) search, small facts; it answers when a tool is slow or away.
 - **Large estates:** SolarWinds read in pages up to 500,000 nodes and shared by every page; one reading of alerts, nodes and SCOM health shared; root alerts in linear time; scans and sweeps with async network work (all ports of a host at once); the page sent with ETag and compression; at most 64 calls at once with a clear "busy".
+- **REST API for scripts** (page *API for scripts*): `/api/v1` with an OpenAPI 3.1 file and a reference page at `/api/docs`; keys named per script, viewer (reads) or operator (also asks for changes), shown once and kept as a hash encrypted by Windows; change requests wait on the page until a person approves or declines them; every request in History.
+- **Easy to remove:** Help → *Remove OpsBot or its logs*: delete the logs, remove OpsBot completely, or remove it but keep the settings; one click each. A sharing setup that no longer works is found at start and can be stopped with one click.
 - **Easy to use:** "What do you want to do?" (tasks in words, one click to the page), grouped menu, Simple view, find a page, an Explain button on every page, live numbers.
 - **Log and problem report:** every action, error, refusal, event and tool call in the log with secrets masked; Help sends the log as a small zip to the developer.
 - **SSH logins:** ML-KEM key exchange offered first; optional ssh-mldsa44-ed25519 hybrid keys (OpenSSH 10.6+) with an ed25519 key that older devices take by themselves; "Make a new key pair" makes both; device keys remembered.
 - **Unusual values:** History quietly lists values of the last day that do not fit their usual hour, each with the method that judged it.
 - **Demo:** an invented company with a fault you start; nothing real is touched.
 
-## Not built yet
-
-Pushing configurations to devices, packet capture, update from inside the app, a code-signed EXE, phone and SMS.

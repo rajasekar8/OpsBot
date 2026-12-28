@@ -5,9 +5,9 @@
 # OpsBot
 
 **An AI operations engineer in one Windows program.**
-It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of an incident, checks the network path, and works on alerts by itself as an AI Employee, with a human in the loop for every change. It talks to the AI agents of other tools (A2A), uses their MCP servers, and grows with sandboxed plugins.
+It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of an incident, checks the network path, works on alerts by itself as an **AI Employee**, runs the ServiceNow side of an outage as an **AI Incident Manager**, and does what you ask in plain words, step by step, with a human in the loop for every change. It talks to the AI agents of other tools (A2A), uses their MCP servers, and grows with sandboxed plugins.
 
-![version](https://img.shields.io/badge/version-1.0.5-22d3ee?style=flat-square)
+![version](https://img.shields.io/badge/version-1.1.3-22d3ee?style=flat-square)
 ![platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20%7C%20Server%202016%2B-0b5cad?style=flat-square)
 ![install](https://img.shields.io/badge/install-none%20(one%20EXE)-2dd4a7?style=flat-square)
 ![mcp](https://img.shields.io/badge/MCP-2026--07--28%20%7C%202025--06--18%20%C2%B7%20server%20%2B%20client-7c72ff?style=flat-square)
@@ -16,12 +16,41 @@ It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of
 ![ai](https://img.shields.io/badge/AI-cloud%20%7C%20local%20%7C%20air--gapped%20%7C%20none-f5a623?style=flat-square)
 ![pq](https://img.shields.io/badge/post--quantum-ML--KEM%20%7C%20ML--DSA%20%7C%20CBOM-a3e635?style=flat-square)
 ![integrations](https://img.shields.io/badge/integrations-14-f0556b?style=flat-square)
+![incident](https://img.shields.io/badge/AI%20Incident%20Manager-agentic-ff7a59?style=flat-square)
+![api](https://img.shields.io/badge/REST%20API-OpenAPI%203.1-6ee7b7?style=flat-square)
+![skills](https://img.shields.io/badge/skills%20check-117%2F117-34d399?style=flat-square)
 
-[Download](#download) · [MCP and A2A](#mcp-and-a2a-in-one-minute) · [At a glance](#at-a-glance) · [Architecture](#architecture) · [Security](#security) · [Runbook](docs/RUNBOOK.md) · [Guide](docs/GUIDE.md) · [All features](FEATURES.md) · [Changelog](CHANGELOG.md)
+[Download](#download) · [New in 1.1](#new-in-11-an-ai-that-runs-the-incident-for-you) · [MCP and A2A](#mcp-and-a2a-in-one-minute) · [At a glance](#at-a-glance) · [Architecture](#architecture) · [Security](#security) · [Runbook](docs/RUNBOOK.md) · [Guide](docs/GUIDE.md) · [All features](FEATURES.md) · [Changelog](CHANGELOG.md)
 
 </div>
 
 ---
+
+## New in 1.1: an AI that runs the incident for you
+
+| | |
+|---|---|
+| **AI Incident Manager** | Opens the ServiceNow incident when an alert is not fixed in time, writes new alerts as work notes instead of duplicates, links children to their root, and in a major outage opens the problem ticket and calls the **MIM bridge** in Teams. Fully agentic, every step with its own switch. |
+| **Ask once, it does the steps** | *"Which nodes are down, then acknowledge them"* becomes a plan: step 1 reads, step 2 gets an **action card** with exactly what would happen, one click and it is done. |
+| **Every page from the chat** | *"Open the twin"*, *"where do I mute nodes?"*, *"I want to share OpsBot"*: the right page of 48, with an Open button. |
+| **Understands follow-ups** | *"And web-02?"*, *"what about yesterday?"*, *"is it healthy?"*: read from the question before, with an *Understood as* line so you see how. |
+| **Skills check** | 117 everyday requests in 20 skills, each with the outcome it must have, run in a second on the Evaluations page. **100 % handled right.** |
+| **Network twin, hop by hop** | Click a connection to light only its way; double-click for every hop, both ends with live ports, and whether it is a **single point of failure**. |
+| **REST API for scripts** | `/api/v1` with an **OpenAPI 3.1** file and a reference page; API keys read or ask, and a change a script asks for waits for a person. |
+| **One click to remove** | Help removes the logs, OpsBot completely, or OpsBot but not its settings. |
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/new/01-ai-incident-manager.png" alt="AI Incident Manager"><br><b>AI Incident Manager</b>: what it does by itself, the incident it opened, and every step it took</td>
+<td width="50%"><img src="docs/screenshots/new/02-assistant-action-card.png" alt="Action card in the assistant"><br><b>Action card</b>: the assistant prepares the change, you click</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/new/04-twin-connection-analysis.png" alt="Network twin connection analysis"><br><b>One connection, analysed</b>: both ends, live ports, what fails with it</td>
+<td><img src="docs/screenshots/new/05-twin-way-hop-by-hop.png" alt="Network twin way hop by hop"><br><b>The way between two devices</b>, every hop and what happens there</td>
+</tr>
+</table>
+
+More pictures of 1.1 in [See it working](#new-in-11-in-pictures).
 
 ## At a glance
 
@@ -34,7 +63,11 @@ It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of
 | **Air-gapped** | With a local model nothing leaves your network: no cloud AI, no telemetry, no update calls. |
 | **Trustworthy answers** | Every answer has an evidence receipt counted by the program (what was read, what could not be read, how old it was), a confidence score with a floor that holds weak answers back, a backup AI, golden-set **evaluations** with an optional AI judge and a release gate. |
 | **AI Employee** | Watches alerts, opens one case per incident and works it: acknowledge → root cause → sign in and check → test → fix → verify → tell → close. It fixes by itself only where an admin approved that fix in advance, at most 3 times a day per device, with a check and a rollback. **Past-incident memory**: a new case starts with up to 2 similar cases of the last 10 days (both a setting) and what helped then. It asks the A2A agents of the tools behind a case. |
-| **MCP server** | 39 read-only tools over **stdio** or **streamable HTTP** (local, own key) for Claude Desktop, Claude Code, Cursor, VS Code and Codex. One click adds OpsBot to their settings. Speaks **MCP 2026-07-28** (server/discover, no handshake or session, version in each request) and **2025-06-18** for older apps. |
+| **AI Incident Manager** | **Agentic ITSM.** When an alert is not fixed in the minutes you set, OpsBot opens the ServiceNow incident with its findings; new alerts of the same problem become **work notes, never duplicates**; incidents behind a failed root are linked as **children**; a **major outage** (many devices or many users) gets a **problem ticket** and a **MIM bridge**: a Teams meeting through a flow, the MIM list invited. Off until an admin switches it on; each step has its own switch; every ticket says "OpsBot AI". |
+| **An assistant that gets things done** | One sentence, many steps: requests are split, what step 1 finds feeds step 2, and each step is answered. Changes come as **action cards** (acknowledge, mute, add nodes, mail, ticket, runbook) that show exactly what would happen. **Every one of 48 pages** is one sentence away. **Follow-ups** are understood from the question before. When it cannot answer, it says so and opens the page that can. |
+| **Deep investigation** | The AI Employee tests its likely causes in rounds: it picks the read-only check that best separates them **from a fixed, numbered menu** (the AI never writes a command), stops when sure enough, splits two problems in one incident, learns only from outcomes a person confirmed, and proposes **safe fixes** with pre-flight, dry run, a check after 10 minutes and rollback. |
+| **Charts everywhere** | Metric and anomaly answers come with a chart to keep as PNG, SVG or CSV; post-mortems, daily reports and handovers have time charts and pies, also in the mail. |
+| **MCP server** | 43 read-only tools over **stdio** or **streamable HTTP** (local, own key) for Claude Desktop, Claude Code, Cursor, VS Code and Codex. One click adds OpsBot to their settings. Speaks **MCP 2026-07-28** (server/discover, no handshake or session, version in each request) and **2025-06-18** for older apps. |
 | **MCP client** | OpsBot also **uses the MCP servers of other tools** (any MCP server, over HTTP or stdio): it lists their tools, an admin allows the read-only ones, and the assistant calls them; new vendor tools appear without new connector code. Each server has a status icon and the MCP version agreed with it (2026-07-28, or 2025-06-18 for older servers). |
 | **A2A, agent to agent** | OpsBot asks the **AI agents of other tools** (ServiceNow AI Agents and any other A2A agent) in plain language and puts their answers into its own story; it reads each agent card and speaks **A2A 1.0 or 0.3**, whichever both know, with a token or **OAuth client credentials**; an agent shared only by its address and version works too. Other agents can ask OpsBot too, with OpsBot's own A2A key. Questions only read and are written to History. |
 | **Plugins** | A team adds a runbook step or a tool **without a new OpsBot**: a **WebAssembly** program and its JSON in the plugins folder, run in a **sandbox** (no files, 64 MB, a fixed amount of work, the network only to its listed hosts). An admin approves each plugin by its **fingerprint**; a changed file needs the approval again. **Download plugin template** gives a team the contract, the limits and tested starters in Rust, C, Zig, AssemblyScript and TinyGo. |
@@ -42,16 +75,19 @@ It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of
 | **Decisions from Teams and mail** | Cards and mails with one-time buttons (expire, single use, signed-in person acts); Microsoft Entra is optional, not needed. |
 | **Push to other systems** | Every event (alerts, cases, changes, audits, path checks) to **syslog** (UDP, TCP, TLS), an **HTTP webhook** or **Splunk HEC**, with a bounded queue and retries. Mail by SMTP, Teams by channel. |
 | **External databases** | History optionally kept in **SQL Server or PostgreSQL** (tables made by OpsBot). **SQL Studio** reads SQL Server and PostgreSQL databases with one checked SELECT at a time, inside a transaction that is always undone. |
-| **Network intelligence** | Path Checker hop by hop with TCP ports and who runs each internet hop · topology by CDP/LLDP · **network twin** (L2/L3 model from saved configs and tables, snapshots, diff, A-to-B path with no packet sent) · relations graph and impact. |
+| **Network intelligence** | Path Checker hop by hop with TCP ports and who runs each internet hop · topology by CDP/LLDP · **network twin** (L2/L3 model from saved configs and tables, snapshots, diff, A-to-B path with no packet sent) · relations graph and impact · **one connection hop by hop**: click to light its way, double-click for every hop, live ports and single point of failure. |
 | **Web pages** | Page Test opens a page like a visitor (headless Edge): every request with DNS, connect, TLS, server and download time, **how the page is built** (own APIs, CDN, sign-in, payment, analytics, third parties), certificate and security headers; Page Monitor repeats it on a schedule. |
 | **Post-quantum readiness** | **Crypto posture** scan of TLS and SSH endpoints: key exchange (X25519MLKEM768, mlkem768x25519-sha256), certificate and host keys, old TLS and weak ciphers, exported as a **CycloneDX 1.6 CBOM**; by **site, vendor, custom property or group**, with a pace you choose and a scan that **repeats** every few days. SSH logins offer ML-KEM key exchange first and use **ssh-mldsa44-ed25519** hybrid keys with an **automatic ed25519 fallback** for devices older than OpenSSH 10.6. |
 | **Team console** | Optional IIS mode: one https address for everybody, Windows sign-in or OpsBot accounts with **passkeys**, roles viewer / operator / admin checked on every action. |
 | **Built for large estates** | Root alerts in linear time (articulation points, Tarjan) for 20,000 devices; SolarWinds read in **keyset pages** up to 500,000 nodes and shared by every page; alerts, nodes and SCOM health read once and shared; **async I/O** for scans and sweeps (hundreds of connections on one thread); a **local store** in SQLite with **full-text trigram search** for devices and events; compressed twin snapshots; the page cached by ETag and compressed. |
-| **One file** | One EXE. No runtime, no database server, no agent on the devices. |
+| **REST API for scripts** | `/api/v1` with an **OpenAPI 3.1** description and a reference page at `/api/docs`. Viewer keys read, operator keys may ask for a change, which waits on the page *API for scripts* until a person approves it. |
+| **One file, one click** | One EXE. No runtime, no database server, no agent on the devices. Keeps working with the window closed and can start with Windows. **Help removes it in one click**: the logs, everything, or everything but the settings. |
 
 ## Why OpsBot
 
 Operations teams switch between a dozen consoles to answer one question: *what is broken, why, and what do I do now?* OpsBot puts one brain in front of all of them, and shows its work.
+
+**One EXE · 14 integrations · 19 specialist agents · 43 MCP tools · A2A in both directions · 48 pages one sentence away · an AI Employee and an AI Incident Manager that work while you sleep, and never change a system without a person.**
 
 ## Download
 
@@ -63,7 +99,7 @@ Get-FileHash .\opsbot.exe -Algorithm SHA256
 ```
 
 - Windows 10, 11 or Server 2016 and later, 64-bit, with Microsoft Edge WebView2 (part of Windows 11 and current Windows 10).
-- The EXE is not code-signed yet: Windows SmartScreen may warn. Choose **More info → Run anyway**, after checking the hash.
+- Windows SmartScreen may ask on the first start: choose **More info → Run anyway**, after checking the hash.
 - **Try it safely first:** `opsbot.exe --demo` opens an invented company with 41 devices in three cities and a fault you start yourself. Nothing real is touched.
 
 ## MCP and A2A in one minute
@@ -98,31 +134,40 @@ curl -s https://opsbot.example.com/a2a -H "X-OpsBot-A2A-Key: KEY" -H "A2A-Versio
 
 **Let OpsBot use other tools.** On the page *MCP and A2A*: add any MCP server (HTTP or stdio; OpsBot asks `server/discover` first and speaks 2026-07-28 where it can), add A2A agents by their card (or address and version), and drop sandboxed WebAssembly plugins into the plugins folder. Hosted MCP servers that want OAuth work too: OpsBot finds the vendor's authorization server from the MCP server itself (MCP authorization spec), with **client credentials** or a **one-time sign-in by a person** (PKCE S256, the token kept for that server only and renewed by itself).
 
+**Use OpsBot from your own scripts (REST API).** An admin makes a key on the page *API for scripts*; the reference is at `/api/docs`, the OpenAPI 3.1 file at `/api/v1/openapi.json`:
+
+```bash
+curl -s https://opsbot.example.com/api/v1/alerts?minutes=60 -H "X-OpsBot-Key: obk_..."        # open alerts
+curl -s https://opsbot.example.com/api/v1/nodes?by=vendor  -H "X-OpsBot-Key: obk_..."        # devices per vendor
+curl -s https://opsbot.example.com/api/v1/requests -H "X-OpsBot-Key: obk_..." -H "Content-Type: application/json" \
+  -d '{"action":"acknowledge","alerts":[2],"note":"planned work","reason":"change window"}'   # waits for a person
+```
+
 **See it working.** The MCP server and A2A agent in these pictures are built with the official MCP and A2A SDKs; the 2026-07-28 server is a second OpsBot. OAuth sign-in was also tested for real against Cloudflare's hosted MCP server:
 
 | | |
 |---|---|
 | ![MCP server and A2A agent connected](docs/screenshots/key/16-mcp-a2a-connected.png) **MCP, newest and older side by side**: one server on MCP 2026-07-28 (no handshake, no session) and one on 2025-06-18, each with the version agreed; only read-only tools can be ticked | ![An A2A agent answers](docs/screenshots/key/17-a2a-agent-answers.png) **A2A 1.0 and 0.3**: one agent found by its card (1.0), one given only by address and version (0.3); both answer a read-only question |
-| ![OAuth sign-in for an MCP server](docs/screenshots/key/18-mcp-oauth-sign-in.png) **Sign-in per server**: none, a token, OAuth client credentials, or OAuth with a person's one-time sign-in; secrets kept encrypted, never shown again | ![Connect AI apps](docs/screenshots/key/19-connect-ai-apps.png) **OpsBot as an MCP server**: one click for Claude Desktop, Cursor and VS Code; the command for Claude Code and Codex; 39 tools, all read-only |
+| ![OAuth sign-in for an MCP server](docs/screenshots/key/18-mcp-oauth-sign-in.png) **Sign-in per server**: none, a token, OAuth client credentials, or OAuth with a person's one-time sign-in; secrets kept encrypted, never shown again | ![Connect AI apps](docs/screenshots/key/19-connect-ai-apps.png) **OpsBot as an MCP server**: one click for Claude Desktop, Cursor and VS Code; the command for Claude Code and Codex; every tool read-only |
 
 **Checked against the official SDKs**, in both directions:
 
 | | OpsBot as client | OpsBot as server |
 |---|---|---|
-| MCP: TypeScript SDK 1.32.3 | uses an SDK server's tools (version agreed: 2025-06-18, which that SDK speaks) | the SDK client lists all 39 tools and calls them |
+| MCP: TypeScript SDK 1.32.3 | uses an SDK server's tools (version agreed: 2025-06-18, which that SDK speaks) | the SDK client lists every tool and calls them |
 | A2A: JavaScript SDK 1.3.0 | asks an SDK agent in A2A 1.0 and 0.3 | the SDK client reads OpsBot's card and sends it a message |
 
 ## Architecture
 
-Views of one program: the overview, what goes in and out, the guardrails, the AI and knowledge, security with post-quantum cryptography, then how a question, retrieval and the AI Employee work.
+Views of one program: the overview, what goes in and out, the guardrails, the AI and knowledge, security with post-quantum cryptography, then how a question, retrieval and the AI Employee work, and the 1.1 flows: the assistant that acts, the AI Incident Manager, deep investigation, the twin hop by hop, the REST API and the life of the EXE.
 
 ### 1. Overview
 
 ```mermaid
 flowchart LR
-    IN["Interfaces<br/>desktop window · team console (IIS)<br/>MCP server · A2A server<br/>Teams and mail buttons"]
+    IN["Interfaces<br/>desktop window · team console (IIS)<br/>MCP server · A2A server · REST API<br/>Teams and mail buttons"]
     G["Guardrails<br/>sign-in and roles · prompt-injection checks<br/>read-only validators · secret masking<br/>name stand-ins · change control"]
-    B["Brain<br/>Commander · Orchestrator · 19 specialists<br/>root cause · AI Employee · runbooks<br/>network twin · page test · crypto posture"]
+    B["Brain<br/>Commander · Orchestrator · 19 specialists<br/>root cause · deep investigation<br/>AI Employee · AI Incident Manager<br/>steps · action cards · runbooks<br/>network twin · page test · crypto posture"]
     X["Reach<br/>MCP client · A2A client<br/>WebAssembly plugins (sandbox)"]
     K["Knowledge and AI<br/>BM25 + vectors · RRF · rerank<br/>cloud, local or no AI"]
     T["Your tools<br/>14 integrations · devices over SSH<br/>SQL Server · PostgreSQL"]
@@ -390,13 +435,108 @@ flowchart TB
     NET --> STORE
 ```
 
+### 12. The assistant: from one sentence to done
+
+```mermaid
+flowchart TB
+    Q["You ask in your own words<br/>'which nodes are down, then acknowledge them'"] --> F{"A follow-up?<br/>'and web-02?' · 'what about yesterday?'"}
+    F -->|yes| U["Understood as: the whole question<br/>shown above the answer"] --> K
+    F -->|no| K{"What is asked?"}
+    K -->|a page| PG["Page card<br/>48 pages · Open button"]
+    K -->|several parts| ST["Steps<br/>devices found in step 1 go into step 2"]
+    K -->|a question| RD["Specialists read in parallel<br/>evidence · confidence · chart"]
+    K -->|a change| AC["Action card<br/>exactly what would happen"]
+    ST --> RD
+    ST --> AC
+    AC --> H{"A person clicks"}
+    H -->|yes| DO["Done in the tool<br/>change log · checked afterwards"]
+    H -->|no| NO["Nothing changes"]
+    RD -.->|no answer possible| HON["Says so plainly<br/>and offers the page that can"]
+```
+
+### 13. The AI Incident Manager
+
+```mermaid
+flowchart LR
+    A["Alerts and<br/>AI Employee cases"] --> T{"Fixed within<br/>X minutes?"}
+    T -->|yes| OK["Closed by the AI Employee<br/>no ticket noise"]
+    T -->|no| D{"Its OpsBot AI<br/>incident open?"}
+    D -->|yes| WN["New alerts become<br/>work notes · no duplicates"]
+    D -->|no| INC["Opens the ServiceNow incident<br/>findings · likely cause · devices"]
+    INC --> PC{"Behind a<br/>failed root?"}
+    PC -->|yes| CH["Linked as a child<br/>of the root's incident"]
+    PC -->|no| M{"Major outage?<br/>many devices · many users"}
+    CH --> M
+    M -->|yes| PRB["Problem ticket<br/>incidents linked to it"] --> BR["MIM bridge<br/>Teams meeting through a flow<br/>MIM list invited"]
+    M -->|no| WN
+```
+
+### 14. Deep investigation: test, do not guess
+
+```mermaid
+flowchart LR
+    H["Likely causes<br/>ranked from evidence"] --> PICK["AI picks the check that best<br/>separates them · a menu number,<br/>never a command"]
+    PICK --> RUN["Read-only check runs"]
+    RUN --> UPD["Causes weighed again<br/>upstream only · time order · self-checks"]
+    UPD --> S{"Sure enough?"}
+    S -->|not yet, budget left| PICK
+    S -->|yes| FIX["Safe-fix plan<br/>pre-flight · dry run · check after 10 min · rollback"]
+    FIX --> P{"A person clicks"}
+    P --> L["Outcome confirmed<br/>learned for next time"]
+```
+
+### 15. Network twin: one connection, hop by hop
+
+```mermaid
+flowchart LR
+    C["Click a connection"] --> L["Only its way is lit<br/>both devices · zoom to fit"]
+    L --> DC["Double-click<br/>or Enter"] --> AN{"Analysis"}
+    AN --> E["Both ends<br/>ports · live use, speed and errors"]
+    AN --> HP["Every hop<br/>device · VRF · route · protocol · next hop · way out"]
+    AN --> SP["Single point of failure?<br/>what would be cut off, or the other way"]
+    AN --> ADV["Plain advice<br/>what to look at"]
+    CT["Ctrl+click<br/>two devices"] --> W["The way between them<br/>cables first, then routing"] --> HP
+```
+
+### 16. REST API: scripts read, people decide
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant S as Your script
+    participant A as OpsBot /api/v1
+    participant P as Person in OpsBot
+    participant T as Your tool
+    S->>A: GET /api/v1/alerts (X-OpsBot-Key)
+    A-->>S: open alerts as JSON
+    S->>A: POST /api/v1/requests: acknowledge
+    A-->>S: the request waits
+    A->>P: shown on the page API for scripts
+    P->>A: Approve
+    A->>T: acknowledge, in the change log
+    S->>A: GET /api/v1/requests/{id}
+    A-->>S: done, and who decided
+```
+
+### 17. From download to removal: one click each
+
+```mermaid
+flowchart LR
+    DL["Download opsbot.exe<br/>check the SHA-256"] --> RUN["Start it<br/>nothing to install"]
+    RUN --> DEMO["--demo<br/>an invented company to explore"]
+    RUN --> BG["Keeps working with the window closed<br/>starts with Windows"]
+    RUN --> SH["Share with the team<br/>one click sets up IIS"]
+    RUN --> RM["Help: one click<br/>delete the logs · remove all · keep settings"]
+    SH --> RM
+```
+
 ## Security
 
 Security is built in layers. Everything below is part of the program, not a setting you have to find.
 
 | Layer | What OpsBot does |
 |---|---|
-| **AI cannot change anything** | The assistant, the agents and all 39 MCP tools only read. Queries that would write are refused before they are sent. |
+| **AI cannot change anything** | The assistant, the agents and all 43 MCP tools only read. Queries that would write are refused before they are sent. |
 | **Changes need a person** | Every change has a preview, a click and a check afterwards. Pre-approved fixes are limited per runbook and device, checked, and rolled back when the check finds a problem. Buttons in Teams and mail are one-time and expire. |
 | **Prompt-injection defence** | A safety check guards every question, every datum from a tool and every answer; data from tools is handled as data, never as instructions. |
 | **Secrets** | All logins and keys are encrypted by Windows (DPAPI) for one user on one PC. Passwords and keys are masked in logs, in data for the AI and in problem reports. Device names and addresses can be replaced by stand-ins before anything reaches an online AI; if settings cannot be read, names stay hidden. |
@@ -406,6 +546,9 @@ Security is built in layers. Everything below is part of the program, not a sett
 | **Connections to tools** | Certificates of SolarWinds, Splunk, SCOM, DNA Center and Infoblox are remembered at the first connection and checked before any password is sent. SSH host keys are remembered; a changed key stops the login. |
 | **Post-quantum** | SSH offers mlkem768x25519-sha256 first; logins can use ssh-mldsa44-ed25519 hybrid keys (OpenSSH 10.6+) and fall back to their ed25519 key by themselves on older devices. The Crypto posture scan finds what in your estate is not quantum-safe (NIST IR 8547), by site or group and on a schedule, and exports a CBOM. |
 | **Agents, MCP servers and plugins** | The assistant uses only the MCP tools an admin allowed, and only read-only ones; it asks only A2A agents an admin allowed, with questions marked as reading only; answers from outside are data, clipped and masked. Other agents reach OpsBot only with its A2A key, as a viewer. Plugins run in a WebAssembly sandbox: no files, no other programs, 64 MB, a fixed amount of work, the network only to their listed hosts, changing methods only when they say they change, and only after an admin approved their fingerprint. |
+| **The AI picks, it never writes commands** | In deep investigation and safe fixes the AI chooses an item of a fixed, numbered menu; the tool name, its fields and any command come from OpsBot, never from the AI's text. |
+| **AI Incident Manager** | Off until an admin switches it on; each step has its own switch. It may write only incidents and problems, and on them only work notes and the parent and problem links. Every ticket it writes says "OpsBot AI", and its own tickets never come back to it as alerts. |
+| **API keys** | Keys are shown once and kept only as a hash, encrypted by Windows. A key opens only `/api/v1`, as a viewer or operator, never as an admin; a change a script asks for waits for a person on the page *API for scripts*. |
 | **Audit** | Every action is logged with person, request and result. History is sealed line by line, so a changed, removed or added line shows. Problem reports mask addresses, user names and mail addresses. |
 | **"Could not check" is never "OK"** | A tool that did not answer is shown in red, in answers, scans and the wall display. |
 | **Supply chain** | One EXE with a published SHA-256; no agents on your devices; plugins only from the plugins folder, approved by fingerprint and sandboxed. |
@@ -454,6 +597,15 @@ All pictures are from the built-in demo (invented company, invented data). More 
 |---|---|
 | ![Decide from Teams](docs/screenshots/key/11-decide-from-teams.png) **Decide from Teams or a mail**: a button opens OpsBot, shows the fix and acts in your name | ![What do you want to do](docs/screenshots/key/12-what-do-you-want-to-do.png) **What do you want to do?** Tasks in words, one click to the right page |
 
+### New in 1.1, in pictures
+
+| | |
+|---|---|
+| ![AI Incident Manager](docs/screenshots/new/01-ai-incident-manager.png) **AI Incident Manager**: a switch per step, the incident it opened when the case was not fixed in time, and every step it took | ![Action card](docs/screenshots/new/02-assistant-action-card.png) **Action card**: the assistant read the down nodes and prepared the acknowledgement; nothing happens before the click |
+| ![Steps](docs/screenshots/new/03-assistant-steps.png) **One request, two steps**: the plan, what each step read, and the page for the change | ![Connection analysis](docs/screenshots/new/04-twin-connection-analysis.png) **Network twin**: one connection with both ends, live ports and what fails with it |
+| ![Way hop by hop](docs/screenshots/new/05-twin-way-hop-by-hop.png) **The way between two devices**, lit on the map, every hop with what happens there | ![Pages from the chat](docs/screenshots/new/06-page-from-chat.png) **Every page from the chat**: ask in words, open with one click |
+| ![Skills check](docs/screenshots/new/07-skills-check.png) **Skills check**: 117 requests in 20 skills, all handled right | ![API for scripts](docs/screenshots/new/08-api-for-scripts.png) **API for scripts**: keys shown once, change requests wait for a person |
+
 ### Watch
 
 | | |
@@ -465,16 +617,18 @@ All pictures are from the built-in demo (invented company, invented data). More 
 | Area | Highlights |
 |---|---|
 | **Find and explain** | Unified alerts grouped into incidents · **one root alert instead of forty**: a down device and everything behind it or depending on it in one incident, a quiet device in front named as the likely root · root cause with 10 ranked hypotheses (no AI needed) · timeline of alerts, changes, tickets and logs · post-mortems · quiet list of values that do not fit their usual hour |
-| **AI Employee** | Job description, working hours, team rules · one case per incident · Troubleshoot mode · runbooks · path check · past-incident memory (last 10 days, 2 cases, a setting) · asks A2A agents · ServiceNow incident on escalation (option) · daily report, shift handover · Teams and mail |
+| **AI Incident Manager** | Incident when not fixed in time · work notes instead of duplicates · parent and child · problem ticket and MIM bridge in a major outage · a switch per step |
+| **Assistant** | One request, many steps · action cards · every page from the chat · follow-ups with *Understood as* · honest when it cannot · charts to keep · skills check of 117 requests |
+| **AI Employee** | Job description, working hours, team rules · one case per incident · Troubleshoot mode · deep investigation with safe fixes · Right or Wrong learning · runbooks · path check · past-incident memory (last 10 days, 2 cases, a setting) · asks A2A agents · ServiceNow incident on escalation (option) · daily report, shift handover · Teams and mail |
 | **Reach other tools** | MCP client (servers of other tools, read-only tools an admin allowed) · A2A client and server (1.0 and 0.3) · WebAssembly plugins · page "MCP and A2A" with a status icon for each |
-| **Network** | Path Checker · topology by CDP/LLDP · network twin · world map · relations and impact · IP monitor and sweep |
+| **Network** | Path Checker with Paris traceroute · topology by CDP/LLDP · network twin with one connection hop by hop · world map · relations and impact · IP monitor and sweep |
 | **Security posture** | Crypto posture scan (TLS and SSH, quantum-safe or not, weak settings) by site, vendor, custom property or group, with a pace and a repeat · CycloneDX 1.6 CBOM · certificate checks in Page Test |
 | **SolarWinds** | Inventory, performance and anomalies, NCM configurations and safe read-only commands, maintenance (mute, unmanage) with preview, time zones and repeating windows |
 | **ServiceNow** | Incidents, change calendar and conflicts, CMDB, events and alerts, problems, knowledge, flows, custom fields, OAuth and identity servers · ServiceNow tickets option (open incidents, work notes, open tickets of a server) · ServiceNow AI Agents over A2A |
 | **Query Studio** | SQL, SWQL, SPL, ServiceNow run read-only; KQL, Logs Insights, DQL, Datadog built for copying · build from lists or ask in words |
 | **Automation** | Runbooks with rules, SSH and approved scripts (PowerShell, Bash, Python), "Ask an agent" (A2A) and plugin steps, "When it fails: open a ServiceNow incident" · plans · alert workflows · scheduled tasks · events to syslog, HTTP or Splunk HEC |
 | **AI you can check** | Glass box of the knowledge search · confidence per answer with a floor · backup AI · golden-set evaluations with an optional AI judge and a release gate · groundedness drift over time |
-| **For the team** | Shared web console behind IIS · Windows or OpsBot accounts with passkeys · roles viewer, operator, admin · audit log of every action · problem report to the developer |
+| **For the team** | Shared web console behind IIS · REST API with OpenAPI 3.1 and keys · Windows or OpsBot accounts with passkeys · roles viewer, operator, admin · audit log of every action · problem report to the developer |
 | **On the wall** | Wall display for the NOC with glass or terminal look · dashboards · live Mission Control of every agent |
 
 Everything, version by version: **[FEATURES.md](FEATURES.md)** and **[CHANGELOG.md](CHANGELOG.md)**.
@@ -511,9 +665,13 @@ Every page: [`docs/screenshots/pages`](docs/screenshots/pages).
 - **[Changelog](CHANGELOG.md)**: every version.
 - **[Third-party notices](THIRD-PARTY-NOTICES.md)**.
 
-## Status
+## Built and tested
 
-OpsBot is a personal project under active development. It has been tested against working installations of SolarWinds, SCOM, Splunk, AppDynamics, ThousandEyes and ServiceNow; the other tools, the MCP client, A2A and the ServiceNow tickets option so far against simulated servers. **Try it on a test system first.** It is not a product of SolarWinds, Microsoft, ServiceNow, Cisco or any other company named here.
+- Tested against working installations of **SolarWinds, SCOM, Splunk, AppDynamics, ThousandEyes and ServiceNow**; MCP and A2A checked with the **official SDK clients**; OAuth sign-in tested against **Cloudflare's hosted MCP server**.
+- Every build runs **more than 680 automated tests**, page tests that click through every screen, and the **skills check** of 117 requests.
+- Every route of the program has a role, and a test fails the build if one has none.
+
+OpsBot is an independent project; product names belong to their owners.
 
 ## Contact
 

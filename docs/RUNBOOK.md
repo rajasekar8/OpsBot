@@ -1,6 +1,6 @@
 # OpsBot runbook: set up, use and benefit from every feature
 
-This is the complete hands-on guide for OpsBot 1.0.5. For each feature it says **what it is**, **how to set it up**, **how to use it** and **what you gain**. The shorter [Guide](GUIDE.md) gives the day-to-day flow; [FEATURES.md](../FEATURES.md) lists everything in one table.
+This is the complete hands-on guide for OpsBot 1.1.3. For each feature it says **what it is**, **how to set it up**, **how to use it** and **what you gain**. The shorter [Guide](GUIDE.md) gives the day-to-day flow; [FEATURES.md](../FEATURES.md) lists everything in one table.
 
 **How to find a page.** Every page named here is in the menu on the left. If you do not see it, type its name into **Find a page** at the top of the menu, or switch on **Show all pages** at the bottom of the menu (the Simple view hides pages you have not used).
 
@@ -42,7 +42,7 @@ Contents
 **Set up**
 1. Download `opsbot.exe` and `opsbot.exe.sha256` from the [latest release](../../../releases/latest).
 2. Check the file: `Get-FileHash .\opsbot.exe -Algorithm SHA256` must print the value in `opsbot.exe.sha256`.
-3. Start it. Windows SmartScreen may warn because the EXE is not code-signed yet: **More info → Run anyway** (after checking the hash).
+3. Start it. Windows SmartScreen may ask on the first start: **More info → Run anyway** (after checking the hash).
 4. Needs Windows 10, 11 or Server 2016 and later, 64-bit, with Microsoft Edge WebView2 (part of Windows 11 and current Windows 10).
 
 **Try it safely first:** `opsbot.exe --demo` opens an invented company with 41 devices in three cities. The yellow bar walks you through it; **Start the fault** breaks something on purpose so you can watch alerts, root cause, the AI Employee and the wall react. Nothing real is touched.
@@ -156,6 +156,10 @@ Page **Assistant**, card **AI service** (also offered by the first-start helper)
 **Use:** ask in your own words: *"Why is erp-db-01 slow?"*, *"What changed before the shop went down?"*, *"Morning check please"*. The Commander picks specialists, they read the tools in parallel, the AI writes the answer.
 Under every answer: **confidence** with the reason for each point lost, the **evidence receipt** (what was read, how old, what could not be checked), *See how this was made* (Mission Control) and *Not right? Make it a test case*.
 Metric and anomaly questions (*"Show the CPU of erp-db-01 for 7 days"*) come with a chart: **PNG**, **SVG** or **CSV** to keep. With SolarWinds custom properties, ask *"How many nodes per Site?"* or *"servers in Berlin"*: the answer counts or finds nodes by any custom property, also without an AI. The card **Try asking** beside the chat shows questions that work.
+**Several steps at once:** *"Which nodes are down, then show the open alerts on them"* or a numbered list. The plan box shows the steps; what step 1 finds goes into step 2.
+**Changes from the chat:** *"Acknowledge them"*, *"Mute web-01 for 2 hours"*, *"Email the open alerts to noc@example.com"*, *"Restart the print spooler on erp-db-01"* each give an **action card**: what would happen, on which devices, and a button that opens the page's own confirmation, filled in. Nothing changes before the click.
+**Any page:** *"Open the network twin"*, *"where do I mute nodes?"*, *"I want to share OpsBot with my team"* give a card with **Open**.
+**Follow-ups:** after a question, *"and web-02?"* or *"what about yesterday?"* is enough; the answer starts with *Understood as: ...*.
 **Benefit:** one question instead of ten consoles, and an answer you can check.
 
 ### Root Cause
@@ -173,6 +177,7 @@ Metric and anomaly questions (*"Show the CPU of erp-db-01 for 7 days"*) come wit
 ### Network Twin
 **Set up:** built from saved data only (NCM configurations, SolarWinds routing tables, NetBox, DNA Center); no device is polled by a timer.
 **Use:** each refresh is a snapshot compared with the one before; **Path model A to B** walks the routing tables with no packet sent; **Deep poll** asks one device with read-only commands, through NCM, DNA Center, a saved SSH login or a login typed for that one poll.
+**One connection:** click a line on the map: only that connection and its two devices stay lit. Double-click it (or press Enter): both ends with their ports (live use, speed and errors from SolarWinds), every hop with VRF, route, protocol, next hop and the way out, whether the link is a **single point of failure** and what would be cut off, and what to look at. **Ctrl+click** two devices for the way between them, hop by hop. **Esc** or **Show all again** brings the whole map back.
 **Benefit:** what-if and "what changed?" without touching production.
 
 ### Performance
@@ -284,7 +289,7 @@ Page **Runbooks**. Admins write them, operators run them; the AI can do neither.
 ## 8. Reach other tools: MCP, A2A, plugins, ServiceNow tickets
 
 ### 8.1 Connect AI: OpsBot as an MCP server
-**What:** Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps read every connected tool through OpsBot's 39 read-only tools.
+**What:** Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps read every connected tool through OpsBot's 43 read-only tools.
 **Set up:** page **Connect AI**: switch it on, choose stdio (the app starts OpsBot) or HTTP (local, with a key), press the button for your app; OpsBot writes the app's settings. Every call appears live with the app, time and result.
 **Benefit:** your AI app of choice gets your operations data without each app needing its own connectors.
 
@@ -357,6 +362,20 @@ Every question goes out marked as a question that only reads and is written to H
 Every incident is written to History with who opened it.
 
 **Benefit:** failed checks and escalations become tickets in the right queue, with the evidence of the run in the description.
+
+### 8.4.1 The AI Incident Manager
+**What:** works the ServiceNow side of an incident by itself: opens the incident when a case is not fixed in time, adds new alerts as work notes, links children to their root, and in a major outage opens a problem ticket and calls the MIM bridge.
+
+**Set up (admins), page AI Incident Manager (group Watch)**
+1. Connect ServiceNow on **Providers**, and allow records under **ServiceNow → Fields and settings** (*OpsBot may make records in ServiceNow*).
+2. Switch the AI Employee on.
+3. Tick **Switch the AI Incident Manager on**, set **Open the incident after** (minutes, 15 at first) and the **assignment group**.
+4. Choose what it does by itself: open incidents, no duplicates, parent and child, problem tickets, MIM bridge.
+5. **Major outage when:** devices behind one root (10 at first) or users affected (500 at first).
+6. MIM bridge: pick the flow on the Teams page; *How your Teams admin builds the MIM bridge flow* explains the one-time setup (no Entra app needed).
+
+**Use:** the page lists *Incidents it manages* and *What it did*. Ask the assistant *"What did the AI Incident Manager do?"*.
+**Benefit:** tickets that are right, linked and without duplicates, and a bridge called in minutes, while engineers work the fault.
 
 ### 8.5 Plugins
 **What:** a team adds a runbook step or an assistant tool **without a new OpsBot**. A plugin is a WebAssembly program plus a JSON file. It runs in a sandbox: no files, no other programs, at most 64 MB, a fixed amount of work, the network only to the hosts in its JSON (https), and methods that change something only if it says `"changes": true`.
@@ -434,6 +453,11 @@ OpsBot's own SSH connections offer ML-KEM key exchange first and can sign in wit
 
 ---
 
+## 12.1 REST API for scripts
+**Set up (admins), page API for scripts:** name the script, choose **Viewer: reads** or **Operator: reads and asks for changes**, press **Make a key**. The key is shown once; copy it into the script.
+**Use:** send it as the header `X-OpsBot-Key`. **Open the API reference** shows every call with an example; **Download the OpenAPI file** gives the OpenAPI 3.1 description for your tools. Change requests appear under *Change requests from scripts*; **Approve** or **Decline**. **Take back** ends a key.
+**Benefit:** reports, chat bots and pipelines read OpsBot's view of the estate, and their changes still go through a person.
+
 ## 13. Safety, data and what leaves your network
 
 | Where | What happens |
@@ -460,6 +484,8 @@ No telemetry, no update calls.
 | A plugin is *changed* | Its file changed; read it and approve again. *broken*: the JSON or the program is wrong. |
 | ServiceNow Test fails | HTTP 401: sign-in; 403: the account lacks a role on the incident table; "OAuth sign-in failed": client id, secret, or client credentials not allowed for that app. |
 | The assistant says it has no AI | Set one up (section 3), or use the findings without AI. |
+| You want to remove OpsBot | *Help → Remove OpsBot or its logs*: **Delete the logs**, **Remove OpsBot completely**, or **Remove, but keep my settings**. |
+| A shared setup no longer works | OpsBot finds it at start and offers to stop it with one click. |
 | Anything else | *Help → Send a problem report*, or mail ittoolslab1@gmail.com. |
 
 ---
@@ -471,9 +497,10 @@ No telemetry, no update calls.
 | **NOC operator** | One wall and one alert list for every tool; one root alert instead of forty; cases already worked when you look; decisions from Teams or mail. |
 | **Network engineer** | Path Checker with internet hops, topology and neighbours, the twin's A-to-B path with no packet sent, NCM compare, IP sweep, runbooks over SSH with post-quantum keys. |
 | **Server and application engineer** | Root cause across SCOM, AppDynamics, Dynatrace, Datadog, Splunk and ServiceNow; past cases and what helped; Page Test for web apps. |
+| **Incident and problem manager** | The AI Incident Manager opens, links and notes incidents, opens the problem ticket and calls the MIM bridge in a major outage. |
 | **Team lead / manager** | Daily reports and shift handovers, escalations into ServiceNow, an audited history of who did what, dashboards to share. |
 | **Security team** | Crypto posture by site with a CBOM, certificate and header checks, every action sealed in History, no write without a person. |
-| **Platform / automation team** | MCP server and client, A2A agents in both directions, sandboxed plugins, event forwarding to the SIEM, SQL history. |
+| **Platform / automation team** | REST API with OpenAPI 3.1, MCP server and client, A2A agents in both directions, sandboxed plugins, event forwarding to the SIEM, SQL history. |
 
 ---
 

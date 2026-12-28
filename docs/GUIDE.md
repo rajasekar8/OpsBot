@@ -23,7 +23,7 @@ Contents
 ## 1. First start in 5 minutes
 
 1. **Download** `opsbot.exe` and `opsbot.exe.sha256` from the latest release. Check: `Get-FileHash .\opsbot.exe -Algorithm SHA256`.
-2. **Start** `opsbot.exe`. Windows SmartScreen may warn (the EXE is not code-signed): *More info → Run anyway*. A window opens; nothing is installed.
+2. **Start** `opsbot.exe`. Windows SmartScreen may ask on the first start: *More info → Run anyway*. A window opens; nothing is installed.
 3. **Try the demo first** (optional): *Help → Open the demo*, or `opsbot.exe --demo`. Press **Start the fault** in the yellow bar and follow the story: a firewall change blocks the web shop, the AI Employee opens a case and finds the cause.
 4. **Connect your first tool:** *Settings → Providers*. Pick SolarWinds (or ServiceNow, Splunk ...), enter the address and an account that may **read**. The tool's pages appear in the menu.
 5. **Connect an AI** (optional): *Investigate → Assistant → AI service*. Claude, OpenAI, Azure OpenAI, a compatible server, Ollama on your network, or the built-in local model launcher. Without AI, OpsBot still finds causes and shows the specialists' findings.
@@ -55,7 +55,7 @@ Contents
 | put OpsBot on the NOC screen | **Wall Display** | Full screen, state word, tiles, incidents, map, terminal look |
 | know if the AI's answers are still good | **Evaluations** | Golden set, scores, release gate |
 | see who did what | **History** | Every event and action, searchable, sealed against tampering |
-| connect Claude Desktop, Cursor ... | **Connect AI** | One MCP connection, 38 read-only tools |
+| connect Claude Desktop, Cursor ... | **Connect AI** | One MCP connection, 43 read-only tools |
 | report a problem with OpsBot | **Help → Send a problem report** | The log as a small zip to the developer |
 
 Every page has an **Explain** button beside its title: it says what the page is for and what stands out right now. In OpsBot itself, **What do you want to do?** (under *Find a page*, and in *Help*) holds this table: type a few words and click the row.
@@ -97,6 +97,8 @@ flowchart TD
 
 ## 4. The AI Employee
 
+**AI Incident Manager** (page *AI Incident Manager*): when a case is not fixed in time it opens the ServiceNow incident, adds new alerts as work notes, links children to their root, and in a major outage opens a problem ticket and calls the MIM bridge in Teams. An admin switches it on; every step has its own switch.
+
 ### Troubleshoot mode
 
 Switch it on under *AI Employee → Job description → Troubleshoot mode* (admins). Every case then goes through these stages, shown on the case, in its Teams card and in its mail:
@@ -133,6 +135,12 @@ Switch it on under *AI Employee → Job description → Troubleshoot mode* (admi
 
 Good questions name a device, a time or a symptom: *"Why is erp-db-01 slow?"*, *"What changed before the shop went down?"*, *"Morning check please"*, *"Create a dashboard with SolarWinds and ServiceNow data"*.
 
+Ask for more than an answer:
+- **Several steps:** *"Which nodes are down, then acknowledge them"*: a plan, one answer per step.
+- **Changes:** an **action card** shows what would happen; nothing happens before your click.
+- **Pages:** *"Open the twin"*, *"where do I mute nodes?"*: the page with an Open button.
+- **Follow-ups:** *"and web-02?"*, *"what about yesterday?"*; the answer says how it understood you.
+
 Under every answer:
 - **Confidence** (0 to 100) with the reason for every point lost.
 - **Evidence:** what was read, by whom and how old; what could not be checked; where each name in the answer stands.
@@ -140,6 +148,8 @@ Under every answer:
 - **See how this was made:** opens Mission Control at this question.
 
 ## 6. Network: path, map, twin
+
+- **One connection in the twin:** click a line to light only its way, double-click for both ends, every hop and whether it is a single point of failure; Ctrl+click two devices for the way between them.
 
 - **Path Checker:** enter a host and ports. Each hop shows delay and loss; internet hops show their provider. The verdict names the place: own network, firewall, provider, application or target. *Watch* repeats it on a schedule.
 - **Network Map:** links between devices (zoom, drag, full screen), *Find by neighbours* (CDP/LLDP hop by hop through NCM or SSH), world map, relations with *what needs this* and *what loses its way if this fails*, and changes of the links over time.
@@ -162,7 +172,7 @@ Under every answer:
 
 ## 9. Connect your AI app (MCP), other agents (A2A) and plugins
 
-*Connect AI* shows the configuration for Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps, over stdio or HTTP with a key. The app then reads every connected tool through OpsBot with **39 read-only tools**. Every call appears live with the app, time and result.
+*Connect AI* shows the configuration for Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps, over stdio or HTTP with a key. The app then reads every connected tool through OpsBot with **43 read-only tools**. Every call appears live with the app, time and result.
 
 The **MCP and A2A** page (the hub icon at the top) is where OpsBot reaches other tools:
 - **MCP servers:** add the server of a tool (an https address or a program on this PC), press *Discover*, and allow the tools marked read-only. The assistant then uses them.
@@ -191,5 +201,5 @@ The **MCP and A2A** page (the hub icon at the top) is where OpsBot reaches other
 | A page says "could not check" | *Settings → Health*: which tool fails and why (sign-in, timeout, circuit breaker) |
 | The AI does not answer | Assistant → AI service → Test; set a backup AI; OpsBot still shows the findings |
 | The window stays white | Install Microsoft Edge WebView2, or OpsBot opens in your browser |
-| SmartScreen blocks the EXE | *More info → Run anyway* (the EXE is not code-signed yet) |
+| SmartScreen blocks the EXE | *More info → Run anyway*, after checking the hash |
 | Anything else | **Help → Send a problem report**: the log as a small zip to the developer, passwords and keys masked |

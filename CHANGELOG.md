@@ -2,6 +2,36 @@
 
 All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
 
+## 1.1.3 · 2026-12-28 · Skills check
+- Page Evaluations: **Run the skills check**: 117 everyday requests in 20 skills, each with the outcome it must have; all 117 handled right. Runs without an AI, in a second.
+- Sharper understanding: "where", "how" and "can I" questions only read; adding an address counts as adding a node; a device with a metric shows its curve; "agents are silent" finds the hygiene report.
+
+## 1.1.2 · 2026-12-28 · Follow-ups and honesty
+- Follow-ups ("and web-02?", "what about yesterday?", "is it healthy?") are read from the question before; the answer starts with *Understood as: ...*.
+- When the assistant cannot answer, it says so and offers the page that can.
+
+## 1.1.1 · 2026-12-28 · Every page from the chat
+- Ask for any of 48 pages in your own words and get it with an Open button.
+- The assistant reads what is in maintenance now, the runbooks, the hygiene report and what the AI Incident Manager did.
+
+## 1.1.0 · 2026-12-28 · AI Incident Manager
+- New page *AI Incident Manager* (Watch): opens the ServiceNow incident when a case is not fixed in time, writes new alerts as work notes, links children to their root, and in a major outage (many devices or many users) opens a problem ticket and calls the MIM bridge in Teams through a flow. Off until an admin switches it on; every step has its own switch.
+
+## 1.0.9 · 2026-12-28 · Network twin hop by hop
+- A click on a connection lights only its way; a double-click shows both ends with live ports, every hop, whether it is a single point of failure, and advice. Ctrl+click two devices for the way between them.
+- The AI Employee page shows *On this PC* (keep working with the window closed, start with Windows) on the right, above the live map.
+
+## 1.0.8 · 2026-12-28 · Action cards and one-click removal
+- Changes asked in the chat come as action cards: acknowledge, mute, add nodes, mail, ticket, runbook. Nothing happens before the click.
+- Help → *Remove OpsBot or its logs*: delete the logs, remove everything, or remove but keep the settings. A sharing setup that no longer works is found at start and stopped with one click.
+- Help shows all its buttons in a grid.
+
+## 1.0.7 · 2026-12-28 · One request, many steps
+- Requests with several parts are split into steps; the devices of one step go into the next; each step has its own answer, shown in a plan box.
+
+## 1.0.6 · 2026-12-28 · REST API for scripts
+- `/api/v1` with an OpenAPI 3.1 file and a reference page at `/api/docs`; API keys for viewers and operators on the page *API for scripts*; change requests from scripts wait for a person.
+
 ## 1.0.5 · 2026-12-27 · Custom properties on new nodes
 - Adding nodes: one field per custom property of your SolarWinds; set on each new node once it is added and read back ("set" only when SolarWinds shows it, else "not set" with the reason).
 
