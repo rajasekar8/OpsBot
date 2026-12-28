@@ -457,7 +457,7 @@ flowchart TB
 ### 13. The AI Incident Manager
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Alerts and<br/>AI Employee cases"] --> T{"Fixed within<br/>X minutes?"}
     T -->|yes| OK["Closed by the AI Employee<br/>no ticket noise"]
     T -->|no| D{"Its OpsBot AI<br/>incident open?"}
@@ -474,7 +474,7 @@ flowchart LR
 ### 14. Deep investigation: test, do not guess
 
 ```mermaid
-flowchart LR
+flowchart TB
     H["Likely causes<br/>ranked from evidence"] --> PICK["AI picks the check that best<br/>separates them · a menu number,<br/>never a command"]
     PICK --> RUN["Read-only check runs"]
     RUN --> UPD["Causes weighed again<br/>upstream only · time order · self-checks"]
