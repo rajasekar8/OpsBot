@@ -1,6 +1,6 @@
 # OpsBot features
 
-Everything OpsBot 1.1.3 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
+Everything OpsBot 1.1.5 can do, grouped by what you want to get done. Version by version: [CHANGELOG.md](CHANGELOG.md).
 
 **Principles that hold everywhere**
 - One EXE, nothing to install. Every integration is optional; a page appears when its tool is connected.
@@ -36,7 +36,7 @@ Everything OpsBot 1.1.3 can do, grouped by what you want to get done. Version by
 | **Follow-ups** | *"And web-02?"*, *"what about yesterday?"*, *"is it healthy?"* are read from the question before; the answer starts with *Understood as: ...*. |
 | **Honest answers** | When the assistant cannot answer, it says so and offers the page that can. |
 | **Evidence receipt** | Under every answer: what was read, by whom, how old; what could not be checked; where each name in the answer stands; likely cause from fixed rules. Counted by OpsBot, not written by the AI. |
-| **Skills check** | Page Evaluations: 117 everyday requests in 20 skills, each with the outcome it must have (the tool, page, card, steps or follow-up); runs in a second without an AI, and in every build. |
+| **Skills check** | Page Evaluations: 119 everyday requests in 20 skills, each with the outcome it must have (the tool, page, card, steps or follow-up); runs in a second without an AI, and in every build. |
 | **Confidence and holding back** | A score per answer with the reason for every point lost; below a floor an admin chooses, the answer is held back and the draft stays one click away. |
 | **Backup AI** | A second AI service answers when the main one fails, and it is said. |
 | **Names hidden from online AI** | Device names, addresses, people and sites leave as stand-ins (device-0001, ip-0002) and come back real in the answer. |
@@ -58,6 +58,7 @@ Everything OpsBot 1.1.3 can do, grouped by what you want to get done. Version by
 - **No duplicates:** a new alert of the case becomes a work note on its incident.
 - **Parent and child:** a case behind another case's root device is linked as its child.
 - **Major outage** when at least N devices are behind one root or at least N users are affected: a **problem ticket** with its incidents linked, and the **MIM bridge**, a Teams meeting through a flow of the Teams page with the MIM list invited, also by mail.
+- **Asks other tools first:** just before an incident (or a major outage's problem) it asks the allowed AI agents (A2A) and read-only MCP tools of the other tools about the device again; every answer, also one that could not be read, goes into the ticket in its own part. A switch, on at first.
 - **What it did:** every incident it manages with its links, notes and the last step; the assistant can tell it too.
 - Every ticket says "OpsBot AI"; it never takes its own tickets for new alerts.
 
@@ -91,7 +92,7 @@ Everything OpsBot 1.1.3 can do, grouped by what you want to get done. Version by
 | Feature | What it does |
 |---|---|
 | **Drafts & Checks** | Change plan with impact, conflicts, risk and rollback; problem records from repeated alerts; knowledge articles from transcripts or solved tickets; mail drafts for managers or engineers; risky commands flagged. Drafts only. |
-| **Runbooks** | Ping, trace, ports, DNS, certificate, SSH commands, approved scripts (PowerShell, Bash, Python), ask an A2A agent, a plugin, wait; rules after each step; by hand, as a task or for new alerts; "When it fails": nothing, offer a ServiceNow incident, or open one by itself. |
+| **Runbooks** | Ping, trace, ports, DNS, certificate, SSH commands, **Read over SNMP** (system, interfaces, sysName, any OID, walk) with a saved SNMP login, approved scripts (PowerShell, Bash, Python), ask an A2A agent, a plugin, wait; rules after each step; by hand, as a task or for new alerts; "When it fails": nothing, offer a ServiceNow incident, or open one by itself. |
 | **Plans** | Several checks in one click: morning check, device, site, security, before a change; your own or drafted by AI. |
 | **Workflows** | Rules for alerts by similarity: mail, Teams, report or an approved script; events out by syslog (UDP/TCP/TLS), HTTP POST or Splunk HEC. |
 | **Maintenance** | Mute or unmanage SolarWinds nodes now, later or repeating, in any time zone, with what you will not see; add and remove nodes (Excel/CSV lists), with **Test SNMP first** (SolarWinds tries the credentials and adds nothing) and custom properties set on each new node and read back; change log. |
@@ -124,6 +125,7 @@ Everything OpsBot 1.1.3 can do, grouped by what you want to get done. Version by
 - **Easy to remove:** Help → *Remove OpsBot or its logs*: delete the logs, remove OpsBot completely, or remove it but keep the settings; one click each. A sharing setup that no longer works is found at start and can be stopped with one click.
 - **Easy to use:** "What do you want to do?" (tasks in words, one click to the page), grouped menu, Simple view, find a page, an Explain button on every page, live numbers.
 - **Log and problem report:** every action, error, refusal, event and tool call in the log with secrets masked; Help sends the log as a small zip to the developer.
+- **Device logins** (Settings): SSH logins (the same list runbooks use) and SNMP logins, v2c with a community or v3 with SHA / SHA-256 and AES-128; encrypted by Windows, never shown again; **Test** reads the name, description and model of up to 50 addresses; **Test SNMP from this PC** when adding nodes. OpsBot only reads over SNMP.
 - **SSH logins:** ML-KEM key exchange offered first; optional ssh-mldsa44-ed25519 hybrid keys (OpenSSH 10.6+) with an ed25519 key that older devices take by themselves; "Make a new key pair" makes both; device keys remembered.
 - **Unusual values:** History quietly lists values of the last day that do not fit their usual hour, each with the method that judged it.
 - **Demo:** an invented company with a fault you start; nothing real is touched.

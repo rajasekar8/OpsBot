@@ -157,6 +157,8 @@ Under every answer:
 
 ## 7. Automation: runbooks, plans, workflows
 
+- **Device logins:** save SSH and SNMP logins once in **Settings → Device logins**; runbook steps (SSH commands, Read over SNMP) and Test SNMP from this PC use them.
+
 - **Runbooks:** steps (ping, trace, ports, DNS, certificate, SSH command, script, ask an A2A agent, plugin, wait) with rules after each step: *if the result contains X go to step N, else end*. Run by hand, as a task, for new alerts, or by the AI Employee. Admins write them, operators run them; the AI model can do neither.
 - **Scripts:** PowerShell, Bash or Python; an admin approves a script once, then it runs until its text changes.
 - **When it fails:** each runbook can offer a ServiceNow incident (a button on the run) or open one by itself, when ServiceNow tickets are switched on.

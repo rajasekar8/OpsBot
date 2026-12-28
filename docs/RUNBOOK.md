@@ -1,6 +1,6 @@
 # OpsBot runbook: set up, use and benefit from every feature
 
-This is the complete hands-on guide for OpsBot 1.1.3. For each feature it says **what it is**, **how to set it up**, **how to use it** and **what you gain**. The shorter [Guide](GUIDE.md) gives the day-to-day flow; [FEATURES.md](../FEATURES.md) lists everything in one table.
+This is the complete hands-on guide for OpsBot 1.1.5. For each feature it says **what it is**, **how to set it up**, **how to use it** and **what you gain**. The shorter [Guide](GUIDE.md) gives the day-to-day flow; [FEATURES.md](../FEATURES.md) lists everything in one table.
 
 **How to find a page.** Every page named here is in the menu on the left. If you do not see it, type its name into **Find a page** at the top of the menu, or switch on **Show all pages** at the bottom of the menu (the Simple view hides pages you have not used).
 
@@ -183,6 +183,15 @@ Metric and anomaly questions (*"Show the CPU of erp-db-01 for 7 days"*) come wit
 ### Performance
 **Use:** anomalies, CPU and memory history, and interface traffic from SolarWinds, DNA Center, Dynatrace or Datadog (choose under *Interfaces from*). Whether a value is unusual is judged first by an allowed Dynatrace baseline tool (page MCP and A2A), otherwise against the same hour of the 14 days before; with less history than 7 days it says so. Every answer starts with *Method: ...*.
 
+### Device logins (page Settings)
+**What:** the SSH and SNMP logins for devices, saved once and used by runbooks, neighbour discovery, the twin's deep poll and the SNMP tests.
+**Set up (admins):** page **Settings** → **Device logins (SSH and SNMP)**.
+- **SSH:** name, user, password or private key, **Save SSH login**. Key pairs (also post-quantum) and the devices' known keys stay on **Runbooks → Logins for SSH**; it is the same list.
+- **SNMP:** name; **SNMP v2c** with the community, or **SNMP v3** with the user, **SHA** or **SHA-256**, the authentication password, **AES-128** and the privacy password (8 or more characters); the port (161); **Save SNMP login**.
+**Use:** **Test (reads only)** with addresses: the name, description and model of each, or *Could not check* with the reason. Runbooks: the step **Read over SNMP**. Adding nodes: **Test SNMP from this PC**.
+**Ask your network team for:** a read-only SNMP v3 user (SHA or SHA-256, AES-128), or a read-only community; UDP 161 open from this PC to the devices.
+**Benefit:** one place for device logins, and a quick answer to "does SNMP work from here?" before a device is added.
+
 ### Live reachability checks (page Settings)
 **What:** whether OpsBot pings and tests devices itself. **On** (the default): it does, as described below. **Off**: OpsBot sends no ping, TCP or SSH check of its own; up, down and reachability come only from the connected monitoring tools (SolarWinds, Catalyst Center / DNA Center and others), and a device no tool knows shows "No data from monitoring tools", never "down".
 **Set up:** page **Settings** → **Live reachability checks** (operators and admins). Every change is written to History with who changed it and when. The chip beside LIVE in the top bar always says where device status comes from: "Live checks" or "Status from monitoring tools".
@@ -258,7 +267,7 @@ Page **Runbooks**. Admins write them, operators run them; the AI can do neither.
 
 **Write a runbook**
 1. **New runbook:** name, what it is for, alerts it answers (words).
-2. **Steps:** Ping, Trace route, Port test, Look up the name, Check the certificate, SSH commands, Script (PowerShell or Python on this PC, Bash on the device), **Ask an agent (A2A)**, **Plugin**, Wait. `{device}` becomes the device of the run.
+2. **Steps:** Ping, Trace route, Port test, Look up the name, Check the certificate, SSH commands, **Read over SNMP** (with a login from Settings, Device logins), Script (PowerShell or Python on this PC, Bash on the device), **Ask an agent (A2A)**, **Plugin**, Wait. `{device}` becomes the device of the run.
 3. **Rules after each step:** *if the result contains / does not contain / fits the pattern / worked / did not work / the number is over or under …* then go to step N, end fine, or end with a problem.
 4. **Commands that may change something** must be allowed with the tick *These commands may change something*; scripts need *I read this script and approve it* (a changed script needs it again).
 5. **Troubleshoot mode:** *Fixes these alerts*, *Approved in advance*, a rollback runbook and the runbook that checks the fix.
@@ -374,6 +383,7 @@ Every incident is written to History with who opened it.
 5. **Major outage when:** devices behind one root (10 at first) or users affected (500 at first).
 6. MIM bridge: pick the flow on the Teams page; *How your Teams admin builds the MIM bridge flow* explains the one-time setup (no Entra app needed).
 
+**Before a ticket:** with *Before a ticket: ask the AI agents (A2A) and MCP tools of the other tools again* (on at first), the allowed A2A agents and read-only MCP tools are asked about the device just before the incident or problem is opened, and every answer goes into the ticket.
 **Use:** the page lists *Incidents it manages* and *What it did*. Ask the assistant *"What did the AI Incident Manager do?"*.
 **Benefit:** tickets that are right, linked and without duplicates, and a bridge called in minutes, while engineers work the fault.
 

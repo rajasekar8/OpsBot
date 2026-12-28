@@ -2,6 +2,15 @@
 
 All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
 
+## 1.1.5 · 2026-12-28 · Device logins
+- Settings, *Device logins (SSH and SNMP)*: SSH logins and SNMP logins (v2c, or v3 with SHA / SHA-256 and AES-128) saved once, encrypted by Windows, with a Test that reads only.
+- Runbooks: the step *Read over SNMP* (system, interfaces, a name such as sysName, any OID, walk).
+- Adding nodes: *Test SNMP from this PC* with a saved SNMP login, beside SolarWinds' own test; nothing is added.
+- The assistant opens Settings for SSH or SNMP credentials; the skills check has 119 requests.
+
+## 1.1.4 · 2026-12-28 · AI Incident Manager with A2A and MCP
+- Every answer of another tool's AI agent (A2A) or MCP tool goes into the ticket in its own part; before a ticket they are asked again (a switch, on at first).
+
 ## 1.1.3 · 2026-12-28 · Skills check
 - Page Evaluations: **Run the skills check**: 117 everyday requests in 20 skills, each with the outcome it must have; all 117 handled right. Runs without an AI, in a second.
 - Sharper understanding: "where", "how" and "can I" questions only read; adding an address counts as adding a node; a device with a metric shows its curve; "agents are silent" finds the hygiene report.
