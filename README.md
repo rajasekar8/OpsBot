@@ -5,9 +5,9 @@
 # OpsBot
 
 **An AI operations engineer in one Windows program.**
-It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of an incident, checks the network path, works on alerts by itself as an **AI Employee**, runs the ServiceNow side of an outage as an **AI Incident Manager**, and does what you ask in plain words, step by step, with a human in the loop for every change. It talks to the AI agents of other tools (A2A), uses their MCP servers, and grows with sandboxed plugins.
+It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of an incident, checks the network path, works on alerts by itself as an **AI Employee**, runs the ServiceNow side of an outage as an **AI Incident Manager**, keeps every tool healthy and the CMDB in step as an **AI Platform Admin**, sends one ticket per group of alerts through its **Incident Gateway**, and does what you ask in plain words, step by step, with a human in the loop for every change. It talks to the AI agents of other tools (A2A), uses their MCP servers, and grows with sandboxed plugins.
 
-![version](https://img.shields.io/badge/version-1.1.5-22d3ee?style=flat-square)
+![version](https://img.shields.io/badge/version-1.1.15-22d3ee?style=flat-square)
 ![platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20%7C%20Server%202016%2B-0b5cad?style=flat-square)
 ![install](https://img.shields.io/badge/install-none%20(one%20EXE)-2dd4a7?style=flat-square)
 ![mcp](https://img.shields.io/badge/MCP-2026--07--28%20%7C%202025--06--18%20%C2%B7%20server%20%2B%20client-7c72ff?style=flat-square)
@@ -17,6 +17,8 @@ It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of
 ![pq](https://img.shields.io/badge/post--quantum-ML--KEM%20%7C%20ML--DSA%20%7C%20CBOM-a3e635?style=flat-square)
 ![integrations](https://img.shields.io/badge/integrations-14-f0556b?style=flat-square)
 ![incident](https://img.shields.io/badge/AI%20Incident%20Manager-agentic-ff7a59?style=flat-square)
+![gateway](https://img.shields.io/badge/Incident%20Gateway-one%20ticket%20per%20group-fb923c?style=flat-square)
+![platform admin](https://img.shields.io/badge/AI%20Platform%20Admin-every%20tool-60a5fa?style=flat-square)
 ![api](https://img.shields.io/badge/REST%20API-OpenAPI%203.1-6ee7b7?style=flat-square)
 ![skills](https://img.shields.io/badge/skills%20check-119%2F119-34d399?style=flat-square)
 
@@ -30,6 +32,9 @@ It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of
 
 | | |
 |---|---|
+| **Incident Gateway** *(1.1.15)* | One door for the tickets OpsBot opens from alerts: **one ticket per group**, notes instead of duplicates, nothing while flapping or in maintenance. *Shadow* shows what it would do, *propose* leaves each ticket to a person, *auto* sends what an admin's rule says. Every ticket carries its own **correlation id**, so it is never opened twice; hourly and open limits, a **storm brake** and retries. It **resolves** the ticket when the alerts are clear, **reopens** it when they come back, reads its state back from ServiceNow and respects what a person did there. A **noise report** shows the noisiest alert groups with a hint for a rule. |
+| **AI Platform Admin** *(1.1.12)* | The **health of every connected tool**, read only, cached and spread out so the tools are not burdened. Compares the **CMDB with the monitoring tools**: devices missing from monitoring and monitored devices gone from the CMDB, with the CMDB read in small pages at a quiet time. Ask in plain words to mute, unmanage or remove monitoring and get a **one-click card with a preview**; ServiceNow tickets asking for monitoring changes become cards too: done, checked in SolarWinds and noted on the ticket. |
+| **AI Employee hands over** *(1.1.6)* | What the AI employee cannot fix goes to the AI Incident Manager with all its findings, which opens the incident at once. |
 | **AI Incident Manager** | Opens the ServiceNow incident when an alert is not fixed in time, writes new alerts as work notes instead of duplicates, links children to their root, and in a major outage opens the problem ticket and calls the **MIM bridge** in Teams. Before each ticket it asks the other tools' **AI agents (A2A)** and **MCP tools** again and puts every answer in it. Fully agentic, every step with its own switch. |
 | **Ask once, it does the steps** | *"Which nodes are down, then acknowledge them"* becomes a plan: step 1 reads, step 2 gets an **action card** with exactly what would happen, one click and it is done. |
 | **Every page from the chat** | *"Open the twin"*, *"where do I mute nodes?"*, *"I want to share OpsBot"*: the right page of 48, with an Open button. |
@@ -41,6 +46,10 @@ It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of
 | **One click to remove** | Help removes the logs, OpsBot completely, or OpsBot but not its settings. |
 
 <table>
+<tr>
+<td width="50%"><img src="docs/screenshots/new/10-incident-gateway.png" alt="Incident Gateway"><br><b>Incident Gateway</b>: one ticket per group, opened and resolved by a person's click, every step in the outbox</td>
+<td width="50%"><img src="docs/screenshots/new/12-platform-admin-health.png" alt="AI Platform Admin"><br><b>AI Platform Admin</b>: the health of every connected tool at a glance</td>
+</tr>
 <tr>
 <td width="50%"><img src="docs/screenshots/new/01-ai-incident-manager.png" alt="AI Incident Manager"><br><b>AI Incident Manager</b>: what it does by itself, the incident it opened, and every step it took</td>
 <td width="50%"><img src="docs/screenshots/new/02-assistant-action-card.png" alt="Action card in the assistant"><br><b>Action card</b>: the assistant prepares the change, you click</td>
@@ -160,7 +169,7 @@ curl -s https://opsbot.example.com/api/v1/requests -H "X-OpsBot-Key: obk_..." -H
 
 ## Architecture
 
-Views of one program: the overview, what goes in and out, the guardrails, the AI and knowledge, security with post-quantum cryptography, then how a question, retrieval and the AI Employee work, and the 1.1 flows: the assistant that acts, the AI Incident Manager, deep investigation, the twin hop by hop, the REST API, the life of the EXE and the device logins.
+Views of one program: the overview, what goes in and out, the guardrails, the AI and knowledge, security with post-quantum cryptography, then how a question, retrieval and the AI Employee work, and the 1.1 flows: the assistant that acts, the AI Incident Manager, deep investigation, the twin hop by hop, the REST API, the life of the EXE, the device logins, the Incident Gateway and the AI Platform Admin.
 
 ### 1. Overview
 
@@ -545,6 +554,39 @@ flowchart LR
     V[("Encrypted by Windows<br/>never shown again")] -.-> S
 ```
 
+### 19. Incident Gateway: one door for tickets
+
+```mermaid
+flowchart TB
+    A["Alerts of every tool<br/>one reading"] --> G["Groups<br/>one per problem"]
+    G --> H{"Flapping or<br/>in maintenance?"}
+    H -- yes --> W["Held<br/>no ticket"]
+    H -- no --> R["Rules of the admin<br/>shadow · propose · auto"]
+    R --> O[("Outbox<br/>limits · storm brake · retries")]
+    IM["AI Incident Manager<br/>escalation · runbooks"] --> O
+    O --> P["A person clicks"]
+    O --> S["An auto rule sends"]
+    P --> SN["ServiceNow<br/>one incident, its own correlation id"]
+    S --> SN
+    SN --> N["New alerts: a work note"]
+    SN --> C["All clear: resolved<br/>back again: reopened"]
+    SN -. "state read back" .-> O
+```
+
+### 20. AI Platform Admin: every tool healthy, the CMDB in step
+
+```mermaid
+flowchart TB
+    T["Every connected tool<br/>monitoring · ITSM · logs · APM · network · cloud"] --> H["Health<br/>gentle reads, cached"]
+    CM[("CMDB copy<br/>small pages at a quiet time")] --> CP["Compare"]
+    T --> CP
+    CP --> M["Missing from monitoring<br/>Add with one click"]
+    CP --> D["Gone from the CMDB<br/>Remove with a preview"]
+    ASK["Asked in words<br/>or in a ServiceNow ticket"] --> CARD["One-click card<br/>preview of the nodes"]
+    CARD --> SW["SolarWinds<br/>mute · unmanage · unmute · remove · add"]
+    SW --> V["Checked again<br/>noted on the ticket"]
+```
+
 ## Security
 
 Security is built in layers. Everything below is part of the program, not a setting you have to find.
@@ -621,7 +663,10 @@ All pictures are from the built-in demo (invented company, invented data). More 
 | ![Steps](docs/screenshots/new/03-assistant-steps.png) **One request, two steps**: the plan, what each step read, and the page for the change | ![Connection analysis](docs/screenshots/new/04-twin-connection-analysis.png) **Network twin**: one connection with both ends, live ports and what fails with it |
 | ![Way hop by hop](docs/screenshots/new/05-twin-way-hop-by-hop.png) **The way between two devices**, lit on the map, every hop with what happens there | ![Pages from the chat](docs/screenshots/new/06-page-from-chat.png) **Every page from the chat**: ask in words, open with one click |
 | ![Skills check](docs/screenshots/new/07-skills-check.png) **Skills check**: every request handled right | ![API for scripts](docs/screenshots/new/08-api-for-scripts.png) **API for scripts**: keys shown once, change requests wait for a person |
-| ![Device logins](docs/screenshots/new/09-device-logins.png) **Device logins**: SSH and SNMP (v2c, v3 with SHA-256 and AES-128) saved once in Settings, secrets never shown again | |
+| ![Device logins](docs/screenshots/new/09-device-logins.png) **Device logins**: SSH and SNMP (v2c, v3 with SHA-256 and AES-128) saved once in Settings, secrets never shown again | ![Incident Gateway](docs/screenshots/new/10-incident-gateway.png) **Incident Gateway**: proposals, sent tickets and resolves in one outbox, with what it would have done |
+| ![Noise report](docs/screenshots/new/11-gateway-noise-report.png) **Noise report**: the noisiest alert groups of the last 7 days, with a hint for a rule | ![AI Platform Admin](docs/screenshots/new/12-platform-admin-health.png) **AI Platform Admin**: the health of every connected tool |
+| ![CMDB against the tools](docs/screenshots/new/13-cmdb-against-the-tools.png) **The CMDB against the tools**: missing from monitoring, gone from the CMDB, one click to the change | ![Monitoring in words](docs/screenshots/new/14-monitoring-in-words.png) **Monitoring asked in words**: one-click cards with a preview of the nodes |
+| ![ServiceNow monitoring tickets](docs/screenshots/new/15-servicenow-monitoring-tickets.png) **ServiceNow tickets for monitoring**: each one a card, done, checked and noted on the ticket | |
 
 ### Watch
 

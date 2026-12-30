@@ -61,6 +61,25 @@ Everything OpsBot 1.1.5 can do, grouped by what you want to get done. Version by
 - **Asks other tools first:** just before an incident (or a major outage's problem) it asks the allowed AI agents (A2A) and read-only MCP tools of the other tools about the device again; every answer, also one that could not be read, goes into the ticket in its own part. A switch, on at first.
 - **What it did:** every incident it manages with its links, notes and the last step; the assistant can tell it too.
 - Every ticket says "OpsBot AI"; it never takes its own tickets for new alerts.
+- **Takes over from the AI Employee:** a case the AI Employee cannot fix is handed over with all its findings and gets its incident at once.
+
+**Incident Gateway** (page *Incident Gateway*, group Watch; off until an admin switches it on):
+- **One ticket per group** of alerts from every tool, after the wait you set; new alerts of the group become **one work note** at most every few minutes; nothing while an alert **flaps** or its device is **in maintenance** (SolarWinds muted or unmanaged, or a ServiceNow change on it).
+- **Three modes:** *shadow* shows what it would do, *propose* leaves each ticket to a person's click, *auto* sends what an admin's rule in auto mode says. The mode in Settings is the most any rule may do.
+- **Rules** in plain fields (tool, device, alert, severity, time window, regular expressions), with *Try an alert* before saving; priority from impact and urgency in a matrix you set.
+- **Never twice:** every ticket carries its own **correlation id**; ServiceNow is asked for an open incident with it before a new one is made.
+- **Limits:** tickets per hour and open at once; over a limit a ticket waits for a person, who may send it anyway. **Storm brake:** many new groups in one reading are all left for a person. Failed sends are tried again.
+- **Resolve and reopen:** a ticket is resolved with your resolution code when its whole group is clear, and reopened when the alerts come back inside the reopen window.
+- **Reads back from ServiceNow:** a ticket a person resolved or closed there gets nothing more from OpsBot.
+- **Carries the other tickets** too, if you like: those of the AI Incident Manager, the escalation and runbooks, each with its own correlation id.
+- **Noise report:** the noisiest alert groups of the last 7 days (tickets, reopens, flapping, cleared within 30 minutes, closed by a person) with a hint for a rule.
+- **Compare with ServiceNow:** which of its tickets already had an open incident on the same device.
+
+**AI Platform Admin** (page *AI Platform Admin*):
+- **Health of every connected tool** (monitoring, ITSM, logs, APM, network and cloud): read only, cached and spread out; one that cannot be read says *could not check*. Check now, on a schedule, and a report to download.
+- **The CMDB against the tools:** a copy of the CMDB read in small pages at a quiet time, then compared with the monitoring tools: devices **missing from monitoring** (add them with one click) and monitored devices **gone from the CMDB** (remove them with a preview).
+- **Monitoring asked in words:** *"stop monitoring web-01 for 3 hours"*, *"add 10.20.9.50 to monitoring"* become a **one-click card** with a preview of the nodes; mute, unmanage, unmute and manage again in one click, removing and adding on the page with its own preview.
+- **ServiceNow tickets for monitoring:** tickets of your group that ask for a monitoring change become cards; after the click it is checked again in SolarWinds and a work note goes on the ticket.
 
 **AI Employee**
 

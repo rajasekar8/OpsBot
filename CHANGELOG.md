@@ -2,6 +2,37 @@
 
 All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
 
+## 1.1.15 · 2026-12-30 · Incident Gateway: resolve, read back, noise report
+- The gateway resolves its ticket with your resolution code when the whole group is clear, and reopens it when the alerts come back inside the reopen window.
+- It reads its tickets' state back from ServiceNow every 5 minutes: a ticket a person resolved or closed gets nothing more from OpsBot.
+- **Noise report:** the noisiest alert groups of the last 7 days with a hint for a rule.
+
+## 1.1.14 · 2026-12-30 · One outbox for every ticket
+- The tickets of the AI Incident Manager, the escalation and runbooks can go through the gateway's outbox too, each with its own correlation id, the limits and retries.
+
+## 1.1.13 · 2026-12-30 · Incident Gateway opens tickets
+- *Propose* leaves each ticket to a person's click; *auto* sends what an admin's rule says. Every ticket has its own correlation id, so it is never opened twice; hourly and open limits, a storm brake, and retries.
+
+## 1.1.12 · 2026-12-29 · ServiceNow tickets for monitoring
+- Tickets of your group that ask to add or remove monitoring become one-click cards; done, checked again in SolarWinds, and noted on the ticket.
+
+## 1.1.11 · 2026-12-29 · Monitoring asked in words
+- *"Stop monitoring web-01 for 3 hours"* and *"add 10.20.9.50 to monitoring"* become one-click cards with a preview of the nodes, in the chat and on the AI Platform Admin page.
+
+## 1.1.9 and 1.1.10 · 2026-12-29 · Every tool, and the CMDB against the tools
+- The AI Platform Admin looks after every connected tool in depth.
+- The CMDB is copied in small pages at a quiet time and compared with the monitoring tools: missing from monitoring, gone from the CMDB.
+
+## 1.1.8 · 2026-12-29 · AI Platform Admin
+- New page *AI Platform Admin*: the health of every connected tool, read only and cached, with a report to download.
+
+## 1.1.7 · 2026-12-29 · Incident Gateway
+- New page *Incident Gateway*: one ticket per group of alerts, notes instead of duplicates, held while flapping or in maintenance; first in shadow mode, showing what it would do.
+
+## 1.1.6 · 2026-12-29 · Hand-over to the AI Incident Manager
+- What the AI Employee cannot fix goes to the AI Incident Manager with all its findings, which opens the incident at once.
+- Compact boxes on the AI Employee page; the SolarWinds platform health as a downloadable report.
+
 ## 1.1.5 · 2026-12-28 · Device logins
 - Settings, *Device logins (SSH and SNMP)*: SSH logins and SNMP logins (v2c, or v3 with SHA / SHA-256 and AES-128) saved once, encrypted by Windows, with a Test that reads only.
 - Runbooks: the step *Read over SNMP* (system, interfaces, a name such as sysName, any OID, walk).

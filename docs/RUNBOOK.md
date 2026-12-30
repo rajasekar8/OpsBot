@@ -1,6 +1,6 @@
 # OpsBot runbook: set up, use and benefit from every feature
 
-This is the complete hands-on guide for OpsBot 1.1.5. For each feature it says **what it is**, **how to set it up**, **how to use it** and **what you gain**. The shorter [Guide](GUIDE.md) gives the day-to-day flow; [FEATURES.md](../FEATURES.md) lists everything in one table.
+This is the complete hands-on guide for OpsBot 1.1.15. For each feature it says **what it is**, **how to set it up**, **how to use it** and **what you gain**. The shorter [Guide](GUIDE.md) gives the day-to-day flow; [FEATURES.md](../FEATURES.md) lists everything in one table.
 
 **How to find a page.** Every page named here is in the menu on the left. If you do not see it, type its name into **Find a page** at the top of the menu, or switch on **Show all pages** at the bottom of the menu (the Simple view hides pages you have not used).
 
@@ -386,6 +386,30 @@ Every incident is written to History with who opened it.
 **Before a ticket:** with *Before a ticket: ask the AI agents (A2A) and MCP tools of the other tools again* (on at first), the allowed A2A agents and read-only MCP tools are asked about the device just before the incident or problem is opened, and every answer goes into the ticket.
 **Use:** the page lists *Incidents it manages* and *What it did*. Ask the assistant *"What did the AI Incident Manager do?"*.
 **Benefit:** tickets that are right, linked and without duplicates, and a bridge called in minutes, while engineers work the fault.
+
+### 8.4.2 The Incident Gateway
+**What:** one door for the tickets OpsBot opens from alerts: one ticket per group of alerts, notes instead of duplicates, nothing while flapping or in maintenance; resolved when clear, reopened when the alerts come back.
+
+**Set up (admins), page Incident Gateway (group Watch)**
+1. Tick **Watch the alerts**. In **shadow** mode it only shows what it would do: watch *What it would have done* for a few days.
+2. Write **rules** (tool, device, alert, severity, time window) with the action *ticket* and a mode; check each with **Try an alert**. Without a rule an alert stays in shadow.
+3. Set the **mode**: *propose* (a person clicks each ticket) or *auto* (rules in auto mode send by themselves). Set the limits per hour and open at once, the storm brake and the assignment group.
+4. Allow records under **ServiceNow → Fields and settings**.
+5. Optional: **Resolve the ticket when its group is clear** (with your resolution code), **Read the tickets' state back from ServiceNow**, and **Also send the tickets of the AI Incident Manager, escalation and runbooks through this outbox**.
+
+**Use:** the **Outbox** shows each ticket, note, resolve and reopen with its state; *Open the ticket*, *Resolve the ticket* or *Drop* with one click. **Make the noise report** shows the noisiest alert groups of the last 7 days with a hint for a rule.
+**Benefit:** one ticket per problem, never twice, and a ticket queue that cleans up after itself.
+
+### 8.4.3 The AI Platform Admin
+**What:** looks after the tools themselves: their health, the CMDB against the monitoring tools, and monitoring changes asked in words or in ServiceNow tickets.
+
+**Set up and use, page AI Platform Admin**
+1. **Check now** reads the health of every connected tool (read only, cached); an admin sets a schedule and who hears of a problem. Download the report.
+2. **The CMDB against the tools:** an admin chooses the CMDB classes and a quiet time; the copy is read in small pages. The page lists devices missing from monitoring (**Add N addresses to SolarWinds**) and monitored devices gone from the CMDB (**Remove N nodes**, with a preview).
+3. **Ask for a change in monitoring:** type *"stop monitoring web-01 for 3 hours"* and click the card's button; removing and adding open their page with a preview.
+4. **ServiceNow tickets for monitoring:** an admin names the assignment group and the tables; each ticket that asks for a monitoring change becomes a card: **Check and note the ticket** after the change, or **Not for OpsBot**.
+
+**Benefit:** healthy tools, a CMDB that matches what is monitored, and monitoring requests done in a click with the ticket noted.
 
 ### 8.5 Plugins
 **What:** a team adds a runbook step or an assistant tool **without a new OpsBot**. A plugin is a WebAssembly program plus a JSON file. It runs in a sandbox: no files, no other programs, at most 64 MB, a fixed amount of work, the network only to the hosts in its JSON (https), and methods that change something only if it says `"changes": true`.

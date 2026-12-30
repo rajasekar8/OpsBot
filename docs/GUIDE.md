@@ -99,6 +99,10 @@ flowchart TD
 
 **AI Incident Manager** (page *AI Incident Manager*): when a case is not fixed in time it opens the ServiceNow incident, adds new alerts as work notes, links children to their root, and in a major outage opens a problem ticket and calls the MIM bridge in Teams. An admin switches it on; every step has its own switch.
 
+**Incident Gateway** (page *Incident Gateway*): one ticket per group of alerts, notes instead of duplicates, nothing while flapping or in maintenance. Shadow shows what it would do, propose leaves each ticket to a person, auto follows an admin's rule. It resolves a ticket when the alerts are clear, reopens it when they come back, and its noise report shows the noisiest alert groups.
+
+**AI Platform Admin** (page *AI Platform Admin*): the health of every connected tool, the CMDB against the monitoring tools, and monitoring changes asked in words or in ServiceNow tickets, each a one-click card with a preview.
+
 ### Troubleshoot mode
 
 Switch it on under *AI Employee → Job description → Troubleshoot mode* (admins). Every case then goes through these stages, shown on the case, in its Teams card and in its mail:
