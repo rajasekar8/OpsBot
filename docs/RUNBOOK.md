@@ -1,6 +1,6 @@
 # OpsBot runbook: set up, use and benefit from every feature
 
-This is the complete hands-on guide for OpsBot 1.1.15. For each feature it says **what it is**, **how to set it up**, **how to use it** and **what you gain**. The shorter [Guide](GUIDE.md) gives the day-to-day flow; [FEATURES.md](../FEATURES.md) lists everything in one table.
+This is the complete hands-on guide for OpsBot 1.1.39. For each feature it says **what it is**, **how to set it up**, **how to use it** and **what you gain**. The shorter [Guide](GUIDE.md) gives the day-to-day flow; [FEATURES.md](../FEATURES.md) lists everything in one table.
 
 **How to find a page.** Every page named here is in the menu on the left. If you do not see it, type its name into **Find a page** at the top of the menu, or switch on **Show all pages** at the bottom of the menu (the Simple view hides pages you have not used).
 
@@ -214,7 +214,7 @@ Metric and anomaly questions (*"Show the CPU of erp-db-01 for 7 days"*) come wit
 **Use:** SQL, SWQL, SPL and ServiceNow queries run read-only (write verbs are refused before sending); KQL, Logs Insights, DQL and Datadog queries are built for copying. Build from lists or ask in words.
 
 ### Knowledge (RAG)
-**Set up:** add your documents folder (Word, text, Markdown, CSV, JSON, logs); switch on search by meaning and rerank if you want them.
+**Set up:** add your documents folder (Word, PDF, text, Markdown, CSV, JSON, logs; PDFs are read in the background); switch on search by meaning and rerank if you want them.
 **Use:** the assistant cites your runbooks and articles; *How it works* shows every step of the search (keywords, meaning, fusion, rerank).
 
 ### Tool pages

@@ -173,7 +173,7 @@ Under every answer:
 
 - **Providers:** Claude, OpenAI, Azure OpenAI, compatible servers, Ollama, llama.cpp (built-in launcher), or the shared Riyaan service with daily limits. A **backup AI** answers when the main one fails.
 - **Hide names from online AI:** device names, addresses, people and sites leave as stand-ins.
-- **Knowledge:** OpsBot's articles plus your folder (Word, text, Markdown, CSV, JSON, logs). *Knowledge → How it works* shows how a question is matched step by step. **Search by meaning** (embeddings) and **rerank by a local AI** are off until an admin switches them on.
+- **Knowledge:** OpsBot's articles plus your folder (Word, PDF, text, Markdown, CSV, JSON, logs). *Knowledge → How it works* shows how a question is matched step by step. **Search by meaning** (embeddings) and **rerank by a local AI** are off until an admin switches them on.
 - **Trust:** a confidence on every answer, a floor that holds weak answers back, **Evaluations** with a golden set, an optional AI judge and a release gate, and groundedness over time in Mission Control.
 
 ## 9. Connect your AI app (MCP), other agents (A2A) and plugins

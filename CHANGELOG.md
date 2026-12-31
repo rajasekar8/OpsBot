@@ -2,6 +2,32 @@
 
 All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
 
+## 1.1.39 · 2026-12-31 · PDF files in Knowledge, smoother everyday use
+- **PDF files in Knowledge:** drop PDFs into the Knowledge folder and search them like your other documents. Each PDF is read safely on its own, with a time and memory limit, so a damaged file never troubles OpsBot; the page says in plain words when a PDF cannot be read (damaged, password-protected, or scanned pictures without text).
+- PDFs are read in the background: the page and searches answer at once, a new PDF shows *being read* for a moment, and after a restart everything is ready straight away. 200 PDFs of ten pages each are ready in about half a minute while OpsBot stays light.
+- When a document is still being read, the answer says so, so a search never looks empty when it simply has not looked yet.
+- **Maintenance windows across time zones:** every window gives the same times as before, and on the night the clocks jump forward a time that does not exist moves exactly to the moment of the change, also in places with a 30-minute change.
+- The shared web page answers HEAD requests, so uptime monitors can check it.
+- The sidebar button *What do you want to do?* shows its whole text.
+
+## 1.1.34 · 2026-12-31 · Steadier under the hood
+- Two OpsBots on one server never overwrite each other's settings or accounts.
+- Programs that OpsBot starts get none of its open connections or files.
+- Works with a proxy set in Windows for every connection.
+
+## 1.1.28 · 2026-12-30 · Easier to make runbooks, workflows and plugins
+- **Ten ready runbook examples** (network, Windows, Linux, network devices) and workflow examples to start from, each saying what it needs.
+- **Sample plugins** to try at once and to copy: read a value from a REST API, check whether a service is healthy, hello.
+- Friendlier first steps: the first page and an empty Alerts page offer the demo; clearer words on the main pages.
+- A security review of everything new, with the person passed into every background run.
+
+## 1.1.21 · 2026-12-30 · ServiceNow, deeper and safer
+- **ServiceNow knowledge in the search by meaning** (admins switch it on): published articles copied once a day, answers name the article number.
+- **Each person sees only their own records** on the shared web page (admins switch it on).
+- **Work notes, field history and SLA time** of a ticket, with a warning when the SLA is near.
+- **AI usage and cost log:** every AI call with feature, model and tokens, never the text.
+- ServiceNow reads name their fields, and a guard keeps OpsBot away from sensitive tables.
+
 ## 1.1.15 · 2026-12-30 · Incident Gateway: resolve, read back, noise report
 - The gateway resolves its ticket with your resolution code when the whole group is clear, and reopens it when the alerts come back inside the reopen window.
 - It reads its tickets' state back from ServiceNow every 5 minutes: a ticket a person resolved or closed gets nothing more from OpsBot.
@@ -268,7 +294,7 @@ All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings
 - Full-screen view for the operations room: state word, clock, big tiles, incidents, live map, AI team, ticker; *CANNOT CHECK* in red; glass or terminal look; `#wall`.
 
 ## 0.41.0 · 2026-12-23 · Local database and stored graph
-- SQLite with vector search inside the EXE. The graph of relations is kept after every reading with first and last seen; it answers at once after a restart; new and gone links are shown.
+- A database with vector search inside the EXE. The graph of relations is kept after every reading with first and last seen; it answers at once after a restart; new and gone links are shown.
 
 ## 0.40.0 · 2026-12-23 · Evaluations
 - Golden set, scores for grounded, recall and relevance, release gate, a bad answer becomes a test in one click. Embeddings from a service of their own.

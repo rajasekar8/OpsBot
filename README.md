@@ -7,7 +7,7 @@
 **An AI operations engineer in one Windows program.**
 It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of an incident, checks the network path, works on alerts by itself as an **AI Employee**, runs the ServiceNow side of an outage as an **AI Incident Manager**, keeps every tool healthy and the CMDB in step as an **AI Platform Admin**, sends one ticket per group of alerts through its **Incident Gateway**, and does what you ask in plain words, step by step, with a human in the loop for every change. It talks to the AI agents of other tools (A2A), uses their MCP servers, and grows with sandboxed plugins.
 
-![version](https://img.shields.io/badge/version-1.1.15-22d3ee?style=flat-square)
+![version](https://img.shields.io/badge/version-1.1.39-22d3ee?style=flat-square)
 ![platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20%7C%20Server%202016%2B-0b5cad?style=flat-square)
 ![install](https://img.shields.io/badge/install-none%20(one%20EXE)-2dd4a7?style=flat-square)
 ![mcp](https://img.shields.io/badge/MCP-2026--07--28%20%7C%202025--06--18%20%C2%B7%20server%20%2B%20client-7c72ff?style=flat-square)
@@ -67,7 +67,7 @@ More pictures of 1.1 in [See it working](#new-in-11-in-pictures).
 | Capability | What it means |
 |---|---|
 | **Multi-agent AI** | A Commander routes each question to 19 specialist agents that read 14 tools **in parallel**; an Orchestrator puts their findings on one board; the AI writes the answer with native, read-only tool calls. |
-| **Hybrid RAG, no vector server** | Keyword search (BM25) and meaning search (embeddings, cosine) fused by Reciprocal Rank Fusion, then reranked by a local model. Vectors live **inside** OpsBot's own SQLite database (sqlite-vec): nothing to install or run. A glass box shows why each passage was chosen. |
+| **Hybrid RAG, no vector server** | Keyword search (BM25) and meaning search (embeddings, cosine) fused by Reciprocal Rank Fusion, then reranked by a local model. Vectors live **inside** OpsBot's own database: nothing to install or run. A glass box shows why each passage was chosen. |
 | **Embeddings your way** | From the same AI service that answers, or from a **separate embedding service and model** (Ollama, llama.cpp, any OpenAI-compatible server, Azure OpenAI). Unchanged passages are never embedded twice. |
 | **Any AI, or none** | Anthropic Claude, OpenAI, Azure OpenAI, or local models: Ollama, llama.cpp (OpsBot can start it), LM Studio, vLLM, Jan and **Microsoft Foundry Local** (GPU or NPU of the PC). Root cause, path analysis and the agents' findings also work **with no AI at all**. |
 | **Air-gapped** | With a local model nothing leaves your network: no cloud AI, no telemetry, no update calls. |
@@ -182,7 +182,7 @@ flowchart LR
     K["Knowledge and AI<br/>BM25 + vectors · RRF · rerank<br/>cloud, local or no AI"]
     T["Your tools<br/>14 integrations · devices over SSH<br/>SQL Server · PostgreSQL"]
     O["Out<br/>SMTP mail · Microsoft Teams<br/>syslog · HTTP · Splunk HEC<br/>CBOM · Excel · PDF"]
-    D[("Data on the PC<br/>SQLite + vectors + full-text<br/>sealed history · secrets encrypted by Windows")]
+    D[("Data on the PC<br/>database + vectors + full-text<br/>sealed history · secrets encrypted by Windows")]
     A2[["Other tools' AI agents<br/>and MCP servers"]]
     IN --> G --> B
     B <--> K
@@ -267,7 +267,7 @@ flowchart LR
         direction TB
         BM["BM25 words"]
         EM["Embeddings<br/>same AI or a separate model"]
-        VS[("sqlite-vec<br/>inside opsbot.db")]
+        VS[("Vector index<br/>inside opsbot.db")]
         F["RRF fusion · local rerank<br/>glass box"]
         RG["Relations graph"]
     end
@@ -351,7 +351,7 @@ sequenceDiagram
 flowchart LR
     Q[Question] --> B[BM25 over passages]
     Q --> E[Embedding<br/>same AI or own model]
-    E --> V[Nearest vectors<br/>sqlite-vec, cosine]
+    E --> V[Nearest vectors<br/>cosine]
     B --> F["Reciprocal Rank Fusion<br/>score = sum of 1 / (60 + rank)"]
     V --> F
     F --> R["Rerank by a local model<br/>(optional)"]
@@ -437,7 +437,7 @@ flowchart TB
     end
     subgraph STORE["Keeping it"]
         direction TB
-        SQ[("SQLite on the PC<br/>devices + events with full-text<br/>trigram search · facts · vectors")]
+        SQ[("Database on the PC<br/>devices + events with full-text<br/>search · facts · vectors")]
         ZS["Twin snapshots compressed<br/>shared in memory, not copied"]
         WEB["Page files with ETag<br/>304 when unchanged · compressed"]
     end
@@ -725,7 +725,7 @@ Every page: [`docs/screenshots/pages`](docs/screenshots/pages).
 - **[Guide](docs/GUIDE.md)**: first start, connecting tools, where to look for what, the incident flow end to end, the AI Employee, MCP, the shared server.
 - **[Features](FEATURES.md)**: the complete list.
 - **[Changelog](CHANGELOG.md)**: every version.
-- **[Third-party notices](THIRD-PARTY-NOTICES.md)**.
+- **[Open-source notice](THIRD-PARTY-NOTICES.md)**.
 
 ## Built and tested
 
