@@ -2,6 +2,16 @@
 
 All versions of OpsBot, newest first. Each version is one `opsbot.exe`; settings and logins carry over.
 
+## 1.1.47 · 2026-12-31 · Your own look, and safer by default
+- **Dark and light look:** one button in the top bar switches between dark, light and the Windows setting. Each person keeps their own choice, and all text stays easy to read in both looks; the sign-in page follows too.
+- **Company look** (Settings, admins): add your company's emblem (PNG or JPEG) to the top bar and the sign-in page, and use your own main and top bar colours. Colours are fitted so text stays readable in the dark and the light look, and you choose the look everyone starts with.
+- **ServiceNow queries are checked more strictly:** a condition OpsBot cannot read is refused, every ServiceNow operator is understood, and a comparison with another field is checked as well, so no query can reach a secret or a person's private details.
+- **"Each person sees only their own records" is stricter:** a read that cannot be tied to a person is refused and written to the log; tables an admin adds are narrowed to the person's records too, or can be marked as holding no people's records. The Overview page works for everyone with this setting on.
+- **Tools of other MCP servers are pinned:** when an admin allows a tool, OpsBot remembers exactly how it was described. If the server later describes it differently, the assistant stops using it, and the page *MCP and A2A* shows the old and new description side by side until an admin allows it again.
+- A PDF that the reader cannot handle is named with a clear reason; the sign-in page no longer shows the server's name; the Knowledge page says who sees copied ServiceNow articles.
+- Each release is checked for known security problems and for the licences of its open-source parts before it is published.
+- New pictures in the guide, all from this version.
+
 ## 1.1.39 · 2026-12-31 · PDF files in Knowledge, smoother everyday use
 - **PDF files in Knowledge:** drop PDFs into the Knowledge folder and search them like your other documents. Each PDF is read safely on its own, with a time and memory limit, so a damaged file never troubles OpsBot; the page says in plain words when a PDF cannot be read (damaged, password-protected, or scanned pictures without text).
 - PDFs are read in the background: the page and searches answer at once, a new PDF shows *being read* for a moment, and after a restart everything is ready straight away. 200 PDFs of ten pages each are ready in about half a minute while OpsBot stays light.

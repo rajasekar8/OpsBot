@@ -191,7 +191,8 @@ The **MCP and A2A** page (the hub icon at the top) is where OpsBot reaches other
 1. On a Windows server: *Settings → Web Server → Set up*. Windows asks once for administrator rights; OpsBot turns on IIS, makes or uses a certificate, sets up Windows sign-in, the firewall rule and a task that keeps OpsBot running.
 2. Everyone opens the https address and signs in **with Windows** or with an **OpsBot account** (made by an admin; the person chooses a password at first sign-in).
 3. **Roles:** *Viewer* sees and asks; *Operator* also acknowledges, mutes, runs runbooks and plans; *Admin* also connects tools and the AI and changes settings. Every action is written with the person's name.
-4. To update the server, start the new `opsbot.exe` on it and answer *Yes*.
+4. To update the server, start the new `opsbot.exe` on it and answer *Yes*. After an update, open *Settings → Web Server* and press *Save* once, so the server's setup is current.
+5. **Your company's look:** *Settings → Company look* (admins) adds your emblem and colours to every page and the sign-in page; each person still chooses dark or light with the button in the top bar.
 
 ## 11. Safety and data
 

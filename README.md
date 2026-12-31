@@ -7,7 +7,7 @@
 **An AI operations engineer in one Windows program.**
 It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of an incident, checks the network path, works on alerts by itself as an **AI Employee**, runs the ServiceNow side of an outage as an **AI Incident Manager**, keeps every tool healthy and the CMDB in step as an **AI Platform Admin**, sends one ticket per group of alerts through its **Incident Gateway**, and does what you ask in plain words, step by step, with a human in the loop for every change. It talks to the AI agents of other tools (A2A), uses their MCP servers, and grows with sandboxed plugins.
 
-![version](https://img.shields.io/badge/version-1.1.39-22d3ee?style=flat-square)
+![version](https://img.shields.io/badge/version-1.1.47-22d3ee?style=flat-square)
 ![platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20%7C%20Server%202016%2B-0b5cad?style=flat-square)
 ![install](https://img.shields.io/badge/install-none%20(one%20EXE)-2dd4a7?style=flat-square)
 ![mcp](https://img.shields.io/badge/MCP-2026--07--28%20%7C%202025--06--18%20%C2%B7%20server%20%2B%20client-7c72ff?style=flat-square)
@@ -32,6 +32,7 @@ It reads your monitoring, ITSM, log, network and cloud tools, finds the cause of
 
 | | |
 |---|---|
+| **Your own look** *(1.1.47)* | **Dark or light** with one button in the top bar, or as Windows. Admins add the **company's emblem and colours** to every page and the sign-in page; colours are fitted so text stays readable in both looks. |
 | **Incident Gateway** *(1.1.15)* | One door for the tickets OpsBot opens from alerts: **one ticket per group**, notes instead of duplicates, nothing while flapping or in maintenance. *Shadow* shows what it would do, *propose* leaves each ticket to a person, *auto* sends what an admin's rule says. Every ticket carries its own **correlation id**, so it is never opened twice; hourly and open limits, a **storm brake** and retries. It **resolves** the ticket when the alerts are clear, **reopens** it when they come back, reads its state back from ServiceNow and respects what a person did there. A **noise report** shows the noisiest alert groups with a hint for a rule. |
 | **AI Platform Admin** *(1.1.12)* | The **health of every connected tool**, read only, cached and spread out so the tools are not burdened. Compares the **CMDB with the monitoring tools**: devices missing from monitoring and monitored devices gone from the CMDB, with the CMDB read in small pages at a quiet time. Ask in plain words to mute, unmanage or remove monitoring and get a **one-click card with a preview**; ServiceNow tickets asking for monitoring changes become cards too: done, checked in SolarWinds and noted on the ticket. |
 | **AI Employee hands over** *(1.1.6)* | What the AI employee cannot fix goes to the AI Incident Manager with all its findings, which opens the incident at once. |
@@ -667,6 +668,7 @@ All pictures are from the built-in demo (invented company, invented data). More 
 | ![Noise report](docs/screenshots/new/11-gateway-noise-report.png) **Noise report**: the noisiest alert groups of the last 7 days, with a hint for a rule | ![AI Platform Admin](docs/screenshots/new/12-platform-admin-health.png) **AI Platform Admin**: the health of every connected tool |
 | ![CMDB against the tools](docs/screenshots/new/13-cmdb-against-the-tools.png) **The CMDB against the tools**: missing from monitoring, gone from the CMDB, one click to the change | ![Monitoring in words](docs/screenshots/new/14-monitoring-in-words.png) **Monitoring asked in words**: one-click cards with a preview of the nodes |
 | ![ServiceNow monitoring tickets](docs/screenshots/new/15-servicenow-monitoring-tickets.png) **ServiceNow tickets for monitoring**: each one a card, done, checked and noted on the ticket | |
+| ![Light look](docs/screenshots/new/16-light-look.png) **The light look**: one button in the top bar, every page easy to read | ![Company look](docs/screenshots/new/17-company-look.png) **Company look**: your emblem and colours, also on the sign-in page |
 
 ### Watch
 

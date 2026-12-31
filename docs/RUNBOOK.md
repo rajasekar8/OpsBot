@@ -1,6 +1,6 @@
 # OpsBot runbook: set up, use and benefit from every feature
 
-This is the complete hands-on guide for OpsBot 1.1.39. For each feature it says **what it is**, **how to set it up**, **how to use it** and **what you gain**. The shorter [Guide](GUIDE.md) gives the day-to-day flow; [FEATURES.md](../FEATURES.md) lists everything in one table.
+This is the complete hands-on guide for OpsBot 1.1.47. For each feature it says **what it is**, **how to set it up**, **how to use it** and **what you gain**. The shorter [Guide](GUIDE.md) gives the day-to-day flow; [FEATURES.md](../FEATURES.md) lists everything in one table.
 
 **How to find a page.** Every page named here is in the menu on the left. If you do not see it, type its name into **Find a page** at the top of the menu, or switch on **Show all pages** at the bottom of the menu (the Simple view hides pages you have not used).
 
@@ -191,6 +191,15 @@ Metric and anomaly questions (*"Show the CPU of erp-db-01 for 7 days"*) come wit
 **Use:** **Test (reads only)** with addresses: the name, description and model of each, or *Could not check* with the reason. Runbooks: the step **Read over SNMP**. Adding nodes: **Test SNMP from this PC**.
 **Ask your network team for:** a read-only SNMP v3 user (SHA or SHA-256, AES-128), or a read-only community; UDP 161 open from this PC to the devices.
 **Benefit:** one place for device logins, and a quick answer to "does SNMP work from here?" before a device is added.
+
+### Dark and light look (top bar)
+**What:** the look of the page. **Set up:** nothing; the half-filled circle in the top bar switches Dark → Light → As Windows (follows the Windows setting, also while the page is open). Each person's choice stays in their own browser; the sign-in page uses it too.
+**Benefit:** comfortable in a dark operations room and in a bright office, with text that stays easy to read in both.
+
+### Company look (page Settings, admins)
+**What:** your company's emblem and colours on every page and on the sign-in page. **Set up:** page **Settings** → **Company look**: choose the emblem (PNG or JPEG, at most 256 KB; a wide picture about four times as wide as high looks best), pick the main colour and the top bar colour (or type the exact code such as #0055A4), and choose the look everyone starts with. **Save colours**. *Back to OpsBot's own look* (two clicks) removes everything.
+**Good to know:** if your colour would be hard to read in one look, OpsBot uses the nearest readable shade there and Settings tells you; red, amber and green keep their meaning; each person can still switch dark or light; every change is written to History.
+**Benefit:** OpsBot looks like part of your company's own tools.
 
 ### Live reachability checks (page Settings)
 **What:** whether OpsBot pings and tests devices itself. **On** (the default): it does, as described below. **Off**: OpsBot sends no ping, TCP or SSH check of its own; up, down and reachability come only from the connected monitoring tools (SolarWinds, Catalyst Center / DNA Center and others), and a device no tool knows shows "No data from monitoring tools", never "down".
