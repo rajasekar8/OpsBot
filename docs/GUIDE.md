@@ -25,7 +25,7 @@ Contents
 1. **Download** `opsbot.exe` and `opsbot.exe.sha256` from the latest release. Check: `Get-FileHash .\opsbot.exe -Algorithm SHA256`.
 2. **Start** `opsbot.exe`. Windows SmartScreen may ask on the first start: *More info → Run anyway*. A window opens; nothing is installed.
 3. **Try the demo first** (optional): *Help → Open the demo*, or `opsbot.exe --demo`. Press **Start the fault** in the yellow bar and follow the story: a firewall change blocks the web shop, the AI Employee opens a case and finds the cause.
-4. **Connect your first tool:** *Settings → Providers*. Pick SolarWinds (or ServiceNow, Splunk ...), enter the address and an account that may **read**. The tool's pages appear in the menu.
+4. **Connect your first tool:** *Settings → Providers*. Type its name into **Find a tool** under *Add a tool* (SolarWinds, ServiceNow, Splunk, Zabbix, PRTG, Jira ... 22 in all), enter the address and an account that may **read**. It moves up under *Connected*, and from then on its pages, alerts, dashboard tiles and tools for the AI appear everywhere; tools you do not connect stay out of the way.
 5. **Connect an AI** (optional): *Investigate → Assistant → AI service*. Claude, OpenAI, Azure OpenAI, a compatible server, Ollama on your network, or the built-in local model launcher. Without AI, OpsBot still finds causes and shows the specialists' findings.
 6. **Start the AI Employee** (optional): *Watch → AI Employee → Job description*, then **Start work**.
 
@@ -37,6 +37,10 @@ Contents
 |---|---|---|
 | know if anything is wrong right now | **Overview** | One sentence, key numbers, open incidents, node health |
 | see every open alert of every tool | **Alerts** | Alerts grouped into incidents, with the reason and actions |
+| make a dashboard of one tool or several | **Dashboards → Pick from your tools** | Tick ready tiles, see it at once with your data, save it |
+| set up Teams channels | **Teams** | Every channel in one place, save and test in one click, where each one is used |
+| see what the ServiceNow account may read | **ServiceNow → Check the connection** | What works in OpsBot, what to ask the ServiceNow admin for |
+| manage the connected tools | **AI Platform Admin → Manage tools** | Health, calls of the last hour, Disconnect and Reconnect (admins) |
 | know **why** something is broken | **Root Cause** (or *Find root cause* on an incident) | Ten causes ranked by evidence, five whys, the change shortly before |
 | see what happened before an alert | **Timeline** | Alerts, changes, tickets and log errors of all tools on one time line |
 | ask in my own words | **Assistant** | An answer from the specialists' findings, with evidence and confidence |
@@ -55,7 +59,7 @@ Contents
 | put OpsBot on the NOC screen | **Wall Display** | Full screen, state word, tiles, incidents, map, terminal look |
 | know if the AI's answers are still good | **Evaluations** | Golden set, scores, release gate |
 | see who did what | **History** | Every event and action, searchable, sealed against tampering |
-| connect Claude Desktop, Cursor ... | **Connect AI** | One MCP connection, 43 read-only tools |
+| connect Claude Desktop, Cursor ... | **Connect AI** | One MCP connection, the read-only tools of the tools you connected |
 | report a problem with OpsBot | **Help → Send a problem report** | The log as a small zip to the developer |
 
 Every page has an **Explain** button beside its title: it says what the page is for and what stands out right now. In OpsBot itself, **What do you want to do?** (under *Find a page*, and in *Help*) holds this table: type a few words and click the row.
@@ -178,7 +182,7 @@ Under every answer:
 
 ## 9. Connect your AI app (MCP), other agents (A2A) and plugins
 
-*Connect AI* shows the configuration for Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps, over stdio or HTTP with a key. The app then reads every connected tool through OpsBot with **43 read-only tools**. Every call appears live with the app, time and result.
+*Connect AI* shows the configuration for Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps, over stdio or HTTP with a key. The app is offered the tools of the products you connected (and OpsBot's own), so it never sees a tool it cannot use. The app then reads every connected tool through OpsBot with **43 read-only tools**. Every call appears live with the app, time and result.
 
 The **MCP and A2A** page (the hub icon at the top) is where OpsBot reaches other tools:
 - **MCP servers:** add the server of a tool (an https address or a program on this PC), press *Discover*, and allow the tools marked read-only. The assistant then uses them.

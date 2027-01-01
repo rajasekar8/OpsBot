@@ -62,7 +62,11 @@ Contents
 
 ## 2. Connect your tools
 
-Page **Providers**. Each tool is optional; a tool's own page appears when it is connected. Pick the tool, enter its address and sign-in, press **Connect**. OpsBot tests the connection first and shows clear words if it fails.
+Page **Providers**. Each tool is optional. Your connected tools stand first, under **Connected**; all others wait under **Add a tool**, with a search box (type a name like *Jira*, or what it is). Pick the tool, enter its address and sign-in, press **Connect**. OpsBot tests the connection first and shows clear words if it fails.
+
+**Only your tools show:** once a tool is connected, its chip appears on the Overview, its page in the menu (also in the Simple view), its alerts in the alert rules, its tiles on the Dashboards page, and its tools in the assistant, in AI apps over MCP, in the REST API and on OpsBot's A2A agent card. **More tools** in the menu shows the pages of the others.
+
+**Light on each tool:** the same question within seconds is asked once, whoever asks it. Each connected tool's card says, for example, *Last hour: 12 calls to Zabbix, 30 more answered from what OpsBot had just read (71% saved)*.
 
 **Ask your tool teams for a read-only account.** OpsBot reads; the few changes it can make (acknowledge, notes, mute, unmanage, incidents) need extra rights only if you want them.
 
@@ -82,9 +86,20 @@ Page **Providers**. Each tool is optional; a tool's own page appears when it is 
 | Cisco DNA Center | server address | user and password, token | devices, Assurance health, interface traffic, Command Runner |
 | Infoblox | grid manager | user and password | DNS, DHCP and IPAM records |
 | CrowdStrike | cloud region | API client | hosts and detections |
+| PagerDuty | US or EU service region | API key (read-only is enough) | open incidents, who acknowledged |
+| Zabbix 5.0 to 7.x | `https://zabbix.company.com/zabbix` | API token (5.4 and later), user and password | problems with host, severity and acknowledgement |
+| Prometheus / Alertmanager | Alertmanager or Prometheus address | none, user and password, bearer token | firing alerts (Alertmanager leaves out silenced ones) |
+| Grafana | Grafana address (also Grafana Cloud) | service account token, role Viewer | firing alerts of Grafana Alerting |
+| New Relic | US or EU data center | user key (NRAK-) and account ID | open issues of the last 7 days |
+| Nagios Core 4 | `https://monitor.company.com/nagios` | the web sign-in | hosts down, services with a problem |
+| Nagios XI | `https://monitor.company.com/nagiosxi` | the user's API key | hosts down, services with a problem |
+| PRTG | PRTG web address | API key, or user name and passhash | sensors down, warning or unusual |
+| Jira Service Management | `https://company.atlassian.net` or your Jira | Cloud: e-mail and API token; Data Center: personal access token, or user and password | open requests of one project, optionally only some types |
 | SQL Server, PostgreSQL | page **Query Studio** | user and password | one checked SELECT at a time, always undone |
 
 **Certificates:** the first connection remembers the server's certificate; later connections compare it before any password is sent. If a certificate really changed (renewed), the connection is refused with words that say so; an admin connects the tool again on **Providers** to trust the new one.
+
+**Check ServiceNow:** right after **Connect**, the ServiceNow card says how many areas the account may read. Page **ServiceNow**, tab **Check the connection**: **Check ServiceNow** lists what works in OpsBot now, what the account may read, and a ready **message for your ServiceNow admin** with exactly what to allow (Copy). Connection errors come with a plain fix (password, locked account, proxy, certificate, a sleeping developer instance).
 
 **Benefit:** one place for every console; the health of each connection is on page **Health** with its circuit breaker, so a slow tool never slows the rest.
 
@@ -129,7 +144,7 @@ Page **Assistant**, card **AI service** (also offered by the first-start helper)
 **Benefit:** fewer tickets for one fault, the right device first.
 
 ### Dashboards
-**Set up:** pick one of nine ready ones, build your own by hand, have an AI draft one, or ask in the assistant ("Create a dashboard with SolarWinds and ServiceNow data").
+**Set up:** the easiest way is **Pick from your tools**: tick the ready tiles of one connected tool or several (or **Tick all**), press **Make my dashboard**, and it shows at once with your data; change anything, then **Save this dashboard** (it is under *Your own*). Or pick one of nine ready ones, build your own by hand, have an AI draft one, or ask in the assistant ("Create a dashboard with SolarWinds and ServiceNow data").
 **Use:** full screen with refresh; save as one web page to share.
 
 ### Wall Display
@@ -307,7 +322,7 @@ Page **Runbooks**. Admins write them, operators run them; the AI can do neither.
 ## 8. Reach other tools: MCP, A2A, plugins, ServiceNow tickets
 
 ### 8.1 Connect AI: OpsBot as an MCP server
-**What:** Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps read every connected tool through OpsBot's 43 read-only tools.
+**What:** Claude Desktop, Claude Code, Cursor, VS Code, Codex and other MCP apps read every connected tool through OpsBot's read-only tools: those of the tools you connected, and OpsBot's own (44 with every tool connected).
 **Set up:** page **Connect AI**: switch it on, choose stdio (the app starts OpsBot) or HTTP (local, with a key), press the button for your app; OpsBot writes the app's settings. Every call appears live with the app, time and result.
 **Benefit:** your AI app of choice gets your operations data without each app needing its own connectors.
 
@@ -353,7 +368,7 @@ Every question goes out marked as a question that only reads and is written to H
 **Let other agents ask OpsBot (admins)**
 1. Press **Make OpsBot's A2A key**; the key is shown once. A new key ends the old one.
 2. Give the other team OpsBot's card address (`<OpsBot address>/.well-known/agent-card.json`) and the key; their agent sends it in the header `X-OpsBot-A2A-Key`.
-3. Without a key, OpsBot does not answer agents. Agents get the read-only assistant, as a viewer, in their own A2A version.
+3. Without a key, OpsBot does not answer agents. Agents get the read-only assistant, as a viewer, in their own A2A version. The card names each connected tool as a skill, so an agent knows what it can ask.
 
 **Benefit:** OpsBot's story of an incident includes what the other tool's own AI knows (for example past tickets and fixes in ServiceNow), and other platforms' agents can use OpsBot's view of your infrastructure.
 
@@ -390,7 +405,7 @@ Every incident is written to History with who opened it.
 3. Tick **Switch the AI Incident Manager on**, set **Open the incident after** (minutes, 15 at first) and the **assignment group**.
 4. Choose what it does by itself: open incidents, no duplicates, parent and child, problem tickets, MIM bridge.
 5. **Major outage when:** devices behind one root (10 at first) or users affected (500 at first).
-6. MIM bridge: pick the flow on the Teams page; *How your Teams admin builds the MIM bridge flow* explains the one-time setup (no Entra app needed).
+6. MIM bridge, the simple way: paste your **standing Teams meeting link**; in a major outage OpsBot posts a card with **Join the MIM bridge** to the chosen channel and mails the MIM list with a calendar invite. Or paste the address of a flow (it becomes the Teams entry *MIM bridge*); the help shows its four steps with ready expressions, no Entra app needed. **Test the bridge** sends a test the chosen way.
 
 **Before a ticket:** with *Before a ticket: ask the AI agents (A2A) and MCP tools of the other tools again* (on at first), the allowed A2A agents and read-only MCP tools are asked about the device just before the incident or problem is opened, and every answer goes into the ticket.
 **Use:** the page lists *Incidents it manages* and *What it did*. Ask the assistant *"What did the AI Incident Manager do?"*.
@@ -417,6 +432,7 @@ Every incident is written to History with who opened it.
 2. **The CMDB against the tools:** an admin chooses the CMDB classes and a quiet time; the copy is read in small pages. The page lists devices missing from monitoring (**Add N addresses to SolarWinds**) and monitored devices gone from the CMDB (**Remove N nodes**, with a preview).
 3. **Ask for a change in monitoring:** type *"stop monitoring web-01 for 3 hours"* and click the card's button; removing and adding open their page with a preview.
 4. **ServiceNow tickets for monitoring:** an admin names the assignment group and the tables; each ticket that asks for a monitoring change becomes a card: **Check and note the ticket** after the change, or **Not for OpsBot**.
+5. **Manage tools:** every connected tool with its health, its calls of the last hour and how many tools it gives to the assistant, MCP and A2A. **Disconnect** asks in the page: *keep the saved details* (it connects again at the next start or with **Reconnect**) or *forget them*. OpsBot stops reading the tool at once, and every page follows. Admins only; each step is in History. The tools not connected are one click from their card.
 
 **Benefit:** healthy tools, a CMDB that matches what is monitored, and monitoring requests done in a click with the ticket noted.
 
@@ -474,7 +490,7 @@ OpsBot's own SSH connections offer ML-KEM key exchange first and can sign in wit
 
 **Mail (SMTP):** page **Workflows** → panel **Mail server**: server, port, protection (TLS), sender, user and password; save, then send a test. Used by reports, cases, escalations, page monitor and one-time decision buttons.
 
-**Microsoft Teams:** add a channel by its webhook address (page **Workflows**, Teams channels), then send a test message. Cards show cases, reports and decisions with one-time buttons that open OpsBot and act in the signed-in person's name. Microsoft Entra is optional, not needed.
+**Microsoft Teams:** page **Teams**: add a channel by its address and press **Save and send a test**; **Used by** shows what posts to each channel. Beside every channel list in OpsBot are **Test** and **New channel**. Every card with a ServiceNow ticket gets a button such as **Open INC0010001 in ServiceNow**. Cards show cases, reports and decisions with one-time buttons that open OpsBot and act in the signed-in person's name. Microsoft Entra is optional, not needed.
 
 **Event forwarding:** every event (alerts, cases, changes, audits, path checks) to **syslog** (UDP, TCP, TLS), an **HTTP webhook** or **Splunk HEC**, with a bounded queue and retries.
 
