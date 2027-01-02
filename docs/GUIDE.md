@@ -41,6 +41,8 @@ Contents
 | set up Teams channels | **Teams** | Every channel in one place, save and test in one click, where each one is used |
 | see what the ServiceNow account may read | **ServiceNow → Check the connection** | What works in OpsBot, what to ask the ServiceNow admin for |
 | manage the connected tools | **AI Platform Admin → Manage tools** | Health, calls of the last hour, Disconnect and Reconnect (admins) |
+| know whether a device is **really down** | **Is it really down?** (or the button on a down alert) | Ping, ports, trace route, uptime, the tools, the CI and its owner; the note for the ticket |
+| watch addresses and be told | **IP Monitor** | Ping, ports and the tools' status with a *Why*; Teams, mail, History, Alerts |
 | know **why** something is broken | **Root Cause** (or *Find root cause* on an incident) | Ten causes ranked by evidence, five whys, the change shortly before |
 | see what happened before an alert | **Timeline** | Alerts, changes, tickets and log errors of all tools on one time line |
 | ask in my own words | **Assistant** | An answer from the specialists' findings, with evidence and confidence |
@@ -106,6 +108,15 @@ flowchart TD
 **Incident Gateway** (page *Incident Gateway*): one ticket per group of alerts, notes instead of duplicates, nothing while flapping or in maintenance. Shadow shows what it would do, propose leaves each ticket to a person, auto follows an admin's rule. It resolves a ticket when the alerts are clear, reopens it when they come back, and its noise report shows the noisiest alert groups.
 
 **AI Platform Admin** (page *AI Platform Admin*): the health of every connected tool, the CMDB against the monitoring tools, and monitoring changes asked in words or in ServiceNow tickets, each a one-click card with a preview.
+
+### Node-down alerts: is it really down, and who owns it?
+
+For an alert that says a device is down, the AI Employee first writes its plan, then checks it as an engineer would: ping, ports, trace route, the uptime (choose an SSH or SNMP login on the page *Is it really down?*), and the monitoring tools. A device that answers and has been up since before the alert is a **false alert**: the tool's path to it or the tool itself is at fault.
+
+- The CI and its owner come from the ServiceNow AI agent (A2A), a ServiceNow MCP tool or the ServiceNow API, whichever is connected first.
+- The note for the ticket waits for your click on the AI Employee page, in Teams or in the mail. An admin can let it write the note by itself, and resolve a false alert after a second check five minutes later.
+- In the job description, **Tell the CI owner**: *Off*, *Ask me first* or *Agentic*; a Teams flow that writes to one person (Power Automate: *When an HTTP request is received*, then *Post message in a chat* as Flow bot to the address in `to`) and/or mail.
+- The owner's message has a reply link: they sign in and write what to put in the ticket, what to do, or whom to tell. OpsBot turns it into decisions, or acts where an admin ticked *Agentic*.
 
 ### Troubleshoot mode
 

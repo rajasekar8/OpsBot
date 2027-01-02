@@ -222,9 +222,22 @@ Metric and anomaly questions (*"Show the CPU of erp-db-01 for 7 days"*) come wit
 **With Off:** Network tools, IP sweep and Path Checker refuse with a clear note; the IP monitor shows each host's status from the tools; Where am I does not probe; runbook ping, route, port and certificate steps end the run with the tools' status ("not finished" when no tool knows the device); the assistant and MCP apps get the tools' status; the AI Employee adds "Status from monitoring tools" to each case; Discover and deep polls over SSH are refused (through NCM or DNA Center they still work). Runbook SSH and script steps, the crypto posture scan and Page Test are not reachability checks and still run.
 **Benefit:** a team that may not send probes from this PC (security policy, firewalls, alarms on ping sweeps) can still use OpsBot, with every status clearly marked as coming from the monitoring tools.
 
+### Is it really down?
+
+**What:** a device-down alert or ticket checked as L1 does, and the note for the ticket.
+**Set up:** page *Is it really down?* → Settings (admins): an SSH login (it runs `uptime`, or `show version` on a network device) and/or an SNMP login (sysUpTime) from the saved device logins; the ports tried when ping is not answered (22, 443, 3389, 80); slow ping (300 ms); the trace route (on); more CMDB fields to show; the resolution code for a false alert (*Solution provided* at first). Connect ServiceNow for the ticket and the CMDB, or add the ServiceNow AI agent (page *MCP and A2A*, tool *ServiceNow*, allowed for the assistant) or allow a ServiceNow MCP query tool.
+**Use:** type a device or an incident number and click *Check*, or click *Is it really down?* on a down alert (Alerts page) or a down device (IP monitor). Read the verdict, then *Write the note to INC...*, or for a false alert *Write and resolve as false alert*.
+**Gain:** a false ticket closed in a minute with the evidence an engineer would collect (ping, trace route, uptime), and the CI owner known at once.
+
+### The AI Employee and node-down alerts
+
+**Set up:** AI Employee → job description: *Initial check of every node-down alert* (on at first); *Write the note without asking* and *resolve a false alert after a second check* (admins, off at first); *Tell the CI owner*: Off, Ask me first or Agentic, a Teams flow to one person and/or mail, how often; *Agentic* for the owner's answers.
+**Use:** decisions appear at the top of the AI Employee page and as buttons in its Teams cards and mails: *Write the note*, *Resolve as false alert*, *Tell the CI owner*, *Tell this person*, *Run the fix*.
+**Gain:** node-down alerts checked, documented and owned without an engineer starting the same steps by hand.
+
 ### Network Tools, IP Monitor, Where am I
 - **Network Tools:** ping, trace route, DNS, ports, certificate, connection quality, **IP sweep** of a range (all ports of a host are tested at once; public addresses need a tick that you may scan them).
-- **IP Monitor:** a list of hosts pinged in rounds; up/down changes are kept.
+- **IP Monitor:** a list of hosts checked in rounds: *How it checks* (ping only, smart: ping then ports then the monitoring tools, ports only, or the tools only; per device in the CSV with Method and Ports), pings per check, wait, down after N rounds, a quick second look at down devices. Each device shows its state and *Why*; changes are kept. *Tell me*: a Teams channel, mail, History and the Alerts list, once or again while down, with *Send a test*.
 - **Where am I:** live picture of this PC, its gateway, DNS, the way out and your tools.
 
 ### Page Test and Page Monitor
